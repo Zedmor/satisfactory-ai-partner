@@ -51,6 +51,8 @@ VIEWS = {
     "pier": (769, 817, 238, "Propulsion service deck"),
     "reserve": (600, -825, 290, "HUB power and lake intake"),
     "coal8": (545, -997, 295, "Circuit 8 coal station"),
+    "paid": (722, -902, 172, "Space Elevator and receiving lines"),
+    "launch": (1002, -12, 2800, "Phase 4 production and freight network"),
 }
 PALETTE = {
     "Deck": "#dfe7ea",

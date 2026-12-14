@@ -32,6 +32,8 @@ const series={
  glazing:['Turbo Motor','Thermal Propulsion Rocket','Cooling System','Pressure Conversion Cube'],
  access:['Cooling System','Turbo Motor','Thermal Propulsion Rocket','Nuclear Pasta'],
  pier:['Turbo Motor','Thermal Propulsion Rocket','Cooling System','Nuclear Pasta'],
+ paid:['Nuclear Pasta','Thermal Propulsion Rocket','Copper Powder','Cooling System','Fused Modular Frame','Aluminum Casing'],
+ launch:['Aluminum Casing','Cooling System','Fused Modular Frame','Copper Powder','Alclad Aluminum Sheet','Steel Pipe'],
  'split-feeds':['Fused Modular Frame','Cooling System','Heat Sink','Turbo Motor'],
  'cube-supply':['Pressure Conversion Cube','Copper Powder','Nuclear Pasta','Copper Ingot']
 };

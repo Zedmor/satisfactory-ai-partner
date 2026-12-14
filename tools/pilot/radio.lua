@@ -1,7 +1,7 @@
 -- R1 stock calls. Existing single-player logistics only. Move at most
 -- one whole stack per poll, from a fixed source to its own input bin.
 return function(helpers,scripts,json)
-    local state={version=5,status="waiting",loads=0,totals={}}
+    local state={version=6,status="waiting",loads=0,totals={}}
     local prefix="Build_StorageContainerMk2_C_"
     local sources={
       -- descriptor, R1 bin suffix, X, reorder at, stack, reserve, HM-1 suffix
@@ -56,11 +56,12 @@ return function(helpers,scripts,json)
         if not product or not near(product,83450,-59400,14000) then return "dispatch missing" end
         local output=product:GetStorageInventory()
         if not inventory(output) then return "dispatch busy" end
+        local target=cfg.batch==250 and 250 or cfg.batch==200 and 200 or 100
         for i=0,output:GetSizeLinear()-1 do
             local t=output:GetItemClassAtIndex(i)
             if valid(t) then
                 if id(t)~="Desc_ModularFrameLightweight_C" then return "check dispatch" end
-                if output:GetNumItems(t)>=(cfg.batch==200 and 200 or 100) then return "batch ready" end
+                if output:GetNumItems(t)>=target then return "batch ready" end
                 break
             end
         end

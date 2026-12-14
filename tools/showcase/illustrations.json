@@ -40,6 +40,8 @@
   "phase4-t1-first-dispatch": [["t1", "T1-docks", "Motor dispatch"], ["t1", "T1-belts", "Material handling"]],
   "phase4-c7-start-01": [["c7", "C7-dock", "Cube dispatch"]],
   "phase4-e1-complete-01": [["e1", "E1-deliveries", "Two completed delivery orders"]],
+  "save-paid": [["e1", "Load-hud", "All four orders paid · Before sealing"], ["t2", "T2-exterior", "T2 · The last two rockets left this hall"], ["c8", "C8-ring", "C8 · The final Nuclear Pasta took four minutes"], ["e1", "E1-inlet", "Receiving yard beneath the elevator"]],
+  "phase4-launch-01": [["e1", "E1-orbit", "The elevator and the surrounding factory after dispatch"], ["e1", "Seal-hud", "Sealing the container"], ["e1", "Send-hud", "Sending the shipment to Project Assembly"], ["e1", "Next-hud", "The game introduces the next four products"], ["c6", "C6-hall", "Eight smelters at C6 · The next order will need more copper"]],
   "o2-34": [["oil", "o2-source", "Crude intake"]],
   "o2-36": [["oil", "o2-process", "Polymer production"]],
   "l2-loaded-08": [["l2", "Arrival-at-P1", "Arrival at the works"], ["l2", "Hamburg-station", "Hamburg station"]],

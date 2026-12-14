@@ -1,8 +1,10 @@
-# Phase 4 development plan
+# Phase 4 launch record
 
-Updated December 13, 2026 for the single-player test world. Use [Factory supply chain](http://localhost:3030/d/partner-chain/factory-supply-chain), the [queue](http://localhost:8650/#queue/n3-cooling) and the Space Elevator ledger before each shift. Only the ledger counts towards launch. The local freight workers move paid inventory between specific locations while the game runs. They cannot build the remaining plants on their own.
+**Completed December 13, 2026.** The [20:44 Pacific save](https://satisfactory.zedmor.com/#saves/paid) contains all 500 Assembly Director Systems, 500 Magnetic Field Generators, 250 Thermal Propulsion Rockets and 100 Nuclear Pasta. The [20:49 save](https://satisfactory.zedmor.com/#saves/launch) records the same elevator with Phase 4 completed and Phase 5 active. The operator used the game's Load, Seal and Send controls. The native ledger and both saves provided separate checks.
 
-## Critical path
+Continue with [Phase 5](factory-plans/phase-5/README.md). Check [Factory supply chain](http://localhost:3030/d/partner-chain/factory-supply-chain) and [research stock](http://localhost:8650/#queue/p5-handover) before each shift. The instructions below document the completed campaign. Keep the Phase 4 delivery workers closed.
+
+## Original critical path
 
 1. The elevator has accepted all 500 Magnetic Field Generators and 500 Assembly Director Systems. The 14:13 Pacific autosave confirms both. Keep the north inlet available for the remaining two products.
 2. Keep T1 and T2 supplied from N3. The first rocket deliveries are confirmed. Watch Cooling Systems and Rubber at both docks, then radio units and Fused Modular Frames. Preserve separate grids and avoid the P1 and N2 exposure areas.

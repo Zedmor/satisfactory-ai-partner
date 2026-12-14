@@ -187,13 +187,13 @@ return function(req,ctx,util)
     if op=="radio" then
         if ctx.state.radio and p.command=="upgrade" then
             local old=ctx.state.radio("status")
-            if old.version==1 or old.version==2 or old.version==3 or old.version==4 then
+            if old.version==1 or old.version==2 or old.version==3 or old.version==4 or old.version==5 then
                 assert(not old.fault and ((util.vehicle and old.status=="waiting") or old.status=="holding" or old.status=="sent" or old.status=="batch ready"),"Wait for healthy R1 worker")
                 local new=dofile(ctx.root.."/Scripts/pilot_radio.lua")(ctx.helpers,ctx.root.."/Scripts",ctx.json)
                 local state=new("status")
-                assert(state.version==5,"Check R1 installation")
+                assert(state.version==6,"Check R1 installation")
                 state.loads,state.totals,state.last,state.lastDeck=old.loads,old.totals,old.last,old.lastDeck
-                old.fault="Retired by R1 v5"
+                old.fault="Retired by R1 v6"
                 ctx.state.radio=new
             end
         end
@@ -278,6 +278,14 @@ return function(req,ctx,util)
                     and w:GetOwningPlayer():GetAddress()==ctx.pc:GetAddress(),"Other interaction open")
                 active=w
                 result.instance=id(w)
+                local slider=w.mLeverSlider
+                if p.command=="status" and valid(slider) then
+                    result.lever={enabled=slider:GetIsEnabled(),visible=slider:IsVisible(),
+                        ready=w.mIsReadyForNexrState,locked=w.mIsLeverLocked,value=slider:GetValue(),
+                        position=w.mLeverPosition,lerp=w.mIsleverLerping}
+                    local panel=w.BPW_ProjectAssemblyLaunch
+                    if valid(panel) then result.lever.assembly=panel:IsVisible() end
+                end
             end
         end
         result.open=active~=nil
@@ -287,7 +295,7 @@ return function(req,ctx,util)
             if p.command=="open" then
                 assert(not active and not hud.mGameUI:HasActiveInteractWidget(),"Close existing UI first")
                 assert(result.current=="GP_Project_Assembly_Phase_3" and result.target=="GP_Project_Assembly_Phase_4"
-                    and result.ready and result.state==0,"Phase 4 not ready")
+                    and result.ready and (result.state==0 or result.state==1),"Phase 4 not ready")
                 local count=0
                 for _ in pairs(result.paid) do count=count+1 end
                 assert(count==4 and result.paid.Desc_SpaceElevatorPart_7_C==500

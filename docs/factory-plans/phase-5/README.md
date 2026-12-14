@@ -1,6 +1,8 @@
 # Phase 5 engineering brief
 
-**First move** — protect the remaining rocket and pasta lots. Stage 100 Fused Modular Frames, 250 Radio Control Units and 500 Cooling Systems for Matter Conversion in separately labelled stock. Audit R1, N2 and N3 outbound stores before moving anything. Release no reserved Phase 4 inventory. Record the launch and confirm the new targets in the game.
+**Phase 5 is active.** The December 13 launch and all four orders below were confirmed in game. The [launch record](../../phase-4-execution.md) links both saves.
+
+**First move** — reserve 100 Fused Modular Frames at N2, 250 Radio Control Units at R1 and 500 Cooling Systems at N3 for Matter Conversion. Keep each in its dedicated outbound store until payment. At 20:50 Pacific the three stores held 148, 234 and 235 respectively. The R1 dispatch target is now 250. Hamburg supplied the first 200 Aluminum Casings. Verify delivery at the manufacturer and the outbound bin. At 3/min the remaining 265 Cooling Systems require about 89 productive minutes. Count finished stock before releasing the lot. Read the Tier 9 payment grid before spending it.
 
 [Demand and capacity by item](capacity.csv) · [Research and construction lots](procurement.csv) · [Regional rail and warehouse criteria](../../23-regional-network.md) · [Phase 4 handover](../../phase-4-execution.md)
 

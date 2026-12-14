@@ -72,4 +72,9 @@ assert(not pcall(call,"close","different"))
 assert(calls==1)
 assert(call("close","open-screen").dispatched)
 assert(calls==2 and not call("status").open)
+tower.GetSpaceElevatorState=function() return 1 end
+assert(call("open").dispatched and call("status").state==1)
+assert(call("close","open-screen").dispatched)
+tower.GetSpaceElevatorState=function() return 2 end
+assert(not pcall(call,"open") and calls==4)
 print("Elevator HUD tests passed")

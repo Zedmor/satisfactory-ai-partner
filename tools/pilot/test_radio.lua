@@ -58,7 +58,11 @@ assert(poll("preview").status=="ready" and mine.n==100)
 out.n=100;tick("batch ready")
 batch=201;tick("batch ready")
 batch=200;assert(poll("preview").status=="ready")
-out.n=200;tick("batch ready");out.n=0
+out.n=200;tick("batch ready")
+batch=250;out.n=234;assert(poll("preview").status=="ready")
+out.n=250;tick("batch ready")
+batch=251;out.n=100;tick("batch ready")
+batch=200;out.n=0
 mine.n=94;assert(tick("holding").checks.RawQuartz=="reserve")
 mine.n=95;assert(tick("sent").last.quantity==95)
 assert(dest.n==155 and mine.n==0)

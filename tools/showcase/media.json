@@ -676,5 +676,35 @@
   },
   "/archive/cad/coal8.png": {
     "sha256": "90b30cd71a0e4991e7e5fa2a143a77c2ff1fee0fd67bd5876029493d1569c588"
+  },
+  "/archive/history/paid.png": {
+    "sha256": "c661f8960da63a89a4572a3cbb5a0107682f3a99894bee97c0089d4ea6d61750"
+  },
+  "/archive/history/launch.png": {
+    "sha256": "5df7f8d24c6379fd8f2ac64b91856f97eff9222f0c02a23dd216dafcb28c3658"
+  },
+  "/archive/e1/E1-inlet.png": {
+    "sha256": "9d9c9c3cbba75934de4f57aa5bd7ed0f90159d5bc6df22e1ed1a62836c97ff22"
+  },
+  "/archive/e1/E1-orbit.png": {
+    "sha256": "0ed56d011d7ee8249b5eb76ee987ce36a6264c1c042e42e416b74cfad072e6e6"
+  },
+  "/archive/e1/Load-hud.png": {
+    "sha256": "1d059f490719d90897884d1aa5e5037760528ce7363548c6c6b98bf28562e298"
+  },
+  "/archive/e1/Seal-hud.png": {
+    "sha256": "35e7e6c72e2209705f7ea59e7cf7efbe0a8684de9638404e6f0b09c6532ba828"
+  },
+  "/archive/e1/Send-hud.png": {
+    "sha256": "aef33ec7c184c979622d4a5fb3d6c4b89035f252437cb22dc8a7a811de68e688"
+  },
+  "/archive/e1/Next-hud.png": {
+    "sha256": "7fc5ae5dc1be16c300dacf19a266d4c5d0d40b804af968e2567962f8cc994d5c"
+  },
+  "/archive/cad/paid.png": {
+    "sha256": "acd628610b1465f7bc9e1f8bccac2fc544292ef729e784903ed8c3d0847f5b43"
+  },
+  "/archive/cad/launch.png": {
+    "sha256": "84967f167f37d4767b9e6a9ae92621999288b3887c601969f112349e2dce32fd"
   }
 }

@@ -1235,5 +1235,98 @@
     ],
     "photo": "Petroleum coke generators · Dec 13 world",
     "gallery": "phase4-hub-power-01"
+  },
+  {
+    "id": "paid",
+    "at": 1797223464,
+    "play": 444308,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      500,
+      500,
+      250,
+      100
+    ],
+    "sha": "593fac46c0fff282b345d5776be3ac2b38fe1dedc6a5c77af0f5a7b423ce7ac0",
+    "area": "e1",
+    "job": "p4-elevator",
+    "title": "One last cube, then the elevator is full",
+    "text": "The last two rockets arrived first. At C8, the accelerator spent four minutes turning a Pressure Conversion Cube and 200 Copper Powder into the final Nuclear Pasta. The drawing shows the receiving lines under the elevator. This save still holds all 1,350 parts. You can pull the lever yourself.",
+    "machines": 307,
+    "bins": 176,
+    "output": [
+      [
+        "Nuclear Pasta",
+        5
+      ],
+      [
+        "Thermal Propulsion Rocket",
+        14
+      ],
+      [
+        "Copper Powder",
+        2400
+      ],
+      [
+        "Cooling System",
+        180
+      ]
+    ],
+    "photo": "Space Elevator receiving yard · Dec 13 world",
+    "gallery": "save-paid"
+  },
+  {
+    "id": "launch",
+    "at": 1797223766,
+    "play": 444607,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      500,
+      500,
+      250,
+      100
+    ],
+    "sha": "cfa7d8833711dc604e428dee201c4bfc9daae535d03a6214c2754783261526a0",
+    "phase4PaidAt": 1797223464,
+    "area": "e1",
+    "job": "p4-elevator",
+    "title": "Phase 4 complete. What does it take to do it again?",
+    "text": "The elevator has taken the cargo. The next order calls for 1,000 Nuclear Pasta, and making Singularity Cells will take another 100 at standard recipes. At the old rate of 15 per hour, that is more than 73 hours on one accelerator. The first expansion decisions are how to bring in copper and how to power the next machines.",
+    "machines": 307,
+    "bins": 176,
+    "output": [
+      [
+        "Aluminum Casing",
+        3600
+      ],
+      [
+        "Cooling System",
+        180
+      ],
+      [
+        "Fused Modular Frame",
+        9
+      ],
+      [
+        "Copper Powder",
+        2400
+      ]
+    ],
+    "photo": "Space Elevator after shipment · Dec 13 world",
+    "gallery": "phase4-launch-01"
   }
 ]
