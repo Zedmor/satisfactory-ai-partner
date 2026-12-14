@@ -132,7 +132,10 @@
       "T1-exterior": "Turbo motor hall",
       "T1-docks": "Motor dispatch",
       "T1-belts": "Material handling",
-      "Motor-windows": "T1 · Looking into the turbo motor hall"
+      "Motor-windows": "T1 · Looking into the turbo motor hall",
+      "Dock-arrival": "Rocket hall · The new service deck",
+      "Dock-level": "Motor hall · South end of the deck",
+      "Link-view": "Landing between the two flights"
     },
     "t2": {
       "Rocket-exterior": "Rocket and turbo motor halls",

@@ -48,7 +48,9 @@ document.addEventListener('click',e=>{
  overlay.showModal();
  control.focus();
 });
-function checkpointLink(j,at=j.at){
+function checkpointLink(j,at=j.at,matching){
+ const linked=checkpoints.find(s=>s.job===j.id&&(matching?s.id===matching:at===j.at));
+ if(linked)return `<a class="save-link" href="#saves/${linked.id}">Saved world · ${esc(linked.title)} ↓</a>`;
  const save=checkpoints.filter(s=>s.at>=at && s.at-at<=86400).at(-1);
  if(!save)return '';
  const delta=Math.ceil((save.at-at)/60);
@@ -59,7 +61,7 @@ function story(r){
  const url=save?'#saves/'+j.id:'#queue/'+j.id+(post?'/'+Math.round(r.at*1000):'');
  return `<article><div class="carousel"></div><section><small><span class="${post?'violet':save?'gold':'mint'}">${post?'Discord · Foreman':save?'Saved world':'✓ Completed'}</span> &nbsp; ${time(r.at)}</small>
  <h3><a href="${url}">${esc(r.title)}</a></h3>${r.text?'<p>'+esc(r.text.split('\n\n')[0])+'</p>':''}
- <div class="meta">${locations(r).map(place).join('')}${save?`<a class="save-link" href="${url}">Download save · ${(j.size/1048576).toFixed(1)} MiB ↓</a>`:checkpointLink(j,r.at)}</div></section></article>`;
+ <div class="meta">${locations(r).map(place).join('')}${save?`<a class="save-link" href="${url}">Download save · ${(j.size/1048576).toFixed(1)} MiB ↓</a>`:checkpointLink(j,r.at,r.checkpoint)}</div></section></article>`;
 }
 function archive(){
  const rows=checkpoints.slice().reverse();

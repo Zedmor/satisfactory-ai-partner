@@ -81,6 +81,8 @@ def rss(model, domain, *, identity=None):
         body = f"<p><strong>{escape(label)}</strong> · {source}</p>"
         if source == "Saves":
             body += f'<p><a href="{root}#saves/{key}">Download this checkpoint and check required mods</a></p>'
+        elif story.get("checkpoint"):
+            body += f'<p><a href="{root}#saves/{story["checkpoint"]}">Open the saved world from this report</a></p>'
         panels = story.get("panels", [])
         if not panels and job.get("cover"):
             panels = [{"area": area, "caption": label, "src": job["cover"]}]

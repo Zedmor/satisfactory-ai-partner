@@ -559,5 +559,20 @@
   },
   "/archive/n3/A-02-built.png": {
     "sha256": "34b04287e61a39a10843fe67c0990f7e593b2ba19d5b37943effd00900e33e2e"
+  },
+  "/archive/t1/Dock-arrival.png": {
+    "sha256": "3f156e2efef00b2c1c868e42518fee1e287498fea9707bbaaa65d78bbc3fcd69"
+  },
+  "/archive/history/pier.png": {
+    "sha256": "3f156e2efef00b2c1c868e42518fee1e287498fea9707bbaaa65d78bbc3fcd69"
+  },
+  "/archive/t1/Dock-level.png": {
+    "sha256": "58eb41d8ba94018ed874ead5d616b173722eedd87b0c4884a1ba86bb78a4ecaf"
+  },
+  "/archive/t1/Link-view.png": {
+    "sha256": "123224ca451b61d68a9195beb7510884477c2a3254b5dd798764540854455b19"
+  },
+  "/archive/t1/A-03-built.png": {
+    "sha256": "42b899b98edfa580a3e7110d90f8d513bbcd180735d0e3ad0f5875e880005f18"
   }
 }

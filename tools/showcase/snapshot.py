@@ -438,9 +438,13 @@ def build(domain="example.org", *, feed_identity=None):
     for key, story in zip(catalog, stories, strict=True):
         illustrate(story, panels.get(key, []), images, sites)
     saves = releases(files, read("saves.json"), images, STATE / "checkpoints")
+    by_report = dict(zip(catalog, stories, strict=True))
     for save in saves:
         gallery = save.pop("gallery", None)
         if gallery:
+            story = by_report.get(gallery)
+            if story and story["job"] == save["job"]:
+                story["checkpoint"] = save["id"]
             illustrate(save, panels[gallery], images, sites)
             # RSS and both browser galleries open on the same historical view.
             extra = [p for p in save["panels"] if p["src"] != save["cover"]]

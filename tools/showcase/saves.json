@@ -1143,5 +1143,51 @@
     ],
     "photo": "Cooling hall and viaduct · Dec 13 world",
     "gallery": "phase4-n3-access-01"
+  },
+  {
+    "id": "pier",
+    "at": 1797217664,
+    "play": 438627,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      500,
+      500,
+      208,
+      77
+    ],
+    "sha": "09e2aa274cc3493a6f1f69dc9fb1928e93c51ab4bd690a2663dcaceb54047026",
+    "area": "t1",
+    "job": "p4-turbo",
+    "title": "One deck for the propulsion halls",
+    "text": "Walk south from rocket assembly along the 80 m deck. At the far end, the stairs descend 24 m to the cooling hall. The tree beside the rest landing ruled out a straighter route. The service deck connects the doors and the dispatcher moves the parts. A gap between cooling deliveries briefly stopped the motor line. Production restarted after a shipment of 40 cooling systems.",
+    "machines": 307,
+    "bins": 176,
+    "output": [
+      [
+        "Turbo Motor",
+        25
+      ],
+      [
+        "Thermal Propulsion Rocket",
+        36
+      ],
+      [
+        "Cooling System",
+        198
+      ],
+      [
+        "Nuclear Pasta",
+        15
+      ]
+    ],
+    "photo": "Rocket hall and service deck · Dec 13 world",
+    "gallery": "phase4-propulsion-access-01"
   }
 ]

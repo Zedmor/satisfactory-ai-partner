@@ -31,6 +31,7 @@ const series={
  halfway:['Thermal Propulsion Rocket','Nuclear Pasta','Pressure Conversion Cube','Copper Powder'],
  glazing:['Turbo Motor','Thermal Propulsion Rocket','Cooling System','Pressure Conversion Cube'],
  access:['Cooling System','Turbo Motor','Thermal Propulsion Rocket','Nuclear Pasta'],
+ pier:['Turbo Motor','Thermal Propulsion Rocket','Cooling System','Nuclear Pasta'],
  'split-feeds':['Fused Modular Frame','Cooling System','Heat Sink','Turbo Motor'],
  'cube-supply':['Pressure Conversion Cube','Copper Powder','Nuclear Pasta','Copper Ingot']
 };
