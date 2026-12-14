@@ -33,6 +33,22 @@ class QueueTests(unittest.TestCase):
         self.assertNotIn("fallback", ok)
         self.assertIn("40% fallback", f.powder_reserve(self.data.__getitem__, 335))
 
+    def test_c8_does_not_bank_future_freight_before_first_draw(self):
+        self.data["getStorageInv"] = [dict(ID="Build_StorageContainerMk2_C_2147230557", Inventory=[])]
+        part = dict(ClassName=f.NORTH["p4-pasta"][0], RemainingCost=4, TotalCost=100)
+        self.data["getSpaceElevator"] = [dict(CurrentPhase=[part])]
+        case = f.powder_reserve(self.data.__getitem__, 700, supplied=True)
+        self.assertIn("C6 alone 380", case)
+        self.assertIn("47/min 464", case)
+        self.assertIn("fallback", case)
+        part["RemainingCost"] = 1
+        case = f.powder_reserve(self.data.__getitem__, 600, supplied=True)
+        self.assertIn("C6 alone 400", case)
+        self.assertIn("47/min 400", case)
+        self.assertNotIn("fallback", case)
+        part["RemainingCost"] = 0
+        self.assertIn("C6 alone 600", f.powder_reserve(self.data.__getitem__, 600, supplied=True))
+
     def test_polymer_start_is_observed_and_never_auto_accepted(self):
         grid = dict(AssociatedCircuits=[12], BatteryCapacity=100, BatteryPercent=12.4,
                     PowerConsumed=120, PowerProduction=250, FuseTriggered=False)

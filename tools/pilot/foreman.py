@@ -1438,11 +1438,15 @@ def powder_reserve(api, inlet, supplied=False):
     remaining = part["RemainingCost"]
     need(0 <= remaining <= part["TotalCost"] == 100, "Check pasta order")
     if supplied:
-        # 47/min planning case includes W1. Always show how long C6 can
-        # maintain a 50/min draw on its 40/min independent supply alone.
-        balance = powder - 12 * remaining
-        flag = " · check 40% fallback" if balance < 400 else ""
-        return f"powder {powder} · projected balance {balance} at 47/min · {max(0,powder-400)//10} min to reserve without W1{flag}"
+        # Clock alone cannot establish W1 deliveries. Allow an immediate
+        # 200-unit draw, then four minutes of C6 receipts between batches.
+        intervals = max(0, remaining - 1)
+        required = remaining * 200
+        independent = powder + intervals * 4 * 40 - required
+        assisted = powder + intervals * 4 * 47 - required
+        flag = " · check 40% fallback" if independent < 400 else ""
+        return (f"powder {powder} · final balance at 40/min from C6 alone {independent}"
+                f" · if W1 supports 47/min {assisted}{flag}")
     # At 42%, C8 uses 42/min. Allow 39.5/min instead of C6's rated 40.
     floor = powder - math.ceil(remaining * 2.5 / .21)
     flag = " · check 40% fallback" if floor < 400 else ""
