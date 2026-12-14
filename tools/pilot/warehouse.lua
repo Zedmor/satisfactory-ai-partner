@@ -249,8 +249,8 @@ return function(req,ctx,util)
     local bag
     if not util.vehicle then bag=pawn:GetInventory() end
     if op=="elevator_screen" then
-        assert(p.command=="status" and not p.commit and p.session=="test" and
-            pawn:HasAuthority() and not util.vehicle,"Read-only elevator inspection")
+        assert((p.command=="status" or p.command=="open" or p.command=="close") and not p.commit and p.session=="test" and
+            pawn:HasAuthority() and not util.vehicle,"Local elevator HUD only")
         local tower=only("Build_SpaceElevator_C")
         local manager=only("FGGamePhaseManager")
         local widget=tower:GetInteractWidgetClass()
@@ -263,6 +263,40 @@ return function(req,ctx,util)
             local item=id(row.ItemClass)
             assert(not result.paid[item] and row.Amount>=0,"Invalid paid ledger")
             result.paid[item]=row.Amount
+        end
+        -- The game owns the lever, payment and phase transition. Bind only its stock UI.
+        local hud=ctx.pc.MyHUD
+        assert(id(widget)=="BPW_SpaceElevator_C" and valid(hud) and valid(hud.mGameUI),"Check elevator HUD")
+        local active
+        for _,el in ipairs(hud.mGameUI:GetInteractWidgetStack()) do
+            local w=el:get()
+            if valid(w) and w:IsVisible() then
+                assert(not active and w:GetClass():GetAddress()==widget:GetAddress()
+                    and valid(w.mInteractObject) and w.mInteractObject:GetAddress()==tower:GetAddress()
+                    and w:GetOwningPlayer():GetAddress()==ctx.pc:GetAddress(),"Other interaction open")
+                active=w
+                result.instance=id(w)
+            end
+        end
+        result.open=active~=nil
+        if p.command~="status" then
+            assert(p.tower==result.tower and not ctx.state.photoStop
+                and ctx.pc:GetViewTarget():GetAddress()==pawn:GetAddress() and not pawn:IsBuildGunEquipped(),"Check camera")
+            if p.command=="open" then
+                assert(not active and not hud.mGameUI:HasActiveInteractWidget(),"Close existing UI first")
+                assert(result.current=="GP_Project_Assembly_Phase_3" and result.target=="GP_Project_Assembly_Phase_4"
+                    and result.ready and result.state==0,"Phase 4 not ready")
+                local count=0
+                for _ in pairs(result.paid) do count=count+1 end
+                assert(count==4 and result.paid.Desc_SpaceElevatorPart_7_C==500
+                    and result.paid.Desc_SpaceElevatorPart_6_C==500 and result.paid.Desc_SpaceElevatorPart_8_C==250
+                    and result.paid.Desc_SpaceElevatorPart_9_C==100,"Check paid ledger")
+                hud:OpenInteractUI(widget,tower)
+            else
+                assert(active and result.instance==p.instance,"Elevator window changed")
+                hud:CloseInteractUIIfOpen()
+            end
+            result.dispatched=true
         end
         widget:ForEachProperty(function(prop)
             table.insert(result.controls,id(prop))
