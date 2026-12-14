@@ -10,6 +10,13 @@ header .wrap{gap:10px}
 .hero h1{margin-left:-.04em}
 .actions{flex-wrap:wrap}
 .hero .actions a{padding:10px 15px}
+.watch-tour{font-size:15px;font-weight:650;background:#10171fcc;border-color:#ffffff44}
+.watch-tour:hover,.cad-open:hover{border-color:var(--gold)}
+.cad-open{padding:5px 9px;color:var(--gold);background:#ffb3480b;border-color:#ffb34855}
+.film{width:min(96vw,125vh,1160px);color:#fff}
+.film h2{font-size:20px;margin:9px 60px 18px 4px}
+.film iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(94dvh - 125px);border:0;background:#000}
+.film a{display:inline-block;margin:12px 4px 0;font-size:14px}
 .goal .pace{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;font-size:13px;line-height:1.25}
 .pace [aria-hidden]{font-size:19px;color:var(--gold)}
 .goal:hover strong,.goal:focus-visible strong{color:var(--gold);text-decoration:underline;text-underline-offset:4px}

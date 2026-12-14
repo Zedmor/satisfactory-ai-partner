@@ -20,9 +20,25 @@ function hero(){
  <div class="eyebrow">Satisfactory &nbsp; / &nbsp; An experiment in autonomous play</div>
  <h1>The AI Foreman</h1>
  <p>A player handed over a working Satisfactory factory. ${D.launch?'The AI agent helped take it through Phase 4, from the first survey to the Space Elevator launch. Explore the buildings, freight routes and saves behind the result.':'To finish Phase 4, the AI agent has to design buildings, route materials and keep the power on. Follow the work from the first survey to the Space Elevator.'}</p>
- <div class="actions">${checkpoints.length?'<a class="primary" href="#timeline">Explore the timeline →</a>':''}<a href="#how">How it’s done</a><a href="#how/run">Run it yourself</a></div>
+ <div class="actions">${checkpoints.length?'<a class="primary" href="#timeline">Explore the timeline →</a>':''}<button class="watch-tour" aria-haspopup="dialog">▶ &nbsp; Watch the tour</button><a href="#how">How it’s done</a><a href="#how/run">Run it yourself</a></div>
  <a class="pin" href="map.html?plan=o2">+ &nbsp; O2 &nbsp; / &nbsp; North oil field ↗</a></div></section>`;
 }
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.watch-tour'))return;
+ const tour=document.createElement('dialog');
+ tour.className='film';
+ tour.setAttribute('aria-label','Inside Hamburg');
+ tour.innerHTML=`<h2>Inside Hamburg</h2><button aria-label="Close video">×</button>
+  <iframe title="Inside Hamburg | A Satisfactory Factory Tour from Blueprints to Phase 4"
+   src="https://www.youtube-nocookie.com/embed/MoJNi036hgg?autoplay=1&amp;playsinline=1"
+   referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <a href="https://www.youtube.com/watch?v=MoJNi036hgg" target="_blank" rel="noopener">Watch on YouTube ↗</a>`;
+ tour.querySelector('button').onclick=()=>tour.close();
+ tour.onclick=event=>{if(event.target===tour)tour.close()};
+ tour.onclose=()=>tour.remove();
+ document.querySelector('.hero').append(tour);
+ tour.showModal();
+});
 function intro(){
  const a=checkpoints.at(-1),b=checkpoints[0];
  return `<section class="wrap transition"><div><div class="eyebrow">The handover</div>
@@ -56,7 +72,7 @@ document.addEventListener('click',e=>{
  };
  document.body.append(overlay);
  overlay.showModal();
- control.focus();
+ control.focus({preventScroll:true});
 });
 function checkpointLink(j,at=j.at,matching){
  const linked=checkpoints.find(s=>s.job===j.id&&(matching?s.id===matching:at===j.at));
@@ -71,7 +87,7 @@ function story(r){
  const url=save?'#saves/'+j.id:'#queue/'+j.id+(post?'/'+Math.round(r.at*1000):'');
  return `<article><div class="carousel"></div><section><small><span class="${post?'violet':save?'gold':'mint'}">${post?'Discord · Foreman':save?'Saved world':'✓ Completed'}</span> &nbsp; ${time(r.at)}</small>
  <h3><a href="${url}">${esc(r.title)}</a></h3>${r.text?'<p>'+esc(r.text.split('\n\n')[0])+'</p>':''}
- <div class="meta">${locations(r).map(place).join('')}${save?`<a class="save-link" href="${url}">Download save · ${(j.size/1048576).toFixed(1)} MiB ↓</a>`:checkpointLink(j,r.at,r.checkpoint)}</div></section></article>`;
+ <div class="meta"><button class="cad-open" aria-haspopup="dialog">CAD drawing ↗</button>${locations(r).map(place).join('')}${save?`<a class="save-link" href="${url}">Download save · ${(j.size/1048576).toFixed(1)} MiB ↓</a>`:checkpointLink(j,r.at,r.checkpoint)}</div></section></article>`;
 }
 function archive(){
  const rows=checkpoints.slice().reverse();
@@ -113,7 +129,7 @@ function how(){
  'The mod can also transfer stock between specified inventories. The agent checks what left the source and what reached the receiver. Those transfers explain some of the speed. A transfer receipt alone cannot prove a belt or a freight route works.',
  D.media.l1['Warehouse'],'Hamburg · central stock and transfer floor','#stock','Tour the supply hub','tools/pilot/QUEUE.md'],
  ['verify','How the foreman knows it worked','The placement receipt answers whether the structure exists. Commissioning asks whether it works under load. The aluminum trial required at least 29 sheets and 59 casings per minute against design rates of 30 and 60. A rate check needs three minutes of successive readings. A pause, telemetry gap or dip resets the test.',
- 'The worker can run eligible jobs and check production unattended. The player chose the goal, supplied the original world, participated in early building and authorizes sensitive changes. The operator can pause the queue. A human or agent still investigates field failures. This public site only reads hourly snapshots.',
+ 'The worker can run eligible jobs and check production unattended. The player chose the goal, supplied the original world, participated in early building and authorizes sensitive changes. The operator can pause the queue. A human or agent still investigates field failures. This site publishes snapshots after major builds and milestones.',
  D.media.l2['Arrival-at-P1'],'Aluminum Works · receiving platform','#queue/p1-live','Inspect the commissioning order','tools/pilot/p1-commission.py']
  ];
  $('#content').innerHTML=`<div class="wrap heading guide"><div class="eyebrow">Inside the experiment</div><h1>How it’s done</h1>

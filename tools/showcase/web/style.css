@@ -90,7 +90,8 @@ em{font-style:normal;font-size:14px;letter-spacing:0}
 .plates figure{max-width:680px}
 .plates .picture{background:#0b141e}
 figcaption{margin-top:8px}
-dialog{position:relative;max-width:96vw;border:none;background:var(--panel);border-radius:10px;padding:12px}
+/* Keep modal focus in the viewport even when opened far down the feed. */
+dialog{position:fixed;inset:0;margin:auto;max-width:96vw;border:none;background:var(--panel);border-radius:10px;padding:12px}
 dialog img{display:block;max-width:92vw;max-height:82vh;object-fit:contain}
 dialog button{position:absolute;right:17px;top:17px;font-size:24px;padding:2px 14px}
 dialog::backdrop{background:#010509e6}

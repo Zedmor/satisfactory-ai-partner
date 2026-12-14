@@ -24,6 +24,27 @@ def write(path, data):
     tmp.replace(path)
 
 
+def order_marks(orders, baseline):
+    # Nuclear Pasta recurs with a larger target. Its previous baseline and
+    # quarter receipts belong only to Phase 4.
+    for i, order in enumerate(orders):
+        goal = order["goal"]
+        item = order["item"]
+        phase5 = (item, goal) in {
+            ("Nuclear Pasta", 1000),
+            ("Biochemical Sculptor", 1000),
+            ("AI Expansion Server", 256),
+            ("Ballistic Warp Drive", 200),
+        }
+        if goal <= 0 or (not phase5 and item not in baseline):
+            continue
+        start = 0 if phase5 else baseline[item]
+        key = f"phase5-{item.lower().replace(' ', '-')}" if phase5 else f"order-{i}"
+        for mark in (25, 50, 75, 100):
+            if 100 * order["delivered"] >= mark * goal and start < mark:
+                yield f"{key}-{mark}"
+
+
 def run():
     cfg = json.loads((STATE / "capture.json").read_bytes())
     out = STATE / "pending"
@@ -61,14 +82,9 @@ def run():
                 [root / "scripts/factory-flow", "--json"], timeout=15
             )
         )
-        for i, order in enumerate(status["elevator"]):
-            if order["goal"] > 0 and status["at"] >= cfg["since"]:
-                for mark in (25, 50, 75, 100):
-                    if (
-                        100 * order["delivered"] >= mark * order["goal"]
-                        and cfg["baseline"][order["item"]] < mark
-                    ):
-                        events.setdefault(f"order-{i}-{mark}", status["at"])
+        if status["at"] >= cfg["since"]:
+            for key in order_marks(status["elevator"], cfg["baseline"]):
+                events.setdefault(key, status["at"])
     write(ledger, json.dumps(events).encode())
     times = []
     for path in Path(cfg["folder"]).iterdir():

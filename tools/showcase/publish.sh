@@ -5,4 +5,4 @@ umask 077
 dir="$HOME/.local/state/factory-showcase"
 cd "$(dirname "$0")/../.."
 export PATH="$dir/venv/bin:/usr/local/bin:/usr/bin:/bin"
-exec /usr/bin/timeout 6m "$dir/venv/bin/python" -B tools/showcase/publish.py
+exec /usr/bin/timeout 6m "$dir/venv/bin/python" -B tools/showcase/publish.py "$@"

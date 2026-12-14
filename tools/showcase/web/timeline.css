@@ -15,7 +15,32 @@
 .replay-chart input::-moz-range-thumb{width:var(--step);height:48px;border:0}
 .replay-chart span{position:absolute;max-width:100%;width:max-content;bottom:100%;padding:6px 12px;background:var(--panel);border:1px solid var(--line);border-radius:4px;font-size:14px;pointer-events:none}
 .replay-chart:focus-within{outline:2px solid var(--gold);outline-offset:4px}
-.replay-axis{color:var(--soft);font:12px/1.4 monospace;margin:9px 60px 30px}
+.replay-axis{color:var(--soft);font:12px/1.4 monospace;margin:9px 60px 14px}
+.filmstrip{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#71838f var(--panel);scrollbar-width:thin;padding:2px 0 8px;margin-bottom:21px}
+.filmstrip button{flex:0 0 clamp(108px,10vw,148px);position:relative;aspect-ratio:2/1;border:2px solid transparent;overflow:hidden;padding:0}
+.filmstrip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.68}
+.filmstrip span{position:absolute;bottom:3px;left:3px;border-radius:3px;padding:2px 6px;background:#081118df;color:white;font:bold 12px monospace}
+.filmstrip button:focus-visible{outline-offset:-5px}
+.filmstrip button[aria-pressed=true]{border-color:var(--gold)}
+.filmstrip button[aria-pressed=true] span{background:var(--gold);color:var(--bg)}
+.filmstrip button:hover img,.filmstrip button[aria-pressed=true] img{opacity:1}
+.replay-nav{position:sticky;top:0;z-index:4;background:var(--bg);padding-block:12px 4px;border-bottom:1px solid var(--line)}
+.replay-head{margin-bottom:16px}
+.replay-nav .replay-controls{margin-top:0}
+.replay-nav .filmstrip{margin-bottom:0}
+.replay-entry{padding:24px 0 12px;scroll-margin-top:var(--pinned)}
+.replay-entry:last-child{min-height:calc(100dvh - var(--pinned) - 100px)}
+.replay-entry .replay-rates{border-bottom:none}
+.replay-entry+.replay-entry{border-top:1px solid var(--line)}
+.replay-list{overflow-anchor:none}
+@media(max-width:880px),(max-height:660px){
+ .replay-nav .replay-axis{margin:3px 0 6px}
+ .replay-chart{height:32px}
+ .replay-nav{padding-block:6px 2px}
+ .replay-nav .filmstrip button{flex-basis:92px}
+ .replay-entry{padding-top:16px}
+}
+@media(max-height:460px){.replay-nav .filmstrip{display:none}}
 .replay-stage{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);gap:4%;align-items:start}
 .replay-story h2{margin:10px 0 0;font-size:clamp(25px,2.4vw,36px);text-wrap:balance}
 .replay p{color:#c5cfd6;text-wrap:pretty}

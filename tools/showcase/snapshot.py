@@ -478,6 +478,10 @@ def build(domain="example.org", *, feed_identity=None):
     if abs(board["time"] - time.time()) > 180:
         raise ValueError("Stale job board")
     sites = read("sites.json")
+    for area in sites["labels"]:
+        bank, name = sites["cad"][area].split("/")
+        if name not in images[bank]:
+            raise ValueError("Missing project drawing for " + area)
     attach_covers(jobs, images, sites)
     panels = read("illustrations.json")
     for key, story in zip(catalog, stories, strict=True):
@@ -490,12 +494,22 @@ def build(domain="example.org", *, feed_identity=None):
             if story and story["job"] == save["job"]:
                 story["checkpoint"] = save["id"]
             illustrate(save, panels[gallery], images, sites)
-            # RSS and both browser galleries open on the same historical view.
-            extra = [p for p in save["panels"] if p["src"] != save["cover"]]
-            save["panels"] = [
-                {"area": save["area"], "src": save["cover"], "caption": save["photo"]},
-                *extra,
-            ]
+        # A plan extracted from this exact save follows the in-game photo.
+        drawing = images["cad"][save["id"]]
+        save["panels"] = [
+            {"area": save["area"], "src": save["cover"], "caption": save["photo"]},
+            {
+                "area": save["area"],
+                "src": drawing,
+                "cad": True,
+                "caption": "CAD · Plan and elevation from this save",
+            },
+            *(
+                p
+                for p in save.get("panels", [])
+                if p["src"] not in (save["cover"], drawing)
+            ),
+        ]
     model = dict(
         sites=sites,
         saves=saves,

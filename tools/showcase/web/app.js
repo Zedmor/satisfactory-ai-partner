@@ -83,8 +83,8 @@ function slides(r){
  const {j}=r,area=j.area||'factory';
  if(r.source==='Saves'){
   const selected=new Map([[j.cover,{src:j.cover,caption:j.photo,alt:j.title+' · '+j.photo,shot:true}]]);
-  for(const {src,caption} of j.panels||[]){
-   if(!selected.has(src))selected.set(src,{src,caption,alt:caption,shot:!!assets.get(src)?.shot});
+  for(const {src,caption,cad} of j.panels||[]){
+   if(!selected.has(src))selected.set(src,{src,caption,cad,alt:j.title+' · '+caption,shot:!!assets.get(src)?.shot});
   }
   return [...selected.values()];
  }
@@ -96,16 +96,23 @@ function slides(r){
   return D.media[bank]?.[name];
  })??media(j.area).map(([,src])=>src);
  const annotated=panels.map(p=>p.src);
- // Keep job-specific views ahead of the site overview. Drawings follow the photos.
+ // Every report opens with a site view, followed by its checkpoint or project drawing.
  const order=[D.sites.jobs?.[j.id]&&j.cover,...annotated,...shots,...extras,j.cover];
  const photos=order.filter(src=>assets.get(src)?.shot);
  const paths=new Set([...photos,...annotated,j.cover,...extras].filter(Boolean));
- return [...paths].map(src=>{
+ const [bank,key]=(r.checkpoint?'cad/'+r.checkpoint:D.sites.cad[area]).split('/');
+ const drawing=D.media[bank][key];
+ paths.delete(drawing);
+ const frames=[...paths].map(src=>{
   const asset=assets.get(src),panel=captions.get(src);
   const caption=panel?.caption||asset?.caption||'Site illustration';
   const site=panel?.area||asset?.area||area;
   return {src,caption,alt:label(site)+' · '+caption,shot:asset?.shot};
  });
+ const title=bank==='cad'?checkpoints.find(s=>s.id===key)?.title||label(area):label(area);
+ const caption='CAD · '+(bank==='cad'?'Saved layout':'Project drawing');
+ frames.splice(1,0,{src:drawing,caption,alt:title+' · '+caption,cad:true});
+ return frames;
 }
 const arrow=(direction,d)=>'<button class="slide-'+direction+'" aria-label="'+direction+' image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg></button>';
 const galleries=new WeakMap();
@@ -236,7 +243,10 @@ function stock(){
  });
 }
 
+let stopTimeline;
 function route(){
+ stopTimeline?.();
+ stopTimeline=null;
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
  const [view,id,report]=location.hash.slice(1).split('/');
  const page=['queue','operations','stock','how','saves','timeline'].includes(view)?view:'news';
@@ -246,8 +256,8 @@ function route(){
   if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
  if(page==='timeline'&&checkpoints.length){
-  timeline(id);
   window.scrollTo(0,0);
+  stopTimeline=timeline(id);
   return;
  }
  if(page==='queue')queue(id);else if(page==='operations')operations(id);else if(page==='stock')stock();else if(page==='how')how();else if(page==='saves'||page==='timeline')archive();else news(id);
@@ -280,7 +290,8 @@ function showSlide(index){
  description.textContent=(n===1?'':(viewing.index+1)+' / '+n+'  ·  ')+item.alt;
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-image]');
+ const cad=e.target.closest('.cad-open');
+ const b=cad?cad.closest('article').querySelector('.picture'):e.target.closest('[data-image]');
  if(!b)return;
  const gallery=galleries.get(b);
  if(gallery)viewing={...gallery,index:gallery.index()};
@@ -289,7 +300,7 @@ document.addEventListener('click',e=>{
   const buttons=group?[...group.querySelectorAll('[data-image]')]:[b];
   viewing={items:buttons.map(el=>({src:el.dataset.image,alt:el.querySelector('img').alt})),index:buttons.indexOf(b)};
  }
- showSlide(viewing.index);
+ showSlide(cad?viewing.items.findIndex(item=>item.cad):viewing.index);
  photo.showModal();
 });
 previous.onclick=()=>showSlide(viewing.index-1);
@@ -325,9 +336,5 @@ large.onpointerup=e=>{
  startTouch=null;
  if(Math.abs(dx)>Math.max(36,Math.abs(dy)*1.5))showSlide(viewing.index+(dx<0?1:-1));
 };
-function tick(){
- const stale=Date.now()/1000-D.at>5400;
- $('#time').textContent=(stale?'Last available':D.paused?'Game paused':'Snapshot')+' · '+time(D.at);
- $('#time').classList.toggle('gold',stale);
-}
-tick();setInterval(tick,60000);window.onhashchange=route;route();
+$('#time').textContent=(D.paused?'Paused snapshot':'Snapshot')+' · '+time(D.at);
+window.onhashchange=route;route();

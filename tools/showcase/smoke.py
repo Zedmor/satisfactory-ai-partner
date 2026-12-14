@@ -21,19 +21,35 @@ def check_timeline(p, checkpoints):
         jump.select_option(str(i))
         assert p.url.endswith("#timeline/" + save["id"])
         assert rail.input_value() == str(i)
-        assert p.locator(".replay-story h2").inner_text() == save["title"]
         assert (
-            p.locator(".replay-photo .picture").get_attribute("data-image")
+            p.locator(".replay-entry[aria-current] .replay-story h2").inner_text()
+            == save["title"]
+        )
+        assert (
+            p.locator(
+                ".replay-entry[aria-current] .replay-photo .picture"
+            ).get_attribute("data-image")
             == save["cover"]
         )
-        assert p.locator(".replay-rates b").all_text_contents() == [
-            f"{rate:,}" for _, rate in save["output"]
-        ]
-        link = p.locator(".replay-story .primary")
+        assert p.locator(
+            ".replay-entry[aria-current] .replay-rates b"
+        ).all_text_contents() == [f"{rate:,}" for _, rate in save["output"]]
+        link = p.locator(".replay-entry[aria-current] .replay-story .primary")
         assert link.get_attribute("href") == "#saves/" + save["id"]
     assert p.get_by_label("Next milestone", exact=True).is_disabled()
     rail.press("Home")
     assert p.url.endswith("#timeline/" + rows[0]["id"])
+    strip = p.locator(".filmstrip")
+    if strip.evaluate("el=>el.scrollWidth > el.clientWidth + 500"):
+        strip.hover()
+        p.mouse.wheel(420, 0)
+        p.wait_for_function(
+            "Number(document.querySelector('.replay-chart input').value)>0"
+        )
+        p.locator(".replay-entry").last.evaluate("el=>el.scrollIntoView()")
+        p.wait_for_function("location.hash === '#timeline/' + D.saves[0].id")
+        assert abs(p.locator(".replay-nav").bounding_box()["y"]) <= 1
+        rail.press("Home")
     if len(rows) > 1:
         rail.press("ArrowRight")
         assert jump.input_value() == "1"
@@ -44,10 +60,10 @@ def check_timeline(p, checkpoints):
     p.reload()
     assert rail.input_value() == str(min(1, len(rows) - 1))
     rail.press("End")
-    p.locator(".replay-photo .picture").click()
+    p.locator(".replay-entry[aria-current] .replay-photo .picture").click()
     assert p.locator("#photo[open] img").get_attribute("src") == rows[-1]["cover"]
     p.keyboard.press("Escape")
-    p.locator(".replay-story .primary").click()
+    p.locator(".replay-entry[aria-current] .replay-story .primary").click()
     p.wait_for_selector(".checkpoint")
     assert p.url.endswith("#saves/" + rows[-1]["id"])
     print("Verified timeline", len(rows), flush=True)
@@ -99,6 +115,32 @@ def preview_launch(p):
     p.reload()
 
 
+def close_from_depth(p, selector, touch=False):
+    trigger = p.locator(selector).first
+    trigger.evaluate("b=>b.scrollIntoView({block:'center'})")
+    p.wait_for_timeout(150)
+    y = p.evaluate("scrollY")
+    assert y > 100
+
+    def activate(locator):
+        if touch:
+            locator.tap()
+        else:
+            locator.click()
+
+    activate(trigger)
+    dialog = p.locator("dialog[open]")
+    dialog.wait_for()
+    assert abs(p.evaluate("scrollY") - y) <= 1
+    if dialog.locator(".slide-next").is_visible():
+        activate(dialog.locator(".slide-next"))
+    activate(dialog.locator('button[aria-label^="Close"]'))
+    dialog.wait_for(state="hidden")
+    p.wait_for_timeout(150)
+    assert abs(p.evaluate("scrollY") - y) <= 1
+    assert trigger.evaluate("b=>b===document.activeElement")
+
+
 def check(url):
     origin = url.rstrip("/")
     errors = []
@@ -124,6 +166,12 @@ def check(url):
         p.wait_for_selector("article")
         assert p.locator('link[rel="alternate"]').get_attribute("href") == "feed.xml"
         assert p.locator('#updates a[href="feed.xml"]').is_visible()
+        assert p.locator(".watch-tour").is_visible()
+        assert p.locator("iframe").count() == 0
+        assert p.evaluate("feed.every(r=>slides(r)[1]?.cad && slides(r)[1].src)")
+        assert p.evaluate(
+            "D.saves.every(s=>slides({...s,j:s,source:'Saves'})[1].src === D.media.cad[s.id])"
+        )
         if origin.startswith("https:"):
             assert (
                 p.locator('link[rel="canonical"]').get_attribute("href") == origin + "/"
@@ -149,6 +197,8 @@ def check(url):
                 assert origin + "/images/" in item.findtext("description")
         print("Illustrated updates", len(stories))
         p.screenshot(path=STATE / "desktop.jpg")
+        close_from_depth(p, "#feed article:nth-child(5) .picture")
+        close_from_depth(p, ".compare .expand")
         if origin.startswith("http://127.0.0.1:"):
             preview_launch(p)
             p.locator('nav a[href="#news"]').click()
@@ -189,6 +239,10 @@ def check(url):
         p.wait_for_function("document.querySelector('.transition input').value === '1'")
         p.locator(".transition input").press("End")
         card = p.locator("article .carousel:has(.slide-next)").first
+        p.locator("article .cad-open").first.click()
+        assert "CAD ·" in p.locator("#photo[open] small").inner_text()
+        p.keyboard.press("ArrowLeft")
+        p.keyboard.press("Escape")
         card.locator(".slide-next").click()
         thumb = card.locator(".picture")
         src = thumb.get_attribute("data-image")
@@ -346,6 +400,7 @@ def check(url):
             viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True
         )
         phone.goto(origin + "/#saves/handoff", timeout=45000)
+        close_from_depth(phone, ".checkpoint:nth-of-type(6) .picture", touch=True)
         phone.locator("#chapter-handoff .picture").tap()
         gallery = phone.locator("#photo")
         touch = phone.context.new_cdp_session(phone)

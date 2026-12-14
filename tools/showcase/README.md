@@ -4,7 +4,7 @@ This optional publisher runs on the game PC. Visitors can read the build feed, s
 
 ## Explore the build
 
-Select **Explore the timeline** on the home page or open `#timeline/handoff`. Each bar represents one reviewed save in chronological order. Its height shows the number of production machines. Drag across the bars, focus the chart and use the arrow keys, or select a milestone by name. The address follows the selected save, so you can share a specific step such as `#timeline/aluminum`.
+Select **Explore the timeline** on the home page or open `#timeline/handoff`. Each bar represents one reviewed save in chronological order. Its height shows the number of production machines. Scroll down the page with the production chart pinned above the story, swipe horizontally through the filmstrip, drag across the bars, focus the chart and use the arrow keys, or select a milestone by name. The address follows the selected save, so you can share a specific step such as `#timeline/aluminum`.
 
 The numbers beside the machine and container counts show changes since the preceding save. The four hourly rates are estimates for selected products at that checkpoint. The product selection can change from one milestone to the next. Photo captions identify which world was photographed. **Save & mod list** opens that exact entry in the download archive.
 
@@ -12,11 +12,15 @@ The timeline uses the same reviewed records and galleries as the archive. A new 
 
 ## Build feed
 
-Follow **Build feed → RSS** or subscribe to `/feed.xml` in a news reader. The hourly edition combines reviewed Discord reports and finished work orders. It shows the location, an illustration and a link to the job, and a 3D link. Work without a dedicated plan opens a saved factory view, such as the Circuit 8 coal generators or the south generator deck. A report within one hour of the same job's completion replaces that completion in the combined view. Both source tabs keep their own entries. The site names, plan aliases and covers in `sites.json` apply to both formats. The offline preview uses example.org for absolute feed links. Publishing uses the verified CloudFront domain by default. To use an existing HTTPS alias, set `public_host` to the exact hostname in the private `origin.json` after configuring the certificate, CloudFront alias and DNS. Keep `domain` as the original distribution hostname to preserve RSS identifiers. The publisher checks that the alias belongs to the distribution before uploading.
+Follow **Build feed → RSS** or subscribe to `/feed.xml` in a news reader. Each edition combines reviewed Discord reports and finished work orders. It shows the location, an illustration and a link to the job, and a 3D link. Work without a dedicated plan opens a saved factory view, such as the Circuit 8 coal generators or the south generator deck. A report within one hour of the same job's completion replaces that completion in the combined view. Both source tabs keep their own entries. The site names, plan aliases and covers in `sites.json` apply to both formats. The offline preview uses example.org for absolute feed links. Publishing uses the verified CloudFront domain by default. To use an existing HTTPS alias, set `public_host` to the exact hostname in the private `origin.json` after configuring the certificate, CloudFront alias and DNS. Keep `domain` as the original distribution hostname to preserve RSS identifiers. The publisher checks that the alias belongs to the distribution before uploading.
 
 A report can have its own drawings. In `illustrations.json`, map the local report key to a list of triples containing the site key, the approved image filename without extension and a short public caption. Use `o2b` for the east polymer works within the oil collection. Each site gets its own map link and feed filter. The browser and RSS link to the individual report within its work order. Reports without an entry use the job cover. A missing image stops the export before publication.
 
-For a milestone with several views, set `gallery` in its `saves.json` entry to a reviewed key in `illustrations.json`. The saved world's own photograph leads the carousel. Additional approved views and drawings follow in the listed order. Use only imagery applicable to that checkpoint.
+For a milestone with several views, set `gallery` in its `saves.json` entry to a reviewed key in `illustrations.json`. The saved world's own photograph leads the carousel. The second image is always a plan and elevation derived from the checkpoint. Other approved views follow in the listed order. Use only imagery applicable to that checkpoint.
+
+For a new save, add its centre and width in metres to `VIEWS` in `milestone_cad.py`. From the repository root run `tools/planner/.venv/bin/python -I tools/showcase/milestone_cad.py "$state" SAVE_ID` with the planner and viewer dependencies installed. Inspect the DXF and PNG under `editions/cad` for framing and relevance. Positions come from the save. Equipment envelopes are approximate. Register the reviewed PNG as `/archive/cad/SAVE_ID.png` in `media.json` and place the exact bytes in `reviewed/SHA256.png` inside the private state directory. Only the approved illustration goes on the website. Set a project drawing for every site in `sites.json` under `cad` using `bank/stem`. The CAD button opens the matching checkpoint when available and otherwise uses the site drawing.
+
+The home page loads the Inside Hamburg player from YouTube's privacy-enhanced domain only when someone selects **Watch the tour**. Closing the dialog removes the player.
 
 ## Space Elevator launch evidence
 
@@ -55,13 +59,15 @@ Inspect the preview. Run these commands only when ready to publish to the intern
 
 ```sh
 "$state/venv/bin/python" tools/showcase/cloud.py setup
-tools/showcase/hourly.sh
+tools/showcase/publish.sh --release
 tools/showcase/install-cron.sh
 ```
 
-The dedicated S3 bucket in us-east-1 blocks public access. Its read policy targets the one CloudFront distribution. The HTTPS site accepts GET and HEAD. Only generated objects are uploaded. The publisher checks the origin and uploads the landing page last. If a required source is unavailable or stale during export, the previous snapshot stays online. The time label changes after 90 minutes. Open tabs need a reload for a newer edition.
+The dedicated S3 bucket in us-east-1 blocks public access. Its read policy targets the one CloudFront distribution. The HTTPS site accepts GET and HEAD. Only generated objects are uploaded. The publisher checks the origin and uploads the landing page last. If a required source is unavailable or stale during export, the previous snapshot stays online. The time label identifies the last edition. Open tabs need a reload for a newer edition.
 
-Cron runs at minute 18 of every hour while WSL and cron are running. If a release is already in progress, an overlapping run logs a skip and leaves the success timestamp untouched. Check `cron.log`, `success` and `origin.json` in the state directory. Remove the marked `factory-dispatch-hourly` line via `crontab -e` to stop updates. Taking down the public site also requires disabling the distribution. Preserve the origin record for cleanup of the distribution, its origin access control and the dedicated bucket.
+Cron checks the **local** job board and approval lists every five minutes while WSL is running. A new allowlisted construction, warehouse, field, generation or milestone completion, a newly approved save or an illustrated public report triggers an edition. Withdrawals of approved saves or reports also trigger publication. Stock, time, delivery increments, routine messages and private captures do not. An unchanged check does not contact AWS. Use `tools/showcase/publish.sh --check` to check locally or `--release` to publish a reviewed site change. The event record advances only after successful publication.
+
+If a release is already in progress, an overlapping run logs a skip and leaves the success timestamp untouched. Check `cron.log`, `success` and `origin.json` in the state directory. Remove the marked `factory-dispatch-events` line via `crontab -e` to stop updates. Taking down the public site also requires disabling the distribution. Preserve the origin record for cleanup of the distribution, its origin access control and the dedicated bucket.
 
 Run `python -m unittest test_showcase` from this directory for offline privacy checks. For the end-to-end check, install Playwright and Chromium in the same environment and run `python smoke.py https://your-distribution.example`. It verifies both layouts, image previews, navigation, production inputs, stock, queue and map while checking for external requests.
 
@@ -80,7 +86,7 @@ Capture is optional. Put a private `capture.json` in the state directory with th
 1. Inspect the session, custom signs, names, mod data and original file locally. From the repository root run `node tools/showcase/checkpoint.mjs INPUT.sav milestone-id PRIVATE_REVIEW_DIRECTORY`. The tool only handles the reviewed single-player schema. It clears connection options and identity data, marks the copy modified, checks the player records and verifies a strict parser round trip. Review all remaining content separately. Never upload pending files.
 2. Extract the candidate and original with separate empty `SF_TAGS_DIR` directories. Compare equipment, lines, payments and inventories. Check mod requirements and the screenshot against the actual checkpoint. A parser check cannot guarantee a game load.
 3. After review, store the derivative in `checkpoints/<id>.sav` under the private state directory. Add the metadata and reviewed narrative to `saves.json` and a verified `/archive/history/<id>.png` to the media catalog. Check the SHA-256 against the derivative, leave all save files out of Git and run the preview tests.
-4. The hourly job publishes only exact approved bytes. Removing an approval removes that generated object at the next successful publish. Previously downloaded copies cannot be recalled. To stop capture, remove its marked crontab line and move the private configuration outside the state directory.
+4. The event publisher publishes only exact approved bytes. Removing an approval removes that generated object at the next successful publish. Previously downloaded copies cannot be recalled. To stop capture, remove its marked crontab line and move the private configuration outside the state directory.
 
 ### Photographing a milestone
 

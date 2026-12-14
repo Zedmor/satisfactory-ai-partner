@@ -592,5 +592,89 @@
   },
   "/archive/hubgrid/final-grid.png": {
     "sha256": "0dc29ddecb102687a95bdb17daf2f9986cd6b988477da6cefdb8a4067856be93"
+  },
+  "/archive/cad/handoff.png": {
+    "sha256": "b43f4e249a0fc5f674e908a0f8cb1c4846ee17b20a622a71be43dbdd3119132c"
+  },
+  "/archive/cad/survey.png": {
+    "sha256": "9fe2e012894f7a78a9307500ede090a66ade56a56c210da223fd19aeffd5d71f"
+  },
+  "/archive/cad/early.png": {
+    "sha256": "0e726d70c195358889b46860235b2ed1f229d81121b45f08f1f7e7c99d507f14"
+  },
+  "/archive/cad/products.png": {
+    "sha256": "c26b710d5742a31498af27b81a1caedb4d2ae3451a247cf653aa8186ccf230a5"
+  },
+  "/archive/cad/quartz.png": {
+    "sha256": "06577aeefbf7b7fe7e9a6bf97eae4fe2c5afdfdb2da0e8ed74cba775be9828bf"
+  },
+  "/archive/cad/rail.png": {
+    "sha256": "91882c3d8180aba703a4410a9bb182dff373eb5f81b5746a76e27e62dbd9d240"
+  },
+  "/archive/cad/aluminum.png": {
+    "sha256": "408e9bd92b72697bb8a8370ae6e0cfa6c85b1669107fd2caee39bae365bc761f"
+  },
+  "/archive/cad/controls.png": {
+    "sha256": "51caf17e02ae54d0175fe15e4377c5d401f7e6029ea212ca1e0b904f344da2b7"
+  },
+  "/archive/cad/tier8.png": {
+    "sha256": "6242f3881e1d73e06aa581bbfdb85c07311a089a79f7c9492156d0566a0152f3"
+  },
+  "/archive/cad/advanced.png": {
+    "sha256": "fb1ebfb4cbefd1e77cdc9b04741f203c58deaf9f8b53ea917e24c7e840e810c2"
+  },
+  "/archive/cad/g3.png": {
+    "sha256": "e66db8af44e3e28a1d599a85cea37f1de9b21f33e5b67b396f8adb0f5ea31855"
+  },
+  "/archive/cad/radio.png": {
+    "sha256": "03eef01e1ab791c5780d7c2919e6a6040d1d69bc0ec7aa6bf9847d4ea9a97bce"
+  },
+  "/archive/cad/startup.png": {
+    "sha256": "3811d919428e4e1d9da82aaced10806b8bc33aca5a6751904237eff7a6a9f553"
+  },
+  "/archive/cad/iron.png": {
+    "sha256": "e09201c22a17c7bc41a63c2b5efbe645de9615b3a584baa36067739056554f2e"
+  },
+  "/archive/cad/elevator.png": {
+    "sha256": "3d9443365254e0f13b065cbc7b09d57d0d72cace6d749e8dfacbb70e71f403e8"
+  },
+  "/archive/cad/crude.png": {
+    "sha256": "106a719656d37dc0a31ce0a8a949e0a996d2155ef0cb3993f3577077d7417fd5"
+  },
+  "/archive/cad/sink.png": {
+    "sha256": "11e9e1c191d47eabad7eb13cc0e86e3ffc47bf1c1d61343366d5487c25e3ed2d"
+  },
+  "/archive/cad/oil.png": {
+    "sha256": "7e15174e29e3cf2320e6bcf0cfd9158deb7400821e82fac256c7525c682f52b8"
+  },
+  "/archive/cad/nitrogen.png": {
+    "sha256": "9b42bf584ead49609ba77a8983a988bfa499679cd57acacc25dcd75b3570d6ec"
+  },
+  "/archive/cad/rockets.png": {
+    "sha256": "af3b4d218944bab84cef0a25a29f1e2172228752bacdde56822cc7e11435537d"
+  },
+  "/archive/cad/halfway.png": {
+    "sha256": "26a42cf6671f0536b39af5c442f48ba4c9a57c50d999e1c0c52abe06b7e9fe0e"
+  },
+  "/archive/cad/split-feeds.png": {
+    "sha256": "c446be48d12252c1bbc3e8d09d829bfcf375cd5619ba02aa705ecffdfbe517f1"
+  },
+  "/archive/cad/cube-supply.png": {
+    "sha256": "0e06c3c9ee794173a0d832f51c75cced075b83524a3c899e5f0c31f04c6c5aeb"
+  },
+  "/archive/cad/glazing.png": {
+    "sha256": "cd161e8e577a60dbb42f022df4d90137d4cecb2e93dafce323736cefa177ecf2"
+  },
+  "/archive/cad/access.png": {
+    "sha256": "188c275fd73fb134fa7cf7f15b8c0503fcacb01a3a1ec7b35cbc39def5b8308f"
+  },
+  "/archive/cad/pier.png": {
+    "sha256": "1e0f4c623879956fa02ed7eb87316ec7296670e9d6f5c3d22498f24fb0bd662e"
+  },
+  "/archive/cad/reserve.png": {
+    "sha256": "4779f858672d07eb27d4c07e02b8e7d8635da2198133831a0e631c2939abb121"
+  },
+  "/archive/cad/coal8.png": {
+    "sha256": "90b30cd71a0e4991e7e5fa2a143a77c2ff1fee0fd67bd5876029493d1569c588"
   }
 }

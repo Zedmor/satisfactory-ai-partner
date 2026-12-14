@@ -9,6 +9,71 @@ import scene
 import snapshot
 
 
+class EventPublishing(unittest.TestCase):
+    def test_advance_only_on_real_event_and_successful_upload(self):
+        job = {"id": "p1", "state": "running", "kind": "field", "changed": 1}
+        board = {"jobs": [job], "time": 100}
+        saves = []
+        reports = {}
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(publish, "STATE", Path(tmp)),
+            patch.object(publish.time, "time", return_value=100),
+            patch.object(
+                publish,
+                "read",
+                side_effect=lambda key: saves if key == "saves.json" else {"p1": True},
+            ),
+            patch.object(publish, "local", side_effect=lambda _: json.dumps(board)),
+            patch.object(publish, "approved_reports", return_value=reports),
+            patch.object(publish, "publish") as upload,
+        ):
+            publish.run(force=True)
+            upload.reset_mock()
+            job.update(changed=50, note="new stock")
+            board["jobs"].append(
+                {**job, "id": "unreviewed", "state": "done", "completed": 9}
+            )
+            publish.run()
+            job.update(state="done", completed=99, kind="stock")
+            publish.run()
+            upload.assert_not_called()
+            job["kind"] = "field"
+            upload.side_effect = ValueError("No data")
+            with self.assertRaises(ValueError):
+                publish.run()
+            upload.side_effect = None
+            publish.run()
+            publish.run()
+            self.assertEqual(upload.call_count, 2)
+            saves.append({"id": "yard", "sha": "q"})
+            reports["hall"] = ["p1", "hash"]
+            publish.run(check=True)
+            self.assertEqual(upload.call_count, 2)
+            publish.run()
+            publish.run()
+            self.assertEqual(upload.call_count, 3)
+            saves.clear()
+            publish.run()
+            self.assertEqual(upload.call_count, 4)
+
+    def test_quarter_markers_restart_in_phase_five(self):
+        from capture import order_marks
+
+        rows = [
+            {"item": "Nuclear Pasta", "goal": 1000, "delivered": 250},
+            {"item": "AI Expansion Server", "goal": 256, "delivered": 128},
+        ]
+        self.assertEqual(
+            list(order_marks(rows, {"Nuclear Pasta": 100})),
+            [
+                "phase5-nuclear-pasta-25",
+                "phase5-ai-expansion-server-25",
+                "phase5-ai-expansion-server-50",
+            ],
+        )
+
+
 class Campaign(unittest.TestCase):
     def setUp(self):
         self.orders = [
@@ -325,7 +390,7 @@ class Publication(unittest.TestCase):
         with (
             TemporaryDirectory() as tmp,
             patch.object(publish, "STATE", Path(tmp)),
-            patch.object(publish, "publish") as upload,
+            patch.object(publish, "release") as upload,
         ):
             with (Path(tmp) / "publish.lock").open("a") as lock:
                 publish.fcntl.flock(lock, publish.fcntl.LOCK_EX)
