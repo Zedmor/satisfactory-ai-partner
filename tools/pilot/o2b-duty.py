@@ -19,7 +19,7 @@ def sample():
                 r = actions.call('warehouse', op='electronics', command='status', session='test', expected_epoch=st['epoch'])
                 f.need(r.get("version") in (11, 17) and not r.get("fault"), "Check electronics")
                 c = actions.call('warehouse', op='collector', command='status', session='test', expected_epoch=st['epoch'])
-                f.need(c.get("version")==16 and c.get("enabled") and not any(c.get(k) for k in
+                f.need(c.get("version") in (16, 17, 18) and c.get("enabled") and not any(c.get(k) for k in
                     ("fault", "spillFault", "returnFault")), "Check oil collector receipts")
                 oil = c.get("oilPickups") or {}
                 return (r.get("eastSent", 0), r["totals"].get("Desc_Computer_C", 0),

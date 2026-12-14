@@ -1,7 +1,7 @@
 """Render the commissioning interval. Treat FRM rates and dock receipts separately."""
-from pathlib import Path
+import argparse
 import json
-
+from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / "planner/runs/o2b/commission"
 
@@ -34,6 +34,25 @@ def arrivals(first, last):
     return sent, collected, produced
 
 
+def qualify(samples):
+    data = window(samples)
+    first, last = data[0], data[-1]
+    if not first.get("epoch") or last["play"] - first["play"] < 600:
+        raise ValueError("Collect ten continuous game minutes")
+    if not all(
+        r["central"] == [9600, 9600] and r["east"] >= 8000
+        and len(r["generated"]) == 2 and min(r["generated"]) >= 166.6
+        and len(r["running"]) == 5 and all(r["running"])
+        and r["plastic"] >= 79.99 and r["fuel"] >= 26.66
+        and r["battery"] >= 99 and r["reserve"] >= 350
+        for r in data
+    ):
+        raise ValueError("Check east production, full bays and main grid")
+    _, collected, received = arrivals(first, last)
+    if collected < 200 or received <= 0:
+        raise ValueError("Missing east dock receipts or Hamburg pickup")
+
+
 def render(samples):
     import matplotlib
     matplotlib.use("Agg")
@@ -45,9 +64,9 @@ def render(samples):
     sent, collected, produced = arrivals(first, last)
     rate = 60*produced/t[-1]
     computers = last["computers"] - first["computers"]
-    result = dict(end=last["at"], seconds=t[-1], dockRate=rate, produced=produced,
-                  shipped=sent, collected=collected, shippedTotal=last["shipped"], computers=computers,
-                  minSpare=min(r["reserve"] for r in data), last=last)
+    result = {"end": last["at"], "seconds": t[-1], "dockRate": rate, "produced": produced,
+                  "shipped": sent, "collected": collected, "shippedTotal": last["shipped"], "computers": computers,
+                  "minSpare": min(r["reserve"] for r in data), "last": last}
     ink, grey, aqua, amber, blue = "#f0f7fb", "#acc1d1", "#60ebcb", "#ffd074", "#6fc8ff"
     fig = plt.figure(figsize=(16, 10), facecolor="#0d1d2b")
 
@@ -58,7 +77,10 @@ def render(samples):
     text(.66,.932,"DUTY     /     FIELD CHECK",amber)
     text(.052,.857,f"{sent:,} to R3   /   {collected:,} to Hamburg",aqua,19)
     text(.52,.857,f"{sum(min(r['generated'])>166 for r in data)}/{len(data)} readings at full generation",blue,19)
-    text(.052,.807,"Plastic shipped from the east dock. Output inventories fell as the warehouse collected surplus.",grey,13)
+    full = all(r.get("central") == [9600, 9600] for r in data)
+    detail = ("Both Hamburg plastic bays stayed full at 9,600 each." if full
+              else "The two Hamburg plastic bays had space during this interval.")
+    text(.052,.807,detail + " Each pickup counts once, at the east dock.",grey,13)
     panels=[
         ("EAST DOCK    /    PLASTIC", [r['east'] for r in data],aqua, None),
         ("PLASTIC WAITING AT REFINERIES", [sum(r['outlets']) for r in data], blue,None),
@@ -90,4 +112,9 @@ def render(samples):
 
 
 if __name__ == "__main__":
-    render([json.loads(s) for s in (root/"trunk-duty.jsonl").read_text().splitlines()])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--qualify", action="store_true")
+    samples = [json.loads(s) for s in (root/"trunk-duty.jsonl").read_text().splitlines()]
+    if parser.parse_args().qualify:
+        qualify(samples)
+    render(samples)
