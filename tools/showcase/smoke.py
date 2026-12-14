@@ -53,6 +53,52 @@ def check_timeline(p, checkpoints):
     print("Verified timeline", len(rows), flush=True)
 
 
+def preview_launch(p):
+    # Browser-only fixtures. Never write simulated campaign data to a snapshot.
+    p.evaluate("""() => {
+        delete D.launch;
+        for(const order of D.elevator)order.delivered=order.goal;
+        news();
+    }""")
+    assert p.locator(".launch-status h2").inner_text() == "Ready for launch"
+    assert p.locator(".launch-status a").count() == 0
+
+    # Install the fixture before the application derives its hourly readings.
+    def completed(route):
+        response = route.fetch()
+        script = """<script>
+            const source=document.querySelector('#snapshot');
+            const fixture=JSON.parse(source.textContent);
+            for(const order of fixture.elevator)order.delivered=order.goal;
+            const [after,before]=fixture.saves;
+            after.paid=before.paid=[500,500,250,100];
+            fixture.launch={before:before.id,after:after.id,paidAt:before.at,at:after.at};
+            fixture.deliveries=[[before.at-300,[500,500,248,99]],[before.at,before.paid]];
+            source.textContent=JSON.stringify(fixture);
+        </script>"""
+        route.fulfill(
+            response=response,
+            body=response.text().replace("</body>", script + "</body>"),
+        )
+
+    p.route(p.url, completed, times=1)
+    p.reload()
+    p.wait_for_selector(".launch-status")
+    assert p.locator(".launch-status h2").inner_text() == "Phase 4 complete"
+    assert p.locator(".launch-status a").evaluate_all(
+        "a => a.map(el=>el.hash)"
+    ) == p.evaluate("[D.launch.before,D.launch.after].map(id=>'#saves/'+id)")
+    assert "in the last hour" not in p.locator(".goals").inner_text()
+    p.locator('.goal[href="#operations/pasta"]').click()
+    p.wait_for_selector("#op-history-plot svg")
+    p.get_by_role("button", name="Final 6 hours").click()
+    slider = p.locator("#op-history-plot [role=slider]")
+    assert slider.get_attribute("aria-valuemax") == "2"
+    slider.press("End")
+    assert "100" in p.locator("#op-reading").inner_text()
+    p.reload()
+
+
 def check(url):
     origin = url.rstrip("/")
     errors = []
@@ -103,11 +149,15 @@ def check(url):
                 assert origin + "/images/" in item.findtext("description")
         print("Illustrated updates", len(stories))
         p.screenshot(path=STATE / "desktop.jpg")
+        if origin.startswith("http://127.0.0.1:"):
+            preview_launch(p)
+            p.locator('nav a[href="#news"]').click()
         p.locator('.goal[href="#operations/rockets"]').click()
         p.wait_for_selector("#op-history-plot svg")
         assert "Thermal Propulsion Rocket" in p.title()
         assert p.locator("#op-feature h2").inner_text() == "Thermal Propulsion Rocket"
         if p.locator("#op-window").is_visible():
+            p.locator("#op-window button").first.click()
             chart = p.locator("#op-history-plot [role=slider]")
             assert int(chart.get_attribute("aria-valuemax")) == p.evaluate(
                 "D.deliveries.length"

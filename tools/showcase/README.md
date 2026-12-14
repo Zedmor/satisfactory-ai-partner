@@ -18,6 +18,12 @@ A report can have its own drawings. In `illustrations.json`, map the local repor
 
 For a milestone with several views, set `gallery` in its `saves.json` entry to a reviewed key in `illustrations.json`. The saved world's own photograph leads the carousel. Additional approved views and drawings follow in the listed order. Use only imagery applicable to that checkpoint.
 
+## Space Elevator launch evidence
+
+Four full orders mean the elevator is ready. To record the launch, keep separate private copies of the fully paid world and the first world saved after launch. Run `node tools/pilot/phase4-paid.mjs "$before" --after "$after"` from the repository root. The verifier checks the ledger, world, elevator, time order and the transition from Phase 3 targeting 4 to Phase 4 targeting 5.
+
+Prepare both candidates with the privacy review procedure below. For the second one, pass the private pre-launch save as the fourth argument to `node tools/showcase/checkpoint.mjs "$after" launch "$review" "$before"`. This invokes the verifier and records the earlier world's embedded time as `phase4PaidAt`. Retain that field on the launch milestone only. The publisher requires exactly one reviewed, fully paid predecessor at that time. It then anchors the delivery chart to that checkpoint and keeps sampling factory performance. If the elevator target changes before both saves are approved, the publisher retains the last valid edition.
+
 ## Inputs and privacy
 
 The home page shows the change in accepted Space Elevator parts over the hour before the snapshot. Select an order to open its production chain. Operations samples the Grafana ledger every five minutes over six hours. It accepts the most recent reading up to 90 seconds before each mark, leaves missing readings blank and stops at a counter reset or a change in orders. The **All saves** view uses the reviewed checkpoints and the current snapshot. Machine output and elevator deliveries are separate measurements.

@@ -732,6 +732,7 @@ const views = {
   southrail: (i) => fly(V(1190, -128, 154), 1310, 0.98, -1.48, i),
   yard: (i) => fly(V(1290, 584, 175), 146, 0.49, 0.7, i),
   coal8: (i) => fly(V(545, -987, 104), 260, 0.86, 0.1, i),
+  hubgrid: (i) => fly(V(599, -825, 104), 249, 1.04, 0.4, i),
   utility: (i) => fly(V(591, -611, 121), 128, 0.59, 0.65, i),
   base: (i) => { const c = baseBox.getCenter(new THREE.Vector3()), sz = baseBox.getSize(new THREE.Vector3()); fly(c, Math.max(sz.x, sz.z) * 0.95 + 200, 0.8, 0.5, i); },
   me: (i) => M.player && fly(V(...M.player), 120, 0.5, null, i),

@@ -26,7 +26,7 @@ for(const {properties:p} of state.mTargetGamePhasePaidOffCosts.values){
 assert.equal(Object.keys(paid).length,4);
 assert.equal(hash,digest());
 const receipt={saved:fs.statSync(file).mtime.toISOString(),hash,target,paid};
-console.log(receipt);
+if(!process.argv.includes('--json'))console.log(receipt);
 if(process.argv.includes('--full')||process.argv.includes('--after')){
  assert.deepEqual(paid,target,'The saved elevator is not fully paid');
  const tower=save=>{
@@ -58,7 +58,10 @@ if(process.argv.includes('--full')||process.argv.includes('--after')){
   assert.equal(next,'GP_Project_Assembly_Phase_5');
   assert.equal(checksum(),afterHash);
   assert.equal(digest(),hash);
-  console.log({before:hash,after:afterHash,current,next,play:after.header.playDurationSeconds});
+  const proof={before:hash,after:afterHash,current,next,play:after.header.playDurationSeconds};
+  if(process.argv.includes('--json')){
+   console.log(JSON.stringify({...proof,paid,paidAt:Math.trunc(Number(world.header.saveDateTime)/1000)}));
+  }else console.log(proof);
  }
 }
 if(process.argv.includes('--e1')){

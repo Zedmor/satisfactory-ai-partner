@@ -574,5 +574,23 @@
   },
   "/archive/t1/A-03-built.png": {
     "sha256": "42b899b98edfa580a3e7110d90f8d513bbcd180735d0e3ad0f5875e880005f18"
+  },
+  "/archive/hubgrid/HUB-coke.png": {
+    "sha256": "33c4a89c19d441b904535797c7f8af734a04c7f5f3794f9d0a99a2b0e55ed774"
+  },
+  "/archive/history/reserve.png": {
+    "sha256": "33c4a89c19d441b904535797c7f8af734a04c7f5f3794f9d0a99a2b0e55ed774"
+  },
+  "/archive/hubgrid/HUB-lake.png": {
+    "sha256": "64dea525aa13fe2f3c3df9e397167fef0b223edf402c1f77c7824bbae0c56fcf"
+  },
+  "/archive/hubgrid/HUB-coke-high.png": {
+    "sha256": "eb01369f9f925b7bd15c670a918eed22deefca24b9456c7cf25759dce5398f65"
+  },
+  "/archive/hubgrid/HUB-power.png": {
+    "sha256": "e1a65fe3b7c5d1d3ea234b3c40da09fc1eb7e3e40424d767f7d614076d1aaee2"
+  },
+  "/archive/hubgrid/final-grid.png": {
+    "sha256": "0dc29ddecb102687a95bdb17daf2f9986cd6b988477da6cefdb8a4067856be93"
   }
 }

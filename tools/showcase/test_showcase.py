@@ -9,6 +9,72 @@ import scene
 import snapshot
 
 
+class Campaign(unittest.TestCase):
+    def setUp(self):
+        self.orders = [
+            {"item": name, "goal": n, "remaining": 0, "delivered": n}
+            for name, n in zip(snapshot.ORDERS, [500, 500, 250, 100], strict=True)
+        ]
+        self.before = {
+            "at": 100,
+            "play": 50,
+            "id": "paid",
+            "sha": "a",
+            "paid": [500, 500, 250, 100],
+        }
+        self.after = {
+            **self.before,
+            "at": 120,
+            "play": 65,
+            "id": "launch",
+            "sha": "b",
+            "phase4PaidAt": 100,
+        }
+
+    @patch.object(snapshot, "delivery_history", return_value=[])
+    def test_paid_is_not_launched(self, query):
+        data = snapshot.campaign(110, self.orders, [self.before])
+        query.assert_called_once_with(110, self.orders)
+        self.assertNotIn("launch", data)
+        for field, value in (
+            ("goal", 250),
+            ("delivered", 501),
+            ("remaining", 1),
+            ("item", "Next order"),
+        ):
+            with self.assertRaises(ValueError):
+                snapshot.campaign(
+                    110, [{**self.orders[0], field: value}, *self.orders[1:]], []
+                )
+        with self.assertRaises(ValueError):
+            snapshot.campaign(125, [], [self.before])
+
+    @patch.object(snapshot, "delivery_history", return_value=[])
+    def test_launch_replays_final_ledger(self, query):
+        result = snapshot.campaign(
+            150, [{"item": "New phase"}], [self.after, self.before]
+        )
+        self.assertEqual(result["elevator"], self.orders)
+        self.assertEqual(
+            result["launch"],
+            {"before": "paid", "after": "launch", "at": 120, "paidAt": 100},
+        )
+        query.assert_called_once_with(100, self.orders)
+
+    def test_launch_requires_a_unique_ordered_pair(self):
+        for rows in (
+            [],
+            [self.before, self.before],
+            [self.before, self.after],
+            [{**self.before, "paid": [500, 500, 250, 99]}],
+            [{**self.before, "play": 70}],
+            [{**self.before, "at": 99}],
+            [{**self.before, "sha": "b"}],
+        ):
+            with self.assertRaises(ValueError):
+                snapshot.campaign(150, [], [self.after, *rows])
+
+
 class Privacy(unittest.TestCase):
     def test_queue_excludes_chat_and_unknown_jobs(self):
         record = {

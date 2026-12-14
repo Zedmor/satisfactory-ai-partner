@@ -3,10 +3,12 @@
     "factory": "base",
     "leading": "hub",
     "power": "utility",
+    "hubgrid": "hubgrid",
     "grid8": "coal8"
   },
   "labels": {
     "factory": "Factory operations",
+    "hubgrid": "HUB · Coke and coal generation",
     "grid8": "Circuit 8 · Coal generators",
     "c1": "C1 · Construction materials",
     "c2": "C2 · Cable deck",
@@ -170,6 +172,11 @@
       "Dec8-survey": "The future warehouse site · Dec 8 world",
       "Dec8-early": "Original lines · Dec 8 world",
       "Dec8-before": "Factory overview · Dec 8 world"
+    },
+    "hubgrid": {
+      "HUB-coke": "Petroleum coke generators · Dec 13 world",
+      "HUB-lake": "Lake branch and supply belts",
+      "HUB-coke-high": "Looking across the coke manifold"
     }
   },
   "supplements": {

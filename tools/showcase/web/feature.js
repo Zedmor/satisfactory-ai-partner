@@ -5,11 +5,21 @@ const summary=()=>D.elevator.filter(r=>r.delivered>=r.goal).length;
 const clockHours=s=>Math.floor(s.play/3600)+'h '+Math.floor(s.play%3600/60)+'m';
 const stamp=s=>new Date(s.at*1000).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
 const field=(src,caption)=>`<figure>${image(src,caption)}<figcaption>${esc(caption)}</figcaption></figure>`;
+function launchStatus(inset=false){
+ const proof=D.launch;
+ if(!proof&&summary()!==4)return '';
+ return `<section class="${inset?'':'wrap '}launch-status"><div>
+  <div class="eyebrow">Space Elevator &nbsp; / &nbsp; ${proof?'Verified in two saves':'All four orders filled'}</div>
+  <h2>${proof?'Phase 4 complete':'Ready for launch'}</h2>
+  <p>${proof?'The elevator accepted 1,350 parts. The next saved world shows Phase 5 as the new target.':'The elevator has all 1,350 parts. Launch confirmation is pending.'}</p></div>
+  ${proof?`<div class="trail"><a href="#saves/${proof.before}">Before launch ↓</a><a href="#saves/${proof.after}">After launch ↓</a></div>`:''}
+ </section>`;
+}
 function hero(){
  return `<section class="hero" style="--hero:url(${D.media.oil['Oil-field']})"><div class="wrap">
  <div class="eyebrow">Satisfactory &nbsp; / &nbsp; An experiment in autonomous play</div>
  <h1>The AI Foreman</h1>
- <p>A player handed over a working Satisfactory factory. To finish Phase 4, the AI agent has to design buildings, route materials and keep the power on. Follow the work from the first survey to the Space Elevator.</p>
+ <p>A player handed over a working Satisfactory factory. ${D.launch?'The AI agent helped take it through Phase 4, from the first survey to the Space Elevator launch. Explore the buildings, freight routes and saves behind the result.':'To finish Phase 4, the AI agent has to design buildings, route materials and keep the power on. Follow the work from the first survey to the Space Elevator.'}</p>
  <div class="actions">${checkpoints.length?'<a class="primary" href="#timeline">Explore the timeline →</a>':''}<a href="#how">How it’s done</a><a href="#how/run">Run it yourself</a></div>
  <a class="pin" href="map.html?plan=o2">+ &nbsp; O2 &nbsp; / &nbsp; North oil field ↗</a></div></section>`;
 }

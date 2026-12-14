@@ -154,7 +154,50 @@ def delivery_history(at, orders):
     return delivery_points(at, orders, rows)
 
 
-def telemetry():
+def campaign(at, orders, saves):
+    """Only a reviewed pair can replace the Phase 4 counters after launch."""
+    targets = [500, 500, 250, 100]
+    launches = [s for s in saves if "phase4PaidAt" in s]
+    if launches:
+        if len(launches) != 1:
+            raise ValueError("Ambiguous Phase 4 evidence")
+        after = launches[0]
+        before = [s for s in saves if s["at"] == after["phase4PaidAt"]]
+        if (
+            len(before) != 1
+            or before[0]["at"] >= after["at"]
+            or before[0]["play"] >= after["play"]
+            or before[0]["sha"] == after["sha"]
+            or any(s["paid"] != targets for s in [before[0], after])
+        ):
+            raise ValueError("Check both reviewed Phase 4 saves")
+        paid = before[0]
+        final = [
+            {"item": item, "delivered": n, "goal": n, "remaining": 0}
+            for item, n in zip(ORDERS, paid["paid"], strict=True)
+        ]
+        return {
+            "elevator": final,
+            "deliveries": delivery_history(paid["at"], final),
+            "launch": {
+                "before": paid["id"],
+                "after": after["id"],
+                "at": after["at"],
+                "paidAt": paid["at"],
+            },
+        }
+    if (
+        len(orders) != len(ORDERS)
+        or {r["item"]: r["goal"] for r in orders}
+        != dict(zip(ORDERS, targets, strict=True))
+        or not delivery_points(at, orders, [])
+        or any(r["remaining"] != r["goal"] - r["delivered"] for r in orders)
+    ):
+        raise ValueError("Check the Phase 4 ledger or review the launch saves")
+    return {"elevator": orders, "deliveries": delivery_history(at, orders)}
+
+
+def telemetry(saves):
     raw = json.loads(
         subprocess.check_output([ROOT / "scripts/factory-flow", "--json"], timeout=20)
     )
@@ -198,8 +241,7 @@ def telemetry():
         "paused": raw["paused"],
         "lines": lines,
         "power": power,
-        "elevator": raw["elevator"],
-        "deliveries": delivery_history(raw["at"], raw["elevator"]),
+        **campaign(raw["at"], raw["elevator"], saves),
     }
 
 
@@ -431,7 +473,8 @@ def build(domain="example.org", *, feed_identity=None):
                 files[card] = blob
                 cards[path] = card
     plans, saved = scene(files, images, read("plans.json"), encode)
-    report = telemetry()
+    saves = releases(files, read("saves.json"), images, STATE / "checkpoints")
+    report = telemetry(saves)
     if abs(board["time"] - time.time()) > 180:
         raise ValueError("Stale job board")
     sites = read("sites.json")
@@ -439,7 +482,6 @@ def build(domain="example.org", *, feed_identity=None):
     panels = read("illustrations.json")
     for key, story in zip(catalog, stories, strict=True):
         illustrate(story, panels.get(key, []), images, sites)
-    saves = releases(files, read("saves.json"), images, STATE / "checkpoints")
     by_report = dict(zip(catalog, stories, strict=True))
     for save in saves:
         gallery = save.pop("gallery", None)

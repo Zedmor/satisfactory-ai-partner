@@ -16,10 +16,10 @@ function operations(id){
   if(Number.isFinite(s.at)&&Array.isArray(s.paid))events.set(s.at,s);
  }
  const saves=[...events.values()].sort((a,b)=>a.at-b.at);
- const today={at:D.at,title:'Factory snapshot',paid:targets.map(g=>g?.delivered)};
- const archiveReadings=[...saves.filter(s=>s.at!==D.at),today].sort((a,b)=>a.at-b.at);
+ const today=D.launch?saves.find(s=>s.id===D.launch.before):{at:D.at,title:'Factory snapshot',paid:targets.map(g=>g?.delivered)};
+ const archiveReadings=D.launch?saves.filter(s=>s.at<=today.at):[...saves.filter(s=>s.at!==D.at),today].sort((a,b)=>a.at-b.at);
  const overview=goals.slice().sort((a,b)=>a.delivered/a.goal-b.delivered/b.goal)[0];
- let zoom=recent.length>1;
+ let zoom=!D.launch&&recent.length>1;
  let goal=targets[orderKeys.indexOf(id)]||overview,mode=saves.length||zoom?'Delivered':'Output',position=null;
  const status=l=>Object.entries(l.blocked).map(([k,n])=>esc(k)+' '+fmt(n)).join(' · ');
  const lineButton=(item,text)=>`<button class="op-link" data-product="${esc(item)}">${esc(text)} →</button>`;
@@ -36,13 +36,14 @@ function operations(id){
  $('#content').innerHTML=`<div class="wrap ops">
   <div class="op-head"><div><div class="eyebrow">Factory Dispatch &nbsp; / &nbsp; Phase 04</div><h1>Operations</h1></div>
    <div><small>${D.paused?'Paused':'Snapshot'} · ${time(D.at)}</small><button class="op-link" id="op-browse">Browse ${lines.length} production lines ↓</button></div></div>
+  ${launchStatus(true)}
   <div class="op-cover">
    <div id="op-feature" aria-live="polite"></div>
    <section class="op-orders"><div class="op-row"><h2>Space Elevator</h2><small>${finished} / ${goals.length} filled</small></div>
    ${goals.map((g,i)=>`<button data-order="${i}" class="${remaining(g)?'':'success'}"><span class="op-row"><b>${esc(g.item)}</b><span>${remaining(g)?'':'✓ '}${fmt(g.delivered)} / ${fmt(g.goal)}</span></span>${bar(g.delivered,g.goal)}</button>`).join('')}</section>
   </div>
   <section class="op-history op-paper"><div class="op-row"><h2 id="op-chart-title"></h2><div class="op-modes" role="group" aria-label="Trend metric"></div></div>
-   <div id="op-window" hidden><div role="group" aria-label="Delivery timespan"><button>Last 6 hours</button><button>All saves</button></div><span></span></div>
+   <div id="op-window" hidden><div role="group" aria-label="Delivery timespan"><button>${D.launch?'Final 6 hours':'Last 6 hours'}</button><button>All saves</button></div><span></span></div>
    <div class="op-timeline"><div><div id="op-history-plot"></div><div id="op-legend"></div></div>
     <div class="op-note"><div class="op-row"><small id="op-when"></small>${controls('reading')}</div><div id="op-reading"></div></div>
    </div>
@@ -145,7 +146,7 @@ function operations(id){
   const short=paid&&zoom;
   const gap=short?390:Infinity;
   const gaps=points.some((p,i)=>i&&p.x-points[i-1].x>gap);
-  panel.querySelector('span').textContent=short?'5-minute readings'+(gaps?' · Gaps mark missing readings':''):'Saved checkpoints and the latest snapshot';
+  panel.querySelector('span').textContent=short?'5-minute readings'+(gaps?' · Gaps mark missing readings':''):D.launch?'Saved checkpoints through the final delivery':'Saved checkpoints and the latest snapshot';
   panel.querySelectorAll('button').forEach((b,i)=>{
    b.disabled=i===1&&!saves.length;
    b.setAttribute('aria-pressed',zoom===(i===0));

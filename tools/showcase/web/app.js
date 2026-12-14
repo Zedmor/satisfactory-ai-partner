@@ -27,7 +27,7 @@ function bar(current,total){return '<div class="progress"><i style="width:'+Math
 const orderNames=['Assembly Director System','Magnetic Field Generator','Thermal Propulsion Rocket','Nuclear Pasta'];
 const orderKeys=['directors','magnets','rockets','pasta'];
 const recent=(D.deliveries||[]).map(([at,paid])=>({at,paid}));
-const previousHour=recent.find(s=>Math.abs(D.at-s.at-3600)<=90);
+const previousHour=D.launch?null:recent.find(s=>Math.abs(D.at-s.at-3600)<=90);
 function goals(){
  return '<section class="wrap goals" aria-label="Space Elevator orders">'+D.elevator.map((r,i)=>{
   const filled=r.delivered>=r.goal,k=orderNames.indexOf(r.item);
@@ -172,7 +172,7 @@ function carousel(el,r){
 }
 function news(initial){
  const sites=[...new Set(feed.flatMap(locations))].sort((a,b)=>label(a).localeCompare(label(b)));
- $('#content').innerHTML=hero()+goals()+intro()+
+ $('#content').innerHTML=hero()+launchStatus()+goals()+intro()+
  '<div class="wrap split"><div><div class="row" id="updates"><div class="feed-title"><h2>Build feed</h2><a href="feed.xml" aria-label="Subscribe to the RSS feed">RSS ↗</a></div><div class="tabs"><button class="on">All</button><button>Discord</button><button>Completed</button><button>Saves</button></div></div><div class="tools feed-tools"><input type="search" placeholder="Search build updates" aria-label="Search build updates"><select aria-label="Build site"><option value="">All sites</option>'+sites.map(a=>'<option value="'+esc(a)+'">'+esc(label(a))+'</option>').join('')+'</select><span id="count" role="status"></span></div><div id="feed"></div><button id="more">Show more ↓</button></div>'+aside()+'</div>';
  let filter='All',limit=7;
  function show(){

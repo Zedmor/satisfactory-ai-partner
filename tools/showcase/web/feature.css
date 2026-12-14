@@ -1,4 +1,8 @@
 nav{gap:clamp(12px,1.45vw,22px);font-size:14px}
+.launch-status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:24px;border-top:1px solid var(--line)}
+.launch-status h2{color:var(--mint);margin:8px 0}
+.launch-status p{font-size:15px;color:#c5cfd6}
+.launch-status .trail{margin:0}
 header .wrap{gap:10px}
 .brand,nav a{white-space:nowrap}
 .hero p{max-width:515px;text-wrap:pretty}

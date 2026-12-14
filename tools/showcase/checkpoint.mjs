@@ -3,6 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {Parser, cls, leaf} from '../planner/savelib.mjs';
 const check = (ok, why) => { if (!ok) throw new Error(why); };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
@@ -19,9 +21,10 @@ function write(save) {
   Parser.WriteSave(save,push,push,{onBinaryBeforeCompressing:x=>{body=Buffer.from(x);}});
   return {file:Buffer.concat(chunks), header:chunks[0],body};
 }
-function review(file, key, dest) {
+function review(file, key, dest, before) {
   check(/^[a-z][a-z0-9-]{1,42}$/.test(key),'Invalid release key');
-  const {save,body}=parse(fs.readFileSync(file));
+  const originalBytes=fs.readFileSync(file);
+  const {save,body}=parse(originalBytes);
   const h=save.header;
   check(h.saveVersion===60 && h.saveHeaderType===14 && h.buildVersion===523335 && h.mapName==='Persistent_Level','Review new save format');
   check(body.equals(write(save).body),'Original does not round-trip');
@@ -77,13 +80,27 @@ function review(file, key, dest) {
   const proof=parse(out.file);
   check(proof.body.equals(out.body) && proof.save.header.mapOptions==='' && proof.save.header.sessionName===h.sessionName &&
     !proof.save.header.consistencyHashBytes.isValid,'Failed read-back');
-  const paid=[0,0,0,0];
-  for(const row of one('BP_GamePhaseManager_C').properties.mTargetGamePhasePaidOffCosts?.values||[]){
-    const i=[7,6,8,9].findIndex(n=>leaf(row.properties.ItemClass.value.pathName)==='Desc_SpaceElevatorPart_'+n+'_C');
-    check(i>=0,'Check elevator phase');
-    paid[i]=row.properties.amount.value;
-  }
+  const phase=one('BP_GamePhaseManager_C').properties;
+  const paid=[0,0,0,0], parts=[7,6,8,9], seen=new Set();
   const meta={id:key,at:Math.trunc(Number(h.saveDateTime)/1000),play:h.playDurationSeconds,build:h.buildVersion,mods,paid,sha:sha(out.file)};
+  if(before){
+    // A completed target disappears from the new phase's ledger. Bind the
+    // reviewed copy to the exact private file checked by the campaign verifier.
+    const verifier=fileURLToPath(new URL('../pilot/phase4-paid.mjs',import.meta.url));
+    const pair=JSON.parse(execFileSync(process.execPath,[verifier,before,'--after',file,'--json'],{encoding:'utf8'}));
+    check(pair.after===sha(originalBytes)&&pair.paidAt<meta.at,'Unexpected launch pair');
+    meta.phase4PaidAt=pair.paidAt;
+    parts.forEach((n,i)=>{paid[i]=pair.paid[n]});
+  }else{
+    check(leaf(phase.mTargetGamePhase.value.pathName)==='GP_Project_Assembly_Phase_4','Supply the fully paid pre-launch save for a Phase 5 target');
+    for(const row of phase.mTargetGamePhasePaidOffCosts?.values||[]){
+      const i=parts.findIndex(n=>leaf(row.properties.ItemClass.value.pathName)==='Desc_SpaceElevatorPart_'+n+'_C');
+      const value=row.properties.amount.value;
+      check(i>=0&&!seen.has(i)&&Number.isInteger(value)&&value>=0&&value<=[500,500,250,100][i],'Check elevator order');
+      seen.add(i);
+      paid[i]=value;
+    }
+  }
   fs.mkdirSync(dest,{recursive:true,mode:0o700});
   fs.writeFileSync(path.join(dest,key+'.sav'),out.file,{mode:0o600,flag:'wx'});
   fs.writeFileSync(path.join(dest,key+'.json'),JSON.stringify(meta)+'\n',{mode:0o600,flag:'wx'});
