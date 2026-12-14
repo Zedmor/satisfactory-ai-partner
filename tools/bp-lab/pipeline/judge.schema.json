@@ -1,0 +1,13 @@
+{
+  "type": "object", "additionalProperties": false,
+  "required": ["scores", "overall", "verdict", "issues", "changes"],
+  "properties": {
+    "scores": { "type": "object", "additionalProperties": false,
+      "required": ["requirements", "composition", "colour", "signage", "practicality"],
+      "properties": { "requirements": { "type": "number" }, "composition": { "type": "number" }, "colour": { "type": "number" }, "signage": { "type": "number" }, "practicality": { "type": "number" } } },
+    "overall": { "type": "number", "description": "0-10" },
+    "verdict": { "type": "string", "description": "2-3 sentences" },
+    "issues": { "type": "array", "items": { "type": "string" }, "maxItems": 6 },
+    "changes": { "type": "array", "items": { "type": "string" }, "maxItems": 6, "description": "concrete changes expressed in the catalog vocabulary" }
+  }
+}

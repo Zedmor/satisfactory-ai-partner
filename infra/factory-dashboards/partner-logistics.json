@@ -1,0 +1,604 @@
+{
+  "uid": "partner-logistics",
+  "title": "Logistics & resource flow",
+  "description": "Inspect fleet coverage, trace cargo between vehicles and stations, and compare miner and pump output with installed capacity.",
+  "tags": [
+    "factory-operations"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "30s",
+  "time": {
+    "from": "now-48h",
+    "to": "now"
+  },
+  "links": [
+    {
+      "type": "dashboards",
+      "title": "Factory dashboards",
+      "asDropdown": true,
+      "tags": [
+        "factory-operations"
+      ],
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "type": "query",
+        "name": "server",
+        "label": "FRM server",
+        "query": "SELECT DISTINCT url FROM public.cache WHERE url NOT ILIKE '%fakeserver%' ORDER BY url",
+        "definition": "SELECT DISTINCT url FROM public.cache WHERE url NOT ILIKE '%fakeserver%' ORDER BY url",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {},
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false
+      },
+      {
+        "type": "query",
+        "name": "session",
+        "label": "Save session",
+        "query": "SELECT DISTINCT session_name FROM public.cache WHERE url NOT ILIKE '%fakeserver%' AND url = ${server:sqlstring} ORDER BY session_name",
+        "definition": "SELECT DISTINCT session_name FROM public.cache WHERE url NOT ILIKE '%fakeserver%' AND url = ${server:sqlstring} ORDER BY session_name",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {},
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Transport coverage",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 2,
+      "title": "Vehicles and stations by mode",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 5
+      },
+      "description": "Counts come from the current cache. A zero means the selected source has no records for that endpoint.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH modes(mode, vehicle, station, position) AS (\n  VALUES ('Rail', 'train', 'trainStation', 1), ('Road', 'truck', 'truckStation', 2), ('Air', 'drone', 'droneStation', 3)\n), counts AS (\n  SELECT metric, count(*) AS n FROM public.cache\n  WHERE url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}\n  GROUP BY metric\n)\nSELECT mode AS \"Mode\", coalesce(v.n, 0) AS \"Vehicles\", coalesce(s.n, 0) AS \"Stations\",\n       CASE WHEN v.n IS NULL AND s.n IS NULL THEN 'No vehicles or stations reported'\n            WHEN v.n IS NULL THEN 'Stations only · check vehicle assignment'\n            WHEN s.n IS NULL THEN 'Vehicles only · check station coverage'\n            ELSE 'Vehicles and stations reported' END AS \"Coverage\"\nFROM modes LEFT JOIN counts v ON v.metric = vehicle LEFT JOIN counts s ON s.metric = station\nORDER BY position"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Mode"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Vehicles"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Stations"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Fleet assignments and cargo",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 7
+      },
+      "description": "Use the vehicle ID to distinguish duplicate names. Target and cargo appear when the endpoint reports them. Road cargo excludes fuel.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT CASE metric WHEN 'train' THEN 'Rail' WHEN 'truck' THEN 'Road' ELSE 'Air' END AS \"Mode\",\n       coalesce(data->>'Name', data->>'VehicleType', 'Drone') AS \"Vehicle\", data->>'ID' AS \"Vehicle ID\",\n       CASE WHEN metric = 'train' THEN CASE WHEN (data->>'Derailed')::boolean THEN 'Derailed' ELSE data->>'Status' END\n            WHEN metric = 'drone' THEN data->>'CurrentFlyingMode'\n            WHEN (data->>'HasFuel')::boolean = false THEN 'Out of fuel'\n            WHEN (data->>'Autopilot')::boolean THEN 'Autopilot'\n            ELSE 'Manual' END AS \"State\",\n       CASE metric WHEN 'train' THEN (SELECT string_agg(stop->>'StationName', ' → ' ORDER BY pos)\n                                      FROM jsonb_array_elements(data->'TimeTable') WITH ORDINALITY AS stops(stop,pos))\n                   WHEN 'truck' THEN nullif(data->>'PathName','')\n                   ELSE data->>'HomeStation' END AS \"Route / home\",\n       nullif(CASE metric WHEN 'train' THEN data->>'TrainStation' WHEN 'truck' THEN data->>'NextStop'\n                          ELSE data->>'CurrentDestination' END,'') AS \"Target\",\n       (SELECT string_agg(format('%s × %s', item, quantity), ', ' ORDER BY item)\n        FROM (SELECT j->>'Name' AS item, sum((j->>'Amount')::numeric) AS quantity\n              FROM jsonb_path_query(CASE WHEN metric='train' THEN jsonb_path_query_array(data, '$.Vehicles[*].Inventory[*]')\n                                         ELSE data->'Inventory' END, '$[*]') AS j\n              GROUP BY j->>'Name') cargo) AS \"Cargo aboard\"\nFROM public.cache\nWHERE metric IN ('train','truck','drone') AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}\nORDER BY \"Mode\",\"Vehicle\",\"Vehicle ID\""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Mode"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Vehicle"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 115
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Station buffers · inspect loading and unloading",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 8
+      },
+      "description": "Current cargo quantity for each freight platform, truck station or drone port buffer. A buffer with no reported amount has a blank quantity.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH stations AS (\n  SELECT metric,data FROM public.cache\n  WHERE metric IN ('trainStation','truckStation','droneStation') AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}\n), buffers AS (\n  SELECT 'Rail' AS mode, data, p->>'LoadingMode' AS role, p->>'ID' AS buffer, p->'Inventory' AS inventory\n  FROM stations LEFT JOIN LATERAL jsonb_array_elements(data->'CargoInventory') p ON true WHERE metric='trainStation'\n  UNION ALL\n  SELECT 'Road', data, data->>'LoadMode', data->>'ID', data->'Inventory' FROM stations WHERE metric='truckStation'\n  UNION ALL\n  SELECT 'Air', data, role, data->>'ID', data->field\n  FROM stations CROSS JOIN (VALUES ('Input','InputInventory'),('Output','OutputInventory')) AS ports(role,field)\n  WHERE metric='droneStation'\n)\nSELECT mode AS \"Mode\", data->>'Name' AS \"Station\", coalesce(buffer,data->>'ID') AS \"Platform / station ID\",\n       role AS \"Operation\", coalesce(i->>'Name', CASE WHEN inventory = '[]'::jsonb THEN 'Empty' ELSE 'Unreported' END) AS \"Cargo\",\n       (i->>'Amount')::numeric AS \"Amount\"\nFROM buffers LEFT JOIN LATERAL jsonb_array_elements(inventory) i ON true\nORDER BY mode, \"Station\", \"Platform / station ID\", role, \"Cargo\""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Mode"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Amount"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "locale"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Platform / station ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 345
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "row",
+      "title": "Resource supply · miners and pumps",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 6,
+      "title": "Miner output",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Reported extraction rate per solid resource for Mk.1–3 miners. Each point sums machines from one cache collection.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT time AT TIME ZONE 'UTC' AS \"time\", p->>'Name' AS metric, sum((p->>'CurrentProd')::numeric) AS value\nFROM public.partner_factory_history\nCROSS JOIN LATERAL jsonb_array_elements(data->'production') p\nWHERE metric='extractor' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}\n  AND data->>'ClassName' IN ('Build_MinerMk1_C','Build_MinerMk2_C','Build_MinerMk3_C') AND $__timeFilter(time)\nGROUP BY time, p->>'Name'\nORDER BY time, metric"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: items/min",
+          "decimals": 1,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "showPoints": "auto",
+            "pointSize": 4,
+            "insertNulls": 180000,
+            "spanNulls": false,
+            "axisCenteredZero": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Pump output",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 22,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Water and crude oil production at water and oil extractors. Each point sums machines from one cache collection.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT time AT TIME ZONE 'UTC' AS \"time\", p->>'Name' AS metric, sum((p->>'CurrentProd')::numeric) AS value\nFROM public.partner_factory_history\nCROSS JOIN LATERAL jsonb_array_elements(data->'production') p\nWHERE metric='extractor' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}\n  AND data->>'ClassName' IN ('Build_WaterPump_C','Build_OilPump_C') AND $__timeFilter(time)\nGROUP BY time, p->>'Name'\nORDER BY time, metric"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: m³/min",
+          "decimals": 1,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "showPoints": "auto",
+            "pointSize": 4,
+            "insertNulls": 180000,
+            "spanNulls": false,
+            "axisCenteredZero": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Extraction headroom · lowest utilization first",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 30,
+        "w": 24,
+        "h": 8
+      },
+      "description": "Current and configured maximum output per resource. Inspect idle machines, full output buffers and downstream demand when utilization is low.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT p->>'Name' AS \"Resource\", count(*) AS \"Extractors\",\n       CASE WHEN data->>'ClassName' IN ('Build_MinerMk1_C','Build_MinerMk2_C','Build_MinerMk3_C') THEN 'items/min' ELSE 'm³/min' END AS \"Rate unit\",\n       sum((p->>'CurrentProd')::numeric) AS \"Output\", sum((p->>'MaxProd')::numeric) AS \"Capacity\",\n       100 * sum((p->>'CurrentProd')::numeric) / nullif(sum((p->>'MaxProd')::numeric),0) AS \"Utilization\"\nFROM public.cache\nCROSS JOIN LATERAL jsonb_array_elements(data->'production') p\nWHERE metric='extractor' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}\n  AND (data->>'ClassName' IN ('Build_MinerMk1_C','Build_MinerMk2_C','Build_MinerMk3_C') OR data->>'ClassName' IN ('Build_WaterPump_C','Build_OilPump_C'))\nGROUP BY 1,3 ORDER BY \"Utilization\" ASC NULLS LAST, \"Resource\""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Output"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Capacity"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Utilization"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "orange"
+                    },
+                    {
+                      "value": 75,
+                      "color": "blue"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "gauge",
+                  "mode": "basic",
+                  "valueDisplayMode": "text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    }
+  ]
+}

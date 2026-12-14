@@ -1,0 +1,4008 @@
+{
+ "surveyed": "2026-12-12T23:25:50.984Z",
+ "session": "test",
+ "segmentCount": 1762,
+ "enabled": true,
+ "assets": {
+  "Build_SmelterMk1_C_2147008616": {
+   "tag": "SML12",
+   "xyz": "617, -872, 95",
+   "to": "CON26, CON22",
+   "returnDock": false,
+   "from": "MIN5"
+  },
+  "Build_SmelterMk1_C_2147441194": {
+   "tag": "SML15",
+   "xyz": "651, -832, 95",
+   "to": "CON35, CON31, CON42, CON37, CON38",
+   "returnDock": false,
+   "from": "MIN6"
+  },
+  "Build_SmelterMk1_C_2146816036": {
+   "tag": "SML18",
+   "xyz": "653, -825, 96",
+   "to": "CON36",
+   "returnDock": false,
+   "from": "MIN6"
+  },
+  "Build_SmelterMk1_C_2146387404": {
+   "tag": "SML17",
+   "xyz": "632, -818, 95",
+   "to": "CON51",
+   "returnDock": false,
+   "from": "MIN6"
+  },
+  "Build_SmelterMk1_C_2147281601": {
+   "tag": "SML19",
+   "xyz": "689, -821, 101",
+   "to": "CON53",
+   "returnDock": false,
+   "from": "MIN7"
+  },
+  "Build_SmelterMk1_C_2147191693": {
+   "tag": "SML6",
+   "xyz": "611, -946, 110",
+   "to": "CON16, CON17, FRT6",
+   "pickup": "Desc_CopperIngot_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "MIN5"
+  },
+  "Build_SmelterMk1_C_2147191169": {
+   "tag": "SML7",
+   "xyz": "626, -943, 110",
+   "to": "CON20",
+   "returnDock": false,
+   "from": "MIN5"
+  },
+  "Build_SmelterMk1_C_2147186427": {
+   "tag": "SML4",
+   "xyz": "618, -952, 110",
+   "to": "CON18",
+   "returnDock": false,
+   "from": "MIN5"
+  },
+  "Build_SmelterMk1_C_2147185851": {
+   "tag": "SML5",
+   "xyz": "624, -954, 110",
+   "to": "CON19",
+   "returnDock": false,
+   "from": "MIN5"
+  },
+  "Build_SmelterMk1_C_2147311733": {
+   "tag": "SML20",
+   "xyz": "705, -802, 104",
+   "to": "CON41, CON52",
+   "returnDock": false,
+   "from": "MIN7"
+  },
+  "Build_SmelterMk1_C_2147062295": {
+   "tag": "SML11",
+   "xyz": "609, -852, 95",
+   "to": "CON34",
+   "returnDock": false,
+   "from": "MIN5"
+  },
+  "Build_SmelterMk1_C_2147075201": {
+   "tag": "SML16",
+   "xyz": "755, -829, 100",
+   "to": "CON45, CON44",
+   "returnDock": false,
+   "from": "MIN7"
+  },
+  "Build_SmelterMk1_C_2147074477": {
+   "tag": "SML21",
+   "xyz": "756, -823, 100",
+   "to": "CON46, CON47",
+   "returnDock": false,
+   "from": "MIN7"
+  },
+  "Build_SmelterMk1_C_2147379121": {
+   "tag": "SML13",
+   "xyz": "635, -825, 95",
+   "to": "CON27, CON28",
+   "returnDock": false,
+   "from": "MIN6"
+  },
+  "Build_SmelterMk1_C_2147229196": {
+   "tag": "SML14",
+   "xyz": "649, -838, 95",
+   "to": "CON35, CON31, CON42, CON37, CON38",
+   "returnDock": false,
+   "from": "MIN6"
+  },
+  "Build_SmelterMk1_C_2146459015": {
+   "tag": "SML3",
+   "xyz": "538, -1024, 109",
+   "to": "CON9",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_SmelterMk1_C_2146458325": {
+   "tag": "SML2",
+   "xyz": "532, -1024, 109",
+   "to": "CON11",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_SmelterMk1_C_2146457898": {
+   "tag": "SML1",
+   "xyz": "526, -1024, 109",
+   "to": "CON8",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_SmelterMk1_C_2147296403": {
+   "tag": "SML10",
+   "xyz": "557, -867, 111",
+   "to": "CON25",
+   "returnDock": false,
+   "from": "MIN5"
+  },
+  "Build_SmelterMk1_C_2147295800": {
+   "tag": "SML9",
+   "xyz": "556, -873, 111",
+   "to": "CON24",
+   "returnDock": false,
+   "from": "MIN5"
+  },
+  "Build_SmelterMk1_C_2147295250": {
+   "tag": "SML8",
+   "xyz": "554, -879, 111",
+   "to": "CON23",
+   "returnDock": false,
+   "from": "MIN5"
+  },
+  "Build_SmelterMk1_C_2146108470": {
+   "tag": "SML23",
+   "xyz": "1573, -8, 168",
+   "to": "CON75, CON74, CON77, CON76, CON80, CON79, CON78, CON81",
+   "returnDock": false,
+   "from": "IST83"
+  },
+  "Build_SmelterMk1_C_2146108469": {
+   "tag": "SML22",
+   "xyz": "1573, 0, 168",
+   "to": "CON75, CON74, CON77, CON76, CON80, CON79, CON78, CON81",
+   "returnDock": false,
+   "from": "IST83"
+  },
+  "Build_SmelterMk1_C_2146108468": {
+   "tag": "SML25",
+   "xyz": "1573, 8, 168",
+   "to": "CON75, CON74, CON77, CON76, CON80, CON79, CON78, CON81",
+   "returnDock": false,
+   "from": "IST83"
+  },
+  "Build_SmelterMk1_C_2146108369": {
+   "tag": "SML24",
+   "xyz": "1573, 20, 168",
+   "to": "CON75, CON74, CON77, CON76, CON80, CON79, CON78, CON81",
+   "returnDock": false,
+   "from": "IST83"
+  },
+  "Build_FoundryMk1_C_2146407833": {
+   "tag": "FDY7",
+   "xyz": "644, -786, 101",
+   "to": "CON55",
+   "returnDock": false,
+   "from": "MIN6, IST2"
+  },
+  "Build_FoundryMk1_C_2147119618": {
+   "tag": "FDY8",
+   "xyz": "682, -784, 105",
+   "to": "CON57",
+   "returnDock": false,
+   "from": "MIN7, IST2"
+  },
+  "Build_FoundryMk1_C_2146780977": {
+   "tag": "FDY9",
+   "xyz": "691, -771, 105",
+   "to": "CON58",
+   "returnDock": false,
+   "from": "MIN7, IST2"
+  },
+  "Build_FoundryMk1_C_2147110039": {
+   "tag": "FDY5",
+   "xyz": "599, -981, 102",
+   "to": "CON12",
+   "returnDock": false,
+   "from": "MIN6"
+  },
+  "Build_FoundryMk1_C_2147392669": {
+   "tag": "FDY6",
+   "xyz": "635, -781, 101",
+   "to": "CON56",
+   "returnDock": false,
+   "from": "MIN6, IST2"
+  },
+  "Build_FoundryMk1_C_2146732626": {
+   "tag": "FDY4",
+   "xyz": "618, -1003, 118",
+   "to": "CON7",
+   "returnDock": false,
+   "from": "MIN4, IST2"
+  },
+  "Build_FoundryMk1_C_2146732099": {
+   "tag": "FDY3",
+   "xyz": "608, -1003, 118",
+   "to": "CON6",
+   "returnDock": false,
+   "from": "MIN4, IST2"
+  },
+  "Build_FoundryMk1_C_2146731495": {
+   "tag": "FDY2",
+   "xyz": "598, -1003, 118",
+   "to": "CON5",
+   "returnDock": false,
+   "from": "MIN4, IST2"
+  },
+  "Build_FoundryMk1_C_2146714385": {
+   "tag": "FDY1",
+   "xyz": "588, -1003, 118",
+   "to": "CON5",
+   "returnDock": false,
+   "from": "MIN4, IST2"
+  },
+  "Build_FoundryMk1_C_2147319753": {
+   "tag": "FDY10",
+   "xyz": "1334, 531, 132",
+   "to": "CON63, ASM27, IST57",
+   "returnDock": false,
+   "from": "CON60, CON61, CON62, REF11, REF12"
+  },
+  "Build_FoundryMk1_C_2147319752": {
+   "tag": "FDY11",
+   "xyz": "1346, 531, 132",
+   "to": "CON63, ASM27, IST57",
+   "returnDock": false,
+   "from": "CON60, CON61, CON62, REF11, REF12"
+  },
+  "Build_AssemblerMk1_C_2147427256": {
+   "tag": "ASM12",
+   "xyz": "706, -856, 95",
+   "to": "ASM3",
+   "returnDock": false,
+   "from": "CON35, CON32, CON31, CON28, CON27, CON37, CON38, STO8"
+  },
+  "Build_AssemblerMk1_C_2147424491": {
+   "tag": "ASM16",
+   "xyz": "728, -842, 95",
+   "to": "ASM23, ASM21, MFR7",
+   "returnDock": false,
+   "from": "ASM15, CON35, CON31, CON28, CON27, CON37, CON38"
+  },
+  "Build_AssemblerMk1_C_2147406623": {
+   "tag": "ASM15",
+   "xyz": "706, -845, 95",
+   "to": "ASM16, ASM7, ASM10",
+   "pickup": "Desc_IronPlateReinforced_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "CON36, CON40"
+  },
+  "Build_AssemblerMk1_C_2147370240": {
+   "tag": "ASM14",
+   "xyz": "728, -853, 95",
+   "to": "ASM3",
+   "returnDock": false,
+   "from": "CON35, CON31, CON28, CON27, CON37, CON38, STO8"
+  },
+  "Build_AssemblerMk1_C_2147156540": {
+   "tag": "ASM17",
+   "xyz": "735, -827, 101",
+   "to": "ASM19, ASM20",
+   "pickup": "Desc_IronPlateReinforced_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "CON52, CON43"
+  },
+  "Build_AssemblerMk1_C_2147138771": {
+   "tag": "ASM18",
+   "xyz": "722, -813, 101",
+   "to": "ASM19, ASM20",
+   "pickup": "Desc_Rotor_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "CON42, STO8"
+  },
+  "Build_AssemblerMk1_C_2146943915": {
+   "tag": "ASM19",
+   "xyz": "741, -807, 101",
+   "to": "MFR1, MFR2",
+   "returnDock": false,
+   "from": "ASM17, ASM18"
+  },
+  "Build_AssemblerMk1_C_2146263553": {
+   "tag": "ASM21",
+   "xyz": "651, -754, 104",
+   "to": "ELV1",
+   "returnDock": false,
+   "from": "ASM16, CON55"
+  },
+  "Build_AssemblerMk1_C_2146973259": {
+   "tag": "ASM22",
+   "xyz": "677, -754, 105",
+   "to": "STO11",
+   "returnDock": false,
+   "from": "CON21, CON57"
+  },
+  "Build_AssemblerMk1_C_2147122833": {
+   "tag": "ASM5",
+   "xyz": "587, -993, 110",
+   "to": "ASM2, ASM3",
+   "returnDock": false,
+   "from": "CON16, CON12, STO12"
+  },
+  "Build_AssemblerMk1_C_2147122116": {
+   "tag": "ASM3",
+   "xyz": "617, -1029, 110",
+   "to": "STO1",
+   "returnDock": false,
+   "from": "ASM12, ASM14, ASM5, ASM6"
+  },
+  "Build_AssemblerMk1_C_2147121760": {
+   "tag": "ASM2",
+   "xyz": "607, -1029, 110",
+   "to": "MFR3",
+   "returnDock": false,
+   "from": "ASM5, CON13, CON10"
+  },
+  "Build_AssemblerMk1_C_2147406810": {
+   "tag": "ASM23",
+   "xyz": "641, -750, 104",
+   "to": "ELV1",
+   "returnDock": false,
+   "from": "ASM16, CON55"
+  },
+  "Build_AssemblerMk1_C_2147042443": {
+   "tag": "ASM25",
+   "xyz": "630, -681, 109",
+   "to": "STO16",
+   "returnDock": false,
+   "from": "STO14, STO15"
+  },
+  "Build_AssemblerMk1_C_2147040993": {
+   "tag": "ASM26",
+   "xyz": "633, -672, 109",
+   "to": "STO16",
+   "returnDock": false,
+   "from": "STO14, STO15"
+  },
+  "Build_AssemblerMk1_C_2146833949": {
+   "tag": "ASM10",
+   "xyz": "662, -870, 111",
+   "to": "MFR7",
+   "pickup": "Desc_ModularFrame_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "ASM15, ASM11, ASM13, CON28, CON27, CON37, CON38"
+  },
+  "Build_AssemblerMk1_C_2146741671": {
+   "tag": "ASM7",
+   "xyz": "659, -880, 111",
+   "to": "MFR7",
+   "returnDock": false,
+   "from": "ASM15, ASM11, ASM13, CON28, CON27, CON37, CON38"
+  },
+  "Build_AssemblerMk1_C_2146698462": {
+   "tag": "ASM11",
+   "xyz": "705, -857, 111",
+   "to": "ASM7, ASM10",
+   "returnDock": false,
+   "from": "CON52"
+  },
+  "Build_AssemblerMk1_C_2146665913": {
+   "tag": "ASM13",
+   "xyz": "717, -859, 111",
+   "to": "ASM7, ASM10",
+   "pickup": "Desc_IronPlateReinforced_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "CON52, CON54, STO8"
+  },
+  "Build_AssemblerMk1_C_2146253530": {
+   "tag": "ASM1",
+   "xyz": "629, -1051, 119",
+   "to": "STO3",
+   "returnDock": false,
+   "from": "CON4, CON3, CON5"
+  },
+  "Build_AssemblerMk1_C_2146249332": {
+   "tag": "ASM4",
+   "xyz": "626, -1040, 119",
+   "to": "STO3",
+   "returnDock": false,
+   "from": "CON2, CON1, CON7, CON6"
+  },
+  "Build_AssemblerMk1_C_2147405535": {
+   "tag": "ASM20",
+   "xyz": "758, -804, 100",
+   "to": "MFR1, MFR2",
+   "returnDock": false,
+   "from": "ASM17, ASM18"
+  },
+  "Build_AssemblerMk1_C_2147279593": {
+   "tag": "ASM6",
+   "xyz": "597, -989, 113",
+   "to": "ASM3",
+   "returnDock": false,
+   "from": "CON17, STO12"
+  },
+  "Build_AssemblerMk1_C_2147345429": {
+   "tag": "ASM24",
+   "xyz": "655, -712, 111",
+   "to": "",
+   "returnDock": false,
+   "from": "STO15"
+  },
+  "Build_AssemblerMk1_C_2147227265": {
+   "tag": "ASM9",
+   "xyz": "502, -864, 115",
+   "to": "STO6",
+   "returnDock": false,
+   "from": "CON25, CON23, STO2"
+  },
+  "Build_AssemblerMk1_C_2147226457": {
+   "tag": "ASM8",
+   "xyz": "502, -854, 115",
+   "to": "STO6",
+   "returnDock": false,
+   "from": "CON24, STO2"
+  },
+  "Build_AssemblerMk1_C_2147319596": {
+   "tag": "ASM27",
+   "xyz": "1376, 534, 132",
+   "to": "IST55",
+   "returnDock": false,
+   "from": "FDY10, FDY11, IST54"
+  },
+  "Build_AssemblerMk1_C_2146587643": {
+   "tag": "ASM28",
+   "xyz": "702, -689, 140",
+   "to": "ASM29",
+   "returnDock": false,
+   "from": "IST64, IST66"
+  },
+  "Build_AssemblerMk1_C_2146587642": {
+   "tag": "ASM29",
+   "xyz": "718, -689, 140",
+   "to": "IST70",
+   "returnDock": false,
+   "from": "ASM28, IST68"
+  },
+  "Build_AssemblerMk1_C_2146587530": {
+   "tag": "ASM30",
+   "xyz": "734, -689, 140",
+   "to": "IST69",
+   "returnDock": false,
+   "from": "IST65, IST67"
+  },
+  "Build_AssemblerMk1_C_2146501867": {
+   "tag": "ASM31",
+   "xyz": "839, -694, 144",
+   "to": "IST71",
+   "returnDock": false,
+   "from": "IST75, IST73"
+  },
+  "Build_AssemblerMk1_C_2146108273": {
+   "tag": "ASM32",
+   "xyz": "1570, 74, 168",
+   "to": "ASM33, ASM34",
+   "returnDock": false,
+   "from": "CON75, CON74, CON77, CON76, CON80, CON79, CON78, CON81, IST82"
+  },
+  "Build_AssemblerMk1_C_2146108272": {
+   "tag": "ASM33",
+   "xyz": "1570, 90, 168",
+   "to": "IST84",
+   "returnDock": false,
+   "from": "ASM32, CON83, CON82, CON85, CON84"
+  },
+  "Build_AssemblerMk1_C_2146108173": {
+   "tag": "ASM34",
+   "xyz": "1570, 102, 168",
+   "to": "IST84",
+   "returnDock": false,
+   "from": "ASM32, CON83, CON82, CON85, CON84"
+  },
+  "Build_ConstructorMk1_C_2147007300": {
+   "tag": "CON22",
+   "xyz": "629, -876, 95",
+   "to": "STO5",
+   "returnDock": false,
+   "from": "SML12"
+  },
+  "Build_ConstructorMk1_C_2147436063": {
+   "tag": "CON35",
+   "xyz": "670, -849, 95",
+   "to": "CON40, ASM12, ASM16, ASM14",
+   "returnDock": false,
+   "from": "SML15, SML14"
+  },
+  "Build_ConstructorMk1_C_2147433100": {
+   "tag": "CON36",
+   "xyz": "673, -838, 95",
+   "to": "ASM15",
+   "returnDock": false,
+   "from": "SML18"
+  },
+  "Build_ConstructorMk1_C_2147411195": {
+   "tag": "CON40",
+   "xyz": "688, -848, 95",
+   "to": "ASM15",
+   "returnDock": false,
+   "from": "CON35"
+  },
+  "Build_ConstructorMk1_C_2147125438": {
+   "tag": "CON32",
+   "xyz": "690, -865, 95",
+   "to": "ASM12, MFR4, STO7",
+   "returnDock": false,
+   "from": "CON28, CON27, CON37, CON38"
+  },
+  "Build_ConstructorMk1_C_2146201447": {
+   "tag": "CON31",
+   "xyz": "670, -859, 95",
+   "to": "ASM12, ASM16, ASM14",
+   "returnDock": false,
+   "from": "SML15, SML14"
+  },
+  "Build_ConstructorMk1_C_2147437106": {
+   "tag": "CON28",
+   "xyz": "657, -854, 95",
+   "to": "CON32, ASM10, ASM12, ASM16, CON30, CON29, ASM14, ASM7",
+   "returnDock": false,
+   "from": "SML13"
+  },
+  "Build_ConstructorMk1_C_2147279555": {
+   "tag": "CON53",
+   "xyz": "701, -824, 101",
+   "to": "CON43",
+   "returnDock": false,
+   "from": "SML19"
+  },
+  "Build_ConstructorMk1_C_2147218800": {
+   "tag": "CON52",
+   "xyz": "698, -813, 102",
+   "to": "ASM17, ASM13, ASM11",
+   "returnDock": false,
+   "from": "SML20"
+  },
+  "Build_ConstructorMk1_C_2147177346": {
+   "tag": "CON43",
+   "xyz": "717, -827, 101",
+   "to": "ASM17",
+   "returnDock": false,
+   "from": "CON53"
+  },
+  "Build_ConstructorMk1_C_2146449453": {
+   "tag": "CON51",
+   "xyz": "613, -818, 94",
+   "to": "STO9",
+   "returnDock": false,
+   "from": "SML17"
+  },
+  "Build_ConstructorMk1_C_2146367003": {
+   "tag": "CON55",
+   "xyz": "646, -776, 101",
+   "to": "ASM21, ASM23",
+   "returnDock": false,
+   "from": "FDY7"
+  },
+  "Build_ConstructorMk1_C_2145953903": {
+   "tag": "CON21",
+   "xyz": "690, -936, 94",
+   "to": "ASM22",
+   "returnDock": false,
+   "from": "MIN3"
+  },
+  "Build_ConstructorMk1_C_2146985487": {
+   "tag": "CON57",
+   "xyz": "679, -772, 105",
+   "to": "ASM22",
+   "returnDock": false,
+   "from": "FDY8"
+  },
+  "Build_ConstructorMk1_C_2147182510": {
+   "tag": "CON19",
+   "xyz": "613, -970, 110",
+   "to": "CON10, CON13",
+   "returnDock": false,
+   "from": "SML5"
+  },
+  "Build_ConstructorMk1_C_2147182282": {
+   "tag": "CON20",
+   "xyz": "621, -970, 110",
+   "to": "CON14",
+   "returnDock": false,
+   "from": "SML7"
+  },
+  "Build_ConstructorMk1_C_2147156604": {
+   "tag": "CON18",
+   "xyz": "605, -970, 110",
+   "to": "CON10, CON13",
+   "returnDock": false,
+   "from": "SML4"
+  },
+  "Build_ConstructorMk1_C_2147156230": {
+   "tag": "CON17",
+   "xyz": "597, -970, 110",
+   "to": "ASM6",
+   "returnDock": false,
+   "from": "SML6"
+  },
+  "Build_ConstructorMk1_C_2147155856": {
+   "tag": "CON16",
+   "xyz": "589, -970, 110",
+   "to": "CON15, ASM5",
+   "pickup": "Desc_Wire_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "SML6"
+  },
+  "Build_ConstructorMk1_C_2147149721": {
+   "tag": "CON14",
+   "xyz": "621, -980, 110",
+   "to": "MFR4",
+   "returnDock": false,
+   "from": "CON20"
+  },
+  "Build_ConstructorMk1_C_2147142554": {
+   "tag": "CON13",
+   "xyz": "613, -994, 110",
+   "to": "ASM2, MFR5",
+   "pickup": "Desc_Cable_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "CON19, CON18"
+  },
+  "Build_ConstructorMk1_C_2147106556": {
+   "tag": "CON12",
+   "xyz": "587, -981, 101",
+   "to": "ASM5",
+   "returnDock": false,
+   "from": "FDY5"
+  },
+  "Build_ConstructorMk1_C_2147341270": {
+   "tag": "CON54",
+   "xyz": "709, -812, 103",
+   "to": "ASM13, MFR4, STO7",
+   "returnDock": false,
+   "from": "CON42"
+  },
+  "Build_ConstructorMk1_C_2147446691": {
+   "tag": "CON10",
+   "xyz": "603, -1001, 110",
+   "to": "ASM2, MFR5",
+   "returnDock": false,
+   "from": "CON19, CON18"
+  },
+  "Build_ConstructorMk1_C_2147294264": {
+   "tag": "CON56",
+   "xyz": "630, -768, 101",
+   "to": "STO10",
+   "returnDock": false,
+   "from": "FDY6"
+  },
+  "Build_ConstructorMk1_C_2147247020": {
+   "tag": "CON58",
+   "xyz": "690, -760, 105",
+   "to": "STO12",
+   "returnDock": false,
+   "from": "FDY9"
+  },
+  "Build_ConstructorMk1_C_2143787534": {
+   "tag": "CON26",
+   "xyz": "632, -869, 95",
+   "to": "STO5",
+   "returnDock": false,
+   "from": "SML12"
+  },
+  "Build_ConstructorMk1_C_2147010112": {
+   "tag": "CON30",
+   "xyz": "666, -862, 111",
+   "to": "STO7",
+   "returnDock": false,
+   "from": "CON28, CON27, CON37, CON38"
+  },
+  "Build_ConstructorMk1_C_2147138166": {
+   "tag": "CON27",
+   "xyz": "652, -863, 95",
+   "to": "CON32, ASM10, ASM12, ASM16, CON30, CON29, ASM14, ASM7",
+   "returnDock": false,
+   "from": "SML13"
+  },
+  "Build_ConstructorMk1_C_2147086491": {
+   "tag": "CON29",
+   "xyz": "666, -853, 111",
+   "to": "MFR7",
+   "returnDock": false,
+   "from": "CON28, CON27, CON37, CON38"
+  },
+  "Build_ConstructorMk1_C_2147053525": {
+   "tag": "CON41",
+   "xyz": "695, -830, 111",
+   "to": "CON39",
+   "pickup": "Desc_IronRod_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "SML20"
+  },
+  "Build_ConstructorMk1_C_2147047740": {
+   "tag": "CON39",
+   "xyz": "687, -844, 111",
+   "to": "MFR4, STO7",
+   "returnDock": false,
+   "from": "CON41"
+  },
+  "Build_ConstructorMk1_C_2147404380": {
+   "tag": "CON15",
+   "xyz": "576, -973, 110",
+   "to": "MFR5",
+   "returnDock": false,
+   "from": "CON16"
+  },
+  "Build_ConstructorMk1_C_2147055261": {
+   "tag": "CON34",
+   "xyz": "602, -840, 94",
+   "to": "STO15",
+   "returnDock": false,
+   "from": "SML11"
+  },
+  "Build_ConstructorMk1_C_2146823891": {
+   "tag": "CON4",
+   "xyz": "620, -1062, 118",
+   "to": "ASM1, IST1",
+   "returnDock": false,
+   "from": "MIN3"
+  },
+  "Build_ConstructorMk1_C_2146823559": {
+   "tag": "CON3",
+   "xyz": "612, -1062, 118",
+   "to": "ASM1, IST1",
+   "returnDock": false,
+   "from": "MIN3"
+  },
+  "Build_ConstructorMk1_C_2146823203": {
+   "tag": "CON2",
+   "xyz": "604, -1062, 118",
+   "to": "ASM4, IST1",
+   "returnDock": false,
+   "from": "MIN3"
+  },
+  "Build_ConstructorMk1_C_2146822663": {
+   "tag": "CON1",
+   "xyz": "596, -1062, 118",
+   "to": "ASM4, IST1",
+   "returnDock": false,
+   "from": "MIN3"
+  },
+  "Build_ConstructorMk1_C_2146293479": {
+   "tag": "CON7",
+   "xyz": "619, -1025, 118",
+   "to": "ASM4",
+   "returnDock": false,
+   "from": "FDY4"
+  },
+  "Build_ConstructorMk1_C_2146292951": {
+   "tag": "CON6",
+   "xyz": "611, -1025, 118",
+   "to": "ASM4",
+   "returnDock": false,
+   "from": "FDY3"
+  },
+  "Build_ConstructorMk1_C_2146292374": {
+   "tag": "CON5",
+   "xyz": "603, -1025, 118",
+   "to": "ASM1",
+   "returnDock": false,
+   "from": "FDY2, FDY1"
+  },
+  "Build_ConstructorMk1_C_2147322684": {
+   "tag": "CON42",
+   "xyz": "699, -835, 101",
+   "to": "ASM18, CON54",
+   "returnDock": false,
+   "from": "SML15, SML14"
+  },
+  "Build_ConstructorMk1_C_2147047462": {
+   "tag": "CON46",
+   "xyz": "772, -833, 100",
+   "to": "CON49",
+   "returnDock": false,
+   "from": "SML21"
+  },
+  "Build_ConstructorMk1_C_2147046430": {
+   "tag": "CON47",
+   "xyz": "773, -825, 100",
+   "to": "CON50",
+   "returnDock": false,
+   "from": "SML21"
+  },
+  "Build_ConstructorMk1_C_2147040451": {
+   "tag": "CON45",
+   "xyz": "771, -841, 100",
+   "to": "CON48",
+   "returnDock": false,
+   "from": "SML16"
+  },
+  "Build_ConstructorMk1_C_2147007574": {
+   "tag": "CON44",
+   "xyz": "771, -849, 100",
+   "to": "CON33",
+   "returnDock": false,
+   "from": "SML16"
+  },
+  "Build_ConstructorMk1_C_2147201504": {
+   "tag": "CON33",
+   "xyz": "781, -851, 100",
+   "to": "STO8",
+   "returnDock": false,
+   "from": "CON44"
+  },
+  "Build_ConstructorMk1_C_2147197305": {
+   "tag": "CON48",
+   "xyz": "781, -843, 100",
+   "to": "STO8",
+   "returnDock": false,
+   "from": "CON45"
+  },
+  "Build_ConstructorMk1_C_2147195084": {
+   "tag": "CON49",
+   "xyz": "784, -835, 100",
+   "to": "STO8",
+   "returnDock": false,
+   "from": "CON46"
+  },
+  "Build_ConstructorMk1_C_2147193419": {
+   "tag": "CON50",
+   "xyz": "801, -831, 100",
+   "to": "STO8",
+   "returnDock": false,
+   "from": "CON47"
+  },
+  "Build_ConstructorMk1_C_2147416046": {
+   "tag": "CON37",
+   "xyz": "684, -838, 101",
+   "to": "CON32, ASM10, ASM12, ASM16, CON30, CON29, ASM14, ASM7",
+   "returnDock": false,
+   "from": "SML15, SML14"
+  },
+  "Build_ConstructorMk1_C_2147413037": {
+   "tag": "CON38",
+   "xyz": "685, -830, 101",
+   "to": "CON32, ASM10, ASM12, ASM16, CON30, CON29, ASM14, ASM7",
+   "returnDock": false,
+   "from": "SML15, SML14"
+  },
+  "Build_ConstructorMk1_C_2146394002": {
+   "tag": "CON9",
+   "xyz": "537, -1014, 109",
+   "to": "STO2",
+   "returnDock": false,
+   "from": "SML3"
+  },
+  "Build_ConstructorMk1_C_2146390651": {
+   "tag": "CON8",
+   "xyz": "527, -1011, 109",
+   "to": "STO2",
+   "returnDock": false,
+   "from": "SML1"
+  },
+  "Build_ConstructorMk1_C_2146387393": {
+   "tag": "CON11",
+   "xyz": "532, -999, 109",
+   "to": "STO2",
+   "returnDock": false,
+   "from": "SML2"
+  },
+  "Build_ConstructorMk1_C_2147273344": {
+   "tag": "CON25",
+   "xyz": "547, -866, 111",
+   "to": "ASM9",
+   "returnDock": false,
+   "from": "SML10"
+  },
+  "Build_ConstructorMk1_C_2147269396": {
+   "tag": "CON23",
+   "xyz": "530, -868, 112",
+   "to": "ASM9",
+   "returnDock": false,
+   "from": "SML8"
+  },
+  "Build_ConstructorMk1_C_2147266539": {
+   "tag": "CON24",
+   "xyz": "535, -861, 111",
+   "to": "ASM8",
+   "returnDock": false,
+   "from": "SML9"
+  },
+  "Build_ConstructorMk1_C_2147089115": {
+   "tag": "CON59",
+   "xyz": "558, -773, 105",
+   "to": "PKG1",
+   "returnDock": false,
+   "from": "STO14"
+  },
+  "Build_ConstructorMk1_C_2147319884": {
+   "tag": "CON60",
+   "xyz": "1293, 531, 132",
+   "to": "FDY10, FDY11",
+   "returnDock": false,
+   "from": "MIN15"
+  },
+  "Build_ConstructorMk1_C_2147319883": {
+   "tag": "CON61",
+   "xyz": "1303, 531, 132",
+   "to": "FDY10, FDY11",
+   "returnDock": false,
+   "from": "MIN15"
+  },
+  "Build_ConstructorMk1_C_2147319882": {
+   "tag": "CON62",
+   "xyz": "1313, 531, 132",
+   "to": "FDY10, FDY11",
+   "returnDock": false,
+   "from": "MIN15"
+  },
+  "Build_ConstructorMk1_C_2147319751": {
+   "tag": "CON63",
+   "xyz": "1361, 531, 132",
+   "to": "IST56",
+   "returnDock": false,
+   "from": "FDY10, FDY11"
+  },
+  "Build_ConstructorMk1_C_2146645853": {
+   "tag": "CON64",
+   "xyz": "699, -594, 140",
+   "to": "MFR8",
+   "returnDock": false,
+   "from": "IST61"
+  },
+  "Build_ConstructorMk1_C_2146501934": {
+   "tag": "CON67",
+   "xyz": "836, -658, 144",
+   "to": "IST72",
+   "returnDock": false,
+   "from": "IST74"
+  },
+  "Build_ConstructorMk1_C_2146501933": {
+   "tag": "CON66",
+   "xyz": "836, -668, 144",
+   "to": "IST72",
+   "returnDock": false,
+   "from": "IST74"
+  },
+  "Build_ConstructorMk1_C_2146501932": {
+   "tag": "CON65",
+   "xyz": "836, -678, 144",
+   "to": "IST72",
+   "returnDock": false,
+   "from": "IST74"
+  },
+  "Build_ConstructorMk1_C_2146423602": {
+   "tag": "CON73",
+   "xyz": "842, -658, 160",
+   "to": "CON69, CON68",
+   "returnDock": false,
+   "from": "IST77"
+  },
+  "Build_ConstructorMk1_C_2146423601": {
+   "tag": "CON72",
+   "xyz": "842, -668, 160",
+   "to": "CON69, CON68",
+   "returnDock": false,
+   "from": "IST77"
+  },
+  "Build_ConstructorMk1_C_2146423600": {
+   "tag": "CON71",
+   "xyz": "842, -678, 160",
+   "to": "CON69, CON68",
+   "returnDock": false,
+   "from": "IST77"
+  },
+  "Build_ConstructorMk1_C_2146423546": {
+   "tag": "CON70",
+   "xyz": "842, -693, 160",
+   "to": "CON69, CON68",
+   "returnDock": false,
+   "from": "IST77"
+  },
+  "Build_ConstructorMk1_C_2146423545": {
+   "tag": "CON69",
+   "xyz": "842, -705, 160",
+   "to": "IST76",
+   "returnDock": false,
+   "from": "CON73, CON72, CON71, CON70"
+  },
+  "Build_ConstructorMk1_C_2146423544": {
+   "tag": "CON68",
+   "xyz": "842, -715, 160",
+   "to": "IST76",
+   "returnDock": false,
+   "from": "CON73, CON72, CON71, CON70"
+  },
+  "Build_ConstructorMk1_C_2146108656": {
+   "tag": "CON75",
+   "xyz": "1572, -93, 168",
+   "to": "CON83, CON82, CON85, CON84, ASM32",
+   "returnDock": false,
+   "from": "SML23, SML22, SML25, SML24"
+  },
+  "Build_ConstructorMk1_C_2146108655": {
+   "tag": "CON74",
+   "xyz": "1572, -83, 168",
+   "to": "CON83, CON82, CON85, CON84, ASM32",
+   "returnDock": false,
+   "from": "SML23, SML22, SML25, SML24"
+  },
+  "Build_ConstructorMk1_C_2146108654": {
+   "tag": "CON77",
+   "xyz": "1572, -73, 168",
+   "to": "CON83, CON82, CON85, CON84, ASM32",
+   "returnDock": false,
+   "from": "SML23, SML22, SML25, SML24"
+  },
+  "Build_ConstructorMk1_C_2146108563": {
+   "tag": "CON76",
+   "xyz": "1572, -59, 168",
+   "to": "CON83, CON82, CON85, CON84, ASM32",
+   "returnDock": false,
+   "from": "SML23, SML22, SML25, SML24"
+  },
+  "Build_ConstructorMk1_C_2146108562": {
+   "tag": "CON80",
+   "xyz": "1572, -49, 168",
+   "to": "CON83, CON82, CON85, CON84, ASM32",
+   "returnDock": false,
+   "from": "SML23, SML22, SML25, SML24"
+  },
+  "Build_ConstructorMk1_C_2146108561": {
+   "tag": "CON79",
+   "xyz": "1572, -39, 168",
+   "to": "CON83, CON82, CON85, CON84, ASM32",
+   "returnDock": false,
+   "from": "SML23, SML22, SML25, SML24"
+  },
+  "Build_ConstructorMk1_C_2146108560": {
+   "tag": "CON78",
+   "xyz": "1572, -29, 168",
+   "to": "CON83, CON82, CON85, CON84, ASM32",
+   "returnDock": false,
+   "from": "SML23, SML22, SML25, SML24"
+  },
+  "Build_ConstructorMk1_C_2146108471": {
+   "tag": "CON81",
+   "xyz": "1572, -19, 168",
+   "to": "CON83, CON82, CON85, CON84, ASM32",
+   "returnDock": false,
+   "from": "SML23, SML22, SML25, SML24"
+  },
+  "Build_ConstructorMk1_C_2146108368": {
+   "tag": "CON83",
+   "xyz": "1572, 31, 168",
+   "to": "ASM33, ASM34",
+   "returnDock": false,
+   "from": "CON75, CON74, CON77, CON76, CON80, CON79, CON78, CON81"
+  },
+  "Build_ConstructorMk1_C_2146108367": {
+   "tag": "CON82",
+   "xyz": "1572, 41, 168",
+   "to": "ASM33, ASM34",
+   "returnDock": false,
+   "from": "CON75, CON74, CON77, CON76, CON80, CON79, CON78, CON81"
+  },
+  "Build_ConstructorMk1_C_2146108366": {
+   "tag": "CON85",
+   "xyz": "1572, 51, 168",
+   "to": "ASM33, ASM34",
+   "returnDock": false,
+   "from": "CON75, CON74, CON77, CON76, CON80, CON79, CON78, CON81"
+  },
+  "Build_ConstructorMk1_C_2146108274": {
+   "tag": "CON84",
+   "xyz": "1572, 61, 168",
+   "to": "ASM33, ASM34",
+   "returnDock": false,
+   "from": "CON75, CON74, CON77, CON76, CON80, CON79, CON78, CON81"
+  },
+  "Build_ManufacturerMk1_C_2146929165": {
+   "tag": "MFR7",
+   "xyz": "672, -839, 111",
+   "to": "MFR3",
+   "pickup": "Desc_ModularFrameHeavy_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "ASM16, ASM10, ASM7, CON29, STO12, STO11, STO7"
+  },
+  "Build_ManufacturerMk1_C_2147401892": {
+   "tag": "MFR4",
+   "xyz": "678, -908, 111",
+   "to": "MFR3, MFR6",
+   "pickup": "Desc_Computer_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "CON32, CON14, CON54, CON39, REF7, REF8, STO14, STO16, STO8"
+  },
+  "Build_ManufacturerMk1_C_2147395437": {
+   "tag": "MFR3",
+   "xyz": "658, -927, 111",
+   "to": "ELV1",
+   "returnDock": false,
+   "from": "ASM2, MFR7, MFR4, STO16"
+  },
+  "Build_ManufacturerMk1_C_2147209004": {
+   "tag": "MFR2",
+   "xyz": "721, -968, 94",
+   "to": "ELV1",
+   "returnDock": false,
+   "from": "ASM19, ASM20, STO4, STO13"
+  },
+  "Build_ManufacturerMk1_C_2147451398": {
+   "tag": "MFR1",
+   "xyz": "692, -994, 94",
+   "to": "ELV1",
+   "returnDock": false,
+   "from": "ASM19, ASM20, STO4, STO13"
+  },
+  "Build_ManufacturerMk1_C_2147088210": {
+   "tag": "MFR5",
+   "xyz": "486, -883, 115",
+   "to": "MFR6",
+   "returnDock": false,
+   "from": "CON13, CON10, CON15, STO16, STO2"
+  },
+  "Build_ManufacturerMk1_C_2147447445": {
+   "tag": "MFR6",
+   "xyz": "447, -852, 115",
+   "to": "",
+   "pickup": "Desc_ComputerSuper_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": "MFR4, MFR5, REF7, REF8, STO14, STO6"
+  },
+  "Build_ManufacturerMk1_C_2146645765": {
+   "tag": "MFR8",
+   "xyz": "738, -589, 140",
+   "to": "MFR9",
+   "returnDock": false,
+   "from": "CON64, IST59, IST62"
+  },
+  "Build_ManufacturerMk1_C_2146645683": {
+   "tag": "MFR9",
+   "xyz": "778, -589, 140",
+   "to": "IST63",
+   "returnDock": false,
+   "from": "MFR8, IST58, IST60"
+  },
+  "Build_ManufacturerMk1_C_2146348456": {
+   "tag": "MFR10",
+   "xyz": "708, -685, 158",
+   "to": "IST81",
+   "returnDock": false,
+   "from": "IST78, IST79, IST80"
+  },
+  "Build_ManufacturerMk1_C_2146348390": {
+   "tag": "MFR11",
+   "xyz": "738, -685, 158",
+   "to": "IST81",
+   "returnDock": false,
+   "from": "IST78, IST79, IST80"
+  },
+  "Build_OilRefinery_C_2147170082": {
+   "tag": "REF3",
+   "xyz": "628, -728, 107",
+   "to": "STO14",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147152574": {
+   "tag": "REF5",
+   "xyz": "618, -725, 107",
+   "to": "STO14",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147151915": {
+   "tag": "REF4",
+   "xyz": "609, -721, 107",
+   "to": "STO14",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2146941905": {
+   "tag": "REF2",
+   "xyz": "596, -730, 106",
+   "to": "CPG20, CPG21, CPG19, CPG17, CPG15, CPG16",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147249583": {
+   "tag": "REF1",
+   "xyz": "565, -734, 106",
+   "to": "STO13",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147267444": {
+   "tag": "REF6",
+   "xyz": "613, -693, 112",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147216287": {
+   "tag": "REF7",
+   "xyz": "632, -691, 123",
+   "to": "STO22, MFR4, MFR6",
+   "pickup": "Desc_Plastic_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147436446": {
+   "tag": "REF8",
+   "xyz": "645, -696, 123",
+   "to": "STO22, MFR4, MFR6",
+   "pickup": "Desc_Plastic_C",
+   "reserve": 0,
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147107169": {
+   "tag": "REF9",
+   "xyz": "602, -755, 105",
+   "to": "STO21",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147149150": {
+   "tag": "REF10",
+   "xyz": "576, -624, 116",
+   "to": "STO23",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147319993": {
+   "tag": "REF11",
+   "xyz": "1262, 536, 132",
+   "to": "FDY10, FDY11",
+   "returnDock": false,
+   "from": "STO17"
+  },
+  "Build_OilRefinery_C_2147319992": {
+   "tag": "REF12",
+   "xyz": "1276, 536, 132",
+   "to": "FDY10, FDY11",
+   "returnDock": false,
+   "from": "MIN14"
+  },
+  "Build_OilRefinery_C_2147191968": {
+   "tag": "REF13",
+   "xyz": "528, -284, 136",
+   "to": "IST85",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147191967": {
+   "tag": "REF14",
+   "xyz": "528, -271, 136",
+   "to": "IST85",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147191943": {
+   "tag": "REF16",
+   "xyz": "528, -250, 136",
+   "to": "IST85",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147191942": {
+   "tag": "REF15",
+   "xyz": "528, -237, 136",
+   "to": "IST85",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilRefinery_C_2147191941": {
+   "tag": "REF17",
+   "xyz": "528, -223, 136",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_Packager_C_2147099563": {
+   "tag": "PKG1",
+   "xyz": "577, -771, 105",
+   "to": "STO18",
+   "returnDock": false,
+   "from": "CON59"
+  },
+  "Build_MinerMk2_C_2146733426": {
+   "tag": "MIN7",
+   "xyz": "709, -781, 105",
+   "to": "FDY8, FDY9, SML20, SML21, SML16, SML19",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2147197753": {
+   "tag": "MIN6",
+   "xyz": "681, -810, 100",
+   "to": "SML13, SML18, SML17, FDY6, FDY7, FDY5, SML14, SML15",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2146883227": {
+   "tag": "MIN10",
+   "xyz": "1388, -239, 95",
+   "to": "CPG24, CPG23, FRT5",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2146869847": {
+   "tag": "MIN11",
+   "xyz": "1363, -209, 97",
+   "to": "TKS3, FRT5",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2146838849": {
+   "tag": "MIN9",
+   "xyz": "1281, -248, 84",
+   "to": "CPG22, TKS3",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2147099483": {
+   "tag": "MIN12",
+   "xyz": "330, 1, 232",
+   "to": "CPG26, CPG25",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2146683513": {
+   "tag": "MIN3",
+   "xyz": "679, -958, 95",
+   "to": "CON21, CON4, CON3, CON2, CON1",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2146505899": {
+   "tag": "MIN4",
+   "xyz": "835, -905, 96",
+   "to": "FDY4, FDY3, FDY2, FDY1",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2147386670": {
+   "tag": "MIN8",
+   "xyz": "1227, -270, 82",
+   "to": "TKS3",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2146941912": {
+   "tag": "MIN2",
+   "xyz": "-128, -1046, 110",
+   "to": "FRT1",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2146936401": {
+   "tag": "MIN1",
+   "xyz": "-206, -1054, 91",
+   "to": "FRT1",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2147132166": {
+   "tag": "MIN5",
+   "xyz": "561, -860, 100",
+   "to": "SML11, SML12, SML8, SML10, SML9, SML7, SML6, SML5, SML4",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2146704209": {
+   "tag": "MIN13",
+   "xyz": "1061, 505, 98",
+   "to": "STO17",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2147215988": {
+   "tag": "MIN14",
+   "xyz": "1511, 753, 98",
+   "to": "REF12",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2147143546": {
+   "tag": "MIN15",
+   "xyz": "1940, -55, 103",
+   "to": "CON60, CON61, CON62",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2146529526": {
+   "tag": "MIN16",
+   "xyz": "797, -758, 122",
+   "to": "IST74",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_MinerMk2_C_2146166277": {
+   "tag": "MIN17",
+   "xyz": "1527, 52, 152",
+   "to": "IST83",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilPump_C_2147361227": {
+   "tag": "OIL1",
+   "xyz": "496, 7, 132",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_OilPump_C_2147372114": {
+   "tag": "OIL2",
+   "xyz": "494, -47, 132",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_FrackingExtractor_C_2147262596": {
+   "tag": "RWE2",
+   "xyz": "867, 995, 101",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_FrackingExtractor_C_2147260805": {
+   "tag": "RWE1",
+   "xyz": "847, 992, 101",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_WaterPump_C_2147051183": {
+   "tag": "WEX4",
+   "xyz": "582, -821, 93",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_WaterPump_C_2147271207": {
+   "tag": "WEX9",
+   "xyz": "1248, -297, 80",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_WaterPump_C_2146743816": {
+   "tag": "WEX7",
+   "xyz": "596, -799, 93",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_WaterPump_C_2146939710": {
+   "tag": "WEX3",
+   "xyz": "560, -819, 93",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_WaterPump_C_2147398411": {
+   "tag": "WEX6",
+   "xyz": "574, -791, 93",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_WaterPump_C_2145227088": {
+   "tag": "WEX5",
+   "xyz": "547, -787, 93",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_WaterPump_C_2144234306": {
+   "tag": "WEX8",
+   "xyz": "1257, -320, 80",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_WaterPump_C_2147091827": {
+   "tag": "WEX10",
+   "xyz": "154, 41, 234",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_WaterPump_C_2147388105": {
+   "tag": "WEX2",
+   "xyz": "440, -1015, 107",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_WaterPump_C_2147198815": {
+   "tag": "WEX1",
+   "xyz": "405, -1001, 109",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_WaterPump_C_2147268724": {
+   "tag": "WEX11",
+   "xyz": "1385, 452, 95",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk1_C_2146730507": {
+   "tag": "STO22",
+   "xyz": "584, -668, 113",
+   "to": "",
+   "returnDock": true,
+   "from": "REF7, REF8, STO14, STO13"
+  },
+  "Build_StorageContainerMk1_C_2146725583": {
+   "tag": "STO21",
+   "xyz": "548, -803, 101",
+   "to": "",
+   "returnDock": true,
+   "from": "REF9"
+  },
+  "Build_StorageIntegrated_C_2147374342": {
+   "tag": "Build_StorageIntegrated_C_2147374342",
+   "xyz": "642, -854, 96",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk1_C_2144276355": {
+   "tag": "STO12",
+   "xyz": "693, -741, 107",
+   "to": "MFR7, ASM6, ASM5",
+   "pickup": "Desc_SteelPipe_C",
+   "reserve": 1200,
+   "returnDock": false,
+   "from": "CON58"
+  },
+  "Build_StorageContainerMk1_C_2143720648": {
+   "tag": "STO5",
+   "xyz": "644, -892, 95",
+   "to": "STO15",
+   "reserve": 1000,
+   "returnDock": false,
+   "from": "CON22, CON26"
+  },
+  "Build_StorageContainerMk1_C_2147387813": {
+   "tag": "STO9",
+   "xyz": "598, -817, 93",
+   "to": "",
+   "pickup": "Desc_IronPlate_C",
+   "reserve": 1600,
+   "returnDock": false,
+   "from": "CON51"
+  },
+  "Build_StorageContainerMk1_C_2147121051": {
+   "tag": "STO14",
+   "xyz": "627, -698, 107",
+   "to": "ASM25, STO22, ASM26, CON59, MFR4, MFR6",
+   "returnDock": false,
+   "from": "REF3, REF5, REF4"
+  },
+  "Build_StorageContainerMk1_C_2147057848": {
+   "tag": "STO15",
+   "xyz": "631, -700, 107",
+   "to": "ASM24, ASM25, ASM26",
+   "pickup": "Desc_CopperSheet_C",
+   "reserve": 1000,
+   "returnDock": false,
+   "from": "CON34, STO5"
+  },
+  "Build_StorageContainerMk1_C_2146985271": {
+   "tag": "STO1",
+   "xyz": "612, -1057, 110",
+   "to": "STO4",
+   "pickup": "Desc_Motor_C",
+   "reserve": 150,
+   "returnDock": false,
+   "from": "ASM3"
+  },
+  "Build_StorageContainerMk1_C_2146966135": {
+   "tag": "STO4",
+   "xyz": "694, -919, 94",
+   "to": "MFR2, MFR1",
+   "reserve": 150,
+   "returnDock": false,
+   "from": "STO1"
+  },
+  "Build_StorageContainerMk1_C_2146806084": {
+   "tag": "STO16",
+   "xyz": "608, -667, 112",
+   "to": "MFR4, MFR3, MFR5",
+   "returnDock": false,
+   "from": "ASM25, ASM26"
+  },
+  "Build_StorageContainerMk1_C_2147224626": {
+   "tag": "STO13",
+   "xyz": "628, -704, 111",
+   "to": "STO22, MFR2, MFR1",
+   "pickup": "Desc_Rubber_C",
+   "reserve": 1000,
+   "returnDock": false,
+   "from": "REF1"
+  },
+  "Build_StorageContainerMk1_C_2147059551": {
+   "tag": "STO11",
+   "xyz": "666, -744, 111",
+   "to": "MFR7",
+   "returnDock": false,
+   "from": "ASM22"
+  },
+  "Build_StorageContainerMk1_C_2146992736": {
+   "tag": "STO7",
+   "xyz": "653, -861, 111",
+   "to": "MFR7",
+   "pickup": "Desc_IronScrew_C",
+   "reserve": 7500,
+   "returnDock": false,
+   "from": "CON32, CON54, CON30, CON39, STO8"
+  },
+  "Build_StorageContainerMk1_C_2147456999": {
+   "tag": "STO3",
+   "xyz": "678, -944, 111",
+   "to": "",
+   "pickup": "Desc_SteelPlateReinforced_C",
+   "reserve": 700,
+   "returnDock": false,
+   "from": "ASM1, ASM4"
+  },
+  "Build_StorageContainerMk1_C_2147170317": {
+   "tag": "STO8",
+   "xyz": "813, -847, 100",
+   "to": "ASM14, ASM18, ASM13, ASM12, MFR4, STO7",
+   "reserve": 7500,
+   "returnDock": false,
+   "from": "CON33, CON48, CON49, CON50"
+  },
+  "Build_StorageContainerMk1_C_2147195874": {
+   "tag": "STO10",
+   "xyz": "630, -750, 104",
+   "to": "",
+   "pickup": "Desc_SteelPlate_C",
+   "reserve": 1400,
+   "returnDock": false,
+   "from": "CON56"
+  },
+  "Build_StorageContainerMk1_C_2146365857": {
+   "tag": "STO2",
+   "xyz": "544, -987, 109",
+   "to": "MFR5, ASM9, ASM8",
+   "pickup": "Desc_HighSpeedWire_C",
+   "reserve": 3000,
+   "returnDock": false,
+   "from": "CON9, CON8, CON11"
+  },
+  "Build_StorageContainerMk1_C_2147177011": {
+   "tag": "STO6",
+   "xyz": "481, -856, 115",
+   "to": "MFR6",
+   "returnDock": false,
+   "from": "ASM9, ASM8"
+  },
+  "Build_StorageContainerMk1_C_2146664937": {
+   "tag": "STO17",
+   "xyz": "998, 505, 115",
+   "to": "REF11",
+   "returnDock": false,
+   "from": "MIN13"
+  },
+  "Build_StorageContainerMk1_C_2147417352": {
+   "tag": "STO19",
+   "xyz": "650, -662, 123",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk1_C_2147037551": {
+   "tag": "STO18",
+   "xyz": "562, -787, 101",
+   "to": "",
+   "returnDock": false,
+   "from": "PKG1"
+  },
+  "Build_StorageContainerMk1_C_2146461260": {
+   "tag": "STO20",
+   "xyz": "707, -934, 104",
+   "to": "ELV1",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146502474": {
+   "tag": "IST1",
+   "xyz": "761, -911, 93",
+   "to": "FRT3",
+   "returnDock": false,
+   "from": "CON4, CON3, CON2, CON1"
+  },
+  "Build_StorageContainerMk2_C_2147445444": {
+   "tag": "IST2",
+   "xyz": "762, -906, 93",
+   "to": "CPG9, TKS2, CPG11, CPG10, FDY6, CPG8, CPG14, FDY8, FDY7, CPG18, CPG12, CPG13, FDY9, FDY4, TKS1, FDY3, FDY2, FDY1",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2147326159": {
+   "tag": "IST4",
+   "xyz": "761, -911, 101",
+   "to": "",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2147267657": {
+   "tag": "IST48",
+   "xyz": "1001, -791, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267656": {
+   "tag": "IST47",
+   "xyz": "1001, -797, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267655": {
+   "tag": "IST52",
+   "xyz": "1023, -791, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267654": {
+   "tag": "IST51",
+   "xyz": "1023, -797, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267621": {
+   "tag": "IST40",
+   "xyz": "1001, -813, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267620": {
+   "tag": "IST39",
+   "xyz": "1001, -819, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267619": {
+   "tag": "IST32",
+   "xyz": "1001, -831, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267618": {
+   "tag": "IST31",
+   "xyz": "1001, -837, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267617": {
+   "tag": "IST36",
+   "xyz": "1023, -831, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267616": {
+   "tag": "IST35",
+   "xyz": "1023, -837, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267615": {
+   "tag": "IST44",
+   "xyz": "1023, -813, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267614": {
+   "tag": "IST43",
+   "xyz": "1023, -819, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267558": {
+   "tag": "IST22",
+   "xyz": "1001, -853, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267557": {
+   "tag": "IST21",
+   "xyz": "1001, -859, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267556": {
+   "tag": "IST20",
+   "xyz": "1001, -871, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267555": {
+   "tag": "IST10",
+   "xyz": "1001, -877, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267554": {
+   "tag": "IST28",
+   "xyz": "1023, -871, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267553": {
+   "tag": "IST16",
+   "xyz": "1023, -877, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267552": {
+   "tag": "IST27",
+   "xyz": "1023, -853, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267551": {
+   "tag": "IST26",
+   "xyz": "1023, -859, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267495": {
+   "tag": "IST9",
+   "xyz": "1001, -893, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267494": {
+   "tag": "IST8",
+   "xyz": "1001, -899, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267493": {
+   "tag": "IST15",
+   "xyz": "1023, -893, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267492": {
+   "tag": "IST14",
+   "xyz": "1023, -899, 148",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267460": {
+   "tag": "IST46",
+   "xyz": "1001, -791, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267459": {
+   "tag": "IST45",
+   "xyz": "1001, -797, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267458": {
+   "tag": "IST50",
+   "xyz": "1023, -791, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267457": {
+   "tag": "IST49",
+   "xyz": "1023, -797, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267426": {
+   "tag": "IST38",
+   "xyz": "1001, -813, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267425": {
+   "tag": "IST37",
+   "xyz": "1001, -819, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267424": {
+   "tag": "IST30",
+   "xyz": "1001, -831, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267423": {
+   "tag": "IST29",
+   "xyz": "1001, -837, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267422": {
+   "tag": "IST34",
+   "xyz": "1023, -831, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267421": {
+   "tag": "IST33",
+   "xyz": "1023, -837, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267420": {
+   "tag": "IST42",
+   "xyz": "1023, -813, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267419": {
+   "tag": "IST41",
+   "xyz": "1023, -819, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267363": {
+   "tag": "IST19",
+   "xyz": "1001, -853, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267362": {
+   "tag": "IST18",
+   "xyz": "1001, -859, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267361": {
+   "tag": "IST17",
+   "xyz": "1001, -871, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267360": {
+   "tag": "IST7",
+   "xyz": "1001, -877, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267359": {
+   "tag": "IST25",
+   "xyz": "1023, -871, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267358": {
+   "tag": "IST13",
+   "xyz": "1023, -877, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267357": {
+   "tag": "IST24",
+   "xyz": "1023, -853, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267356": {
+   "tag": "IST23",
+   "xyz": "1023, -859, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267299": {
+   "tag": "IST6",
+   "xyz": "1001, -893, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267298": {
+   "tag": "IST5",
+   "xyz": "1001, -899, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267297": {
+   "tag": "IST12",
+   "xyz": "1023, -893, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267296": {
+   "tag": "IST11",
+   "xyz": "1023, -899, 160",
+   "to": "",
+   "returnDock": false,
+   "from": "IST53"
+  },
+  "Build_StorageContainerMk2_C_2147267246": {
+   "tag": "IST53",
+   "xyz": "1024, -760, 136",
+   "to": "IST48, IST47, IST40, IST39, IST32, IST31, IST22, IST21, IST20, IST10, IST9, IST8, IST14, IST15, IST16, IST28, IST26, IST27, IST35, IST36, IST43, IST44, IST51, IST52, IST46, IST45, IST38, IST37, IST30, IST29, IST19, IST18, IST17, IST7, IST6, IST5, IST11, IST12, IST13, IST25, IST23, IST24, IST33, IST34, IST41, IST42, IST49, IST50, SNK4",
+   "returnDock": false,
+   "from": "IST3"
+  },
+  "Build_StorageContainerMk2_C_2147221397": {
+   "tag": "IST3",
+   "xyz": "740, -940, 102",
+   "to": "IST53",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2147319595": {
+   "tag": "IST54",
+   "xyz": "1388, 532, 132",
+   "to": "ASM27",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2147319594": {
+   "tag": "IST55",
+   "xyz": "1399, 532, 132",
+   "to": "FRT9",
+   "returnDock": false,
+   "from": "ASM27"
+  },
+  "Build_StorageContainerMk2_C_2147319493": {
+   "tag": "IST56",
+   "xyz": "1412, 532, 132",
+   "to": "FRT9",
+   "returnDock": false,
+   "from": "CON63"
+  },
+  "Build_StorageContainerMk2_C_2147319492": {
+   "tag": "IST57",
+   "xyz": "1419, 532, 132",
+   "to": "",
+   "returnDock": false,
+   "from": "FDY10, FDY11"
+  },
+  "Build_StorageContainerMk2_C_2146645682": {
+   "tag": "IST58",
+   "xyz": "794, -594, 140",
+   "to": "MFR9",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146645681": {
+   "tag": "IST59",
+   "xyz": "801, -594, 140",
+   "to": "MFR8",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146645568": {
+   "tag": "IST60",
+   "xyz": "812, -594, 140",
+   "to": "MFR9",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146645567": {
+   "tag": "IST61",
+   "xyz": "819, -594, 140",
+   "to": "CON64",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146645566": {
+   "tag": "IST62",
+   "xyz": "826, -594, 140",
+   "to": "MFR8",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146645565": {
+   "tag": "IST63",
+   "xyz": "835, -594, 140",
+   "to": "",
+   "returnDock": false,
+   "from": "MFR9"
+  },
+  "Build_StorageContainerMk2_C_2146587529": {
+   "tag": "IST64",
+   "xyz": "746, -691, 140",
+   "to": "ASM28",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146587528": {
+   "tag": "IST65",
+   "xyz": "753, -691, 140",
+   "to": "ASM30",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146587527": {
+   "tag": "IST66",
+   "xyz": "760, -691, 140",
+   "to": "ASM28",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146587388": {
+   "tag": "IST67",
+   "xyz": "772, -691, 140",
+   "to": "ASM30",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146587387": {
+   "tag": "IST68",
+   "xyz": "779, -691, 140",
+   "to": "ASM29",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146587386": {
+   "tag": "IST69",
+   "xyz": "790, -691, 140",
+   "to": "",
+   "returnDock": false,
+   "from": "ASM30"
+  },
+  "Build_StorageContainerMk2_C_2146587385": {
+   "tag": "IST70",
+   "xyz": "797, -691, 140",
+   "to": "",
+   "returnDock": false,
+   "from": "ASM29"
+  },
+  "Build_StorageContainerMk2_C_2146501866": {
+   "tag": "IST75",
+   "xyz": "837, -705, 144",
+   "to": "ASM31",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146501865": {
+   "tag": "IST74",
+   "xyz": "837, -712, 144",
+   "to": "CON67, CON66, CON65",
+   "returnDock": false,
+   "from": "MIN16"
+  },
+  "Build_StorageContainerMk2_C_2146501864": {
+   "tag": "IST73",
+   "xyz": "837, -719, 144",
+   "to": "ASM31",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146501830": {
+   "tag": "IST72",
+   "xyz": "837, -731, 144",
+   "to": "",
+   "reserve": 500,
+   "returnDock": false,
+   "from": "CON67, CON66, CON65"
+  },
+  "Build_StorageContainerMk2_C_2146501829": {
+   "tag": "IST71",
+   "xyz": "837, -738, 144",
+   "to": "",
+   "returnDock": false,
+   "from": "ASM31"
+  },
+  "Build_StorageContainerMk2_C_2146423506": {
+   "tag": "IST77",
+   "xyz": "842, -731, 160",
+   "to": "CON73, CON72, CON71, CON70",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146423505": {
+   "tag": "IST76",
+   "xyz": "842, -740, 160",
+   "to": "",
+   "reserve": 400,
+   "returnDock": false,
+   "from": "CON69, CON68"
+  },
+  "Build_StorageContainerMk2_C_2146348389": {
+   "tag": "IST78",
+   "xyz": "754, -690, 158",
+   "to": "MFR10, MFR11",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146348388": {
+   "tag": "IST79",
+   "xyz": "761, -690, 158",
+   "to": "MFR10, MFR11",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146348320": {
+   "tag": "IST80",
+   "xyz": "772, -690, 158",
+   "to": "MFR10, MFR11",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146348319": {
+   "tag": "IST81",
+   "xyz": "781, -690, 158",
+   "to": "",
+   "returnDock": false,
+   "from": "MFR10, MFR11"
+  },
+  "Build_StorageContainerMk2_C_2146108172": {
+   "tag": "IST83",
+   "xyz": "1572, 114, 168",
+   "to": "SML23, SML22, SML25, SML24",
+   "returnDock": false,
+   "from": "MIN17"
+  },
+  "Build_StorageContainerMk2_C_2146108171": {
+   "tag": "IST82",
+   "xyz": "1572, 121, 168",
+   "to": "ASM32",
+   "returnDock": false,
+   "from": ""
+  },
+  "Build_StorageContainerMk2_C_2146108170": {
+   "tag": "IST84",
+   "xyz": "1572, 130, 168",
+   "to": "",
+   "returnDock": false,
+   "from": "ASM33, ASM34"
+  },
+  "Build_StorageContainerMk2_C_2147191911": {
+   "tag": "IST85",
+   "xyz": "533, -201, 136",
+   "to": "",
+   "returnDock": false,
+   "from": "REF13, REF14, REF16, REF15"
+  },
+  "Build_StorageContainerMk1_C_2146722842": {
+   "tag": "STO23",
+   "xyz": "574, -599, 116",
+   "to": "",
+   "returnDock": true,
+   "from": "REF10"
+  }
+ },
+ "sources": [
+  {
+   "id": "Build_SmelterMk1_C_2147008616",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147441194",
+   "code": "Desc_IronIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2146816036",
+   "code": "Desc_IronIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2146387404",
+   "code": "Desc_IronIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147281601",
+   "code": "Desc_IronIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147191693",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147191169",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147186427",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147185851",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147311733",
+   "code": "Desc_IronIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147062295",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147075201",
+   "code": "Desc_IronIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147074477",
+   "code": "Desc_IronIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147379121",
+   "code": "Desc_IronIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147229196",
+   "code": "Desc_IronIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2146459015",
+   "code": "Desc_GoldIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2146458325",
+   "code": "Desc_GoldIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2146457898",
+   "code": "Desc_GoldIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147296403",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147295800",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2147295250",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2146108470",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2146108469",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2146108468",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_SmelterMk1_C_2146108369",
+   "code": "Desc_CopperIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FoundryMk1_C_2146407833",
+   "code": "Desc_SteelIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FoundryMk1_C_2147119618",
+   "code": "Desc_SteelIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FoundryMk1_C_2146780977",
+   "code": "Desc_SteelIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FoundryMk1_C_2147110039",
+   "code": "Desc_SteelIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FoundryMk1_C_2147392669",
+   "code": "Desc_SteelIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FoundryMk1_C_2146732626",
+   "code": "Desc_SteelIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FoundryMk1_C_2146732099",
+   "code": "Desc_SteelIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FoundryMk1_C_2146731495",
+   "code": "Desc_SteelIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FoundryMk1_C_2146714385",
+   "code": "Desc_SteelIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FoundryMk1_C_2147319753",
+   "code": "Desc_AluminumIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FoundryMk1_C_2147319752",
+   "code": "Desc_AluminumIngot_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147427256",
+   "code": "Desc_Rotor_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147424491",
+   "code": "Desc_ModularFrame_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147406623",
+   "code": "Desc_IronPlateReinforced_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147370240",
+   "code": "Desc_Rotor_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147156540",
+   "code": "Desc_IronPlateReinforced_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147138771",
+   "code": "Desc_Rotor_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146943915",
+   "code": "Desc_SpaceElevatorPart_1_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146263553",
+   "code": "Desc_SpaceElevatorPart_2_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146973259",
+   "code": "Desc_SteelPlateReinforced_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147122833",
+   "code": "Desc_Stator_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147122116",
+   "code": "Desc_Motor_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147121760",
+   "code": "Desc_SpaceElevatorPart_3_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147406810",
+   "code": "Desc_SpaceElevatorPart_2_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147042443",
+   "code": "Desc_CircuitBoard_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147040993",
+   "code": "Desc_CircuitBoard_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146833949",
+   "code": "Desc_ModularFrame_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146741671",
+   "code": "Desc_ModularFrame_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146698462",
+   "code": "Desc_IronPlateReinforced_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146665913",
+   "code": "Desc_IronPlateReinforced_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146253530",
+   "code": "Desc_SteelPlateReinforced_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146249332",
+   "code": "Desc_SteelPlateReinforced_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147405535",
+   "code": "Desc_SpaceElevatorPart_1_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147279593",
+   "code": "Desc_Stator_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147345429",
+   "code": "Desc_CircuitBoardHighSpeed_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147227265",
+   "code": "Desc_CircuitBoardHighSpeed_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147226457",
+   "code": "Desc_CircuitBoardHighSpeed_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2147319596",
+   "code": "Desc_AluminumPlate_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146587643",
+   "code": "Desc_ElectromagneticControlRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146587642",
+   "code": "Desc_SpaceElevatorPart_6_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146587530",
+   "code": "Desc_SpaceElevatorPart_7_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146501867",
+   "code": "Desc_IronPlateReinforced_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146108273",
+   "code": "Desc_Stator_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146108272",
+   "code": "Desc_SpaceElevatorPart_3_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_AssemblerMk1_C_2146108173",
+   "code": "Desc_SpaceElevatorPart_3_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147007300",
+   "code": "Desc_CopperSheet_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147436063",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147433100",
+   "code": "Desc_IronPlate_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147411195",
+   "code": "Desc_IronScrew_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147125438",
+   "code": "Desc_IronScrew_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146201447",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147437106",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147279555",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147218800",
+   "code": "Desc_IronPlate_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147177346",
+   "code": "Desc_IronScrew_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146449453",
+   "code": "Desc_IronPlate_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146367003",
+   "code": "Desc_SteelPlate_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2145953903",
+   "code": "Desc_Cement_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146985487",
+   "code": "Desc_SteelPlate_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147182510",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147182282",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147156604",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147156230",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147155856",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147149721",
+   "code": "Desc_Cable_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147142554",
+   "code": "Desc_Cable_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147106556",
+   "code": "Desc_SteelPipe_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147341270",
+   "code": "Desc_IronScrew_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147446691",
+   "code": "Desc_Cable_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147294264",
+   "code": "Desc_SteelPlate_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147247020",
+   "code": "Desc_SteelPipe_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2143787534",
+   "code": "Desc_CopperSheet_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147010112",
+   "code": "Desc_IronScrew_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147138166",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147086491",
+   "code": "Desc_IronScrew_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147053525",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147047740",
+   "code": "Desc_IronScrew_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147404380",
+   "code": "Desc_Cable_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147055261",
+   "code": "Desc_CopperSheet_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146823891",
+   "code": "Desc_Cement_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146823559",
+   "code": "Desc_Cement_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146823203",
+   "code": "Desc_Cement_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146822663",
+   "code": "Desc_Cement_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146293479",
+   "code": "Desc_SteelPlate_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146292951",
+   "code": "Desc_SteelPlate_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146292374",
+   "code": "Desc_SteelPlate_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147322684",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147047462",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147046430",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147040451",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147007574",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147201504",
+   "code": "Desc_IronScrew_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147197305",
+   "code": "Desc_IronScrew_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147195084",
+   "code": "Desc_IronScrew_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147193419",
+   "code": "Desc_IronScrew_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147416046",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147413037",
+   "code": "Desc_IronRod_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146394002",
+   "code": "Desc_HighSpeedWire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146390651",
+   "code": "Desc_HighSpeedWire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146387393",
+   "code": "Desc_HighSpeedWire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147273344",
+   "code": "Desc_CopperSheet_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147269396",
+   "code": "Desc_CopperSheet_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147266539",
+   "code": "Desc_CopperSheet_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147089115",
+   "code": "Desc_FluidCanister_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147319884",
+   "code": "Desc_Silica_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147319883",
+   "code": "Desc_Silica_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147319882",
+   "code": "Desc_Silica_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2147319751",
+   "code": "Desc_AluminumCasing_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146645853",
+   "code": "Desc_QuartzCrystal_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146501934",
+   "code": "Desc_Cement_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146501933",
+   "code": "Desc_Cement_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146501932",
+   "code": "Desc_Cement_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146423602",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146423601",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146423600",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146423546",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146423545",
+   "code": "Desc_Cable_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146423544",
+   "code": "Desc_Cable_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108656",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108655",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108654",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108563",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108562",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108561",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108560",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108471",
+   "code": "Desc_Wire_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108368",
+   "code": "Desc_Cable_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108367",
+   "code": "Desc_Cable_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108366",
+   "code": "Desc_Cable_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ConstructorMk1_C_2146108274",
+   "code": "Desc_Cable_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ManufacturerMk1_C_2146929165",
+   "code": "Desc_ModularFrameHeavy_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ManufacturerMk1_C_2147401892",
+   "code": "Desc_Computer_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ManufacturerMk1_C_2147395437",
+   "code": "Desc_SpaceElevatorPart_5_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ManufacturerMk1_C_2147209004",
+   "code": "Desc_SpaceElevatorPart_4_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ManufacturerMk1_C_2147451398",
+   "code": "Desc_SpaceElevatorPart_4_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ManufacturerMk1_C_2147088210",
+   "code": "Desc_HighSpeedConnector_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ManufacturerMk1_C_2147447445",
+   "code": "Desc_ComputerSuper_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ManufacturerMk1_C_2146645765",
+   "code": "Desc_CrystalOscillator_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ManufacturerMk1_C_2146645683",
+   "code": "Desc_ModularFrameLightweight_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ManufacturerMk1_C_2146348456",
+   "code": "Desc_Computer_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_ManufacturerMk1_C_2146348390",
+   "code": "Desc_Computer_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147170082",
+   "code": "Desc_Plastic_C",
+   "solid": true,
+   "transfer": "STO22",
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147170082",
+   "code": "Desc_HeavyOilResidue_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147152574",
+   "code": "Desc_Plastic_C",
+   "solid": true,
+   "transfer": "STO22",
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147152574",
+   "code": "Desc_HeavyOilResidue_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147151915",
+   "code": "Desc_Plastic_C",
+   "solid": true,
+   "transfer": "STO22",
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147151915",
+   "code": "Desc_HeavyOilResidue_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2146941905",
+   "code": "Desc_PetroleumCoke_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147249583",
+   "code": "Desc_Rubber_C",
+   "solid": true,
+   "transfer": "STO22",
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147249583",
+   "code": "Desc_HeavyOilResidue_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147267444",
+   "code": "Desc_LiquidFuel_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147216287",
+   "code": "Desc_Plastic_C",
+   "solid": true,
+   "transfer": "STO22",
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147216287",
+   "code": "Desc_HeavyOilResidue_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147436446",
+   "code": "Desc_Plastic_C",
+   "solid": true,
+   "transfer": "STO22",
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147436446",
+   "code": "Desc_HeavyOilResidue_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147107169",
+   "code": "Desc_LiquidFuel_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147107169",
+   "code": "Desc_PolymerResin_C",
+   "solid": true,
+   "transfer": "STO21",
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147149150",
+   "code": "Desc_LiquidFuel_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147149150",
+   "code": "Desc_PolymerResin_C",
+   "solid": true,
+   "transfer": "STO23",
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147319993",
+   "code": "Desc_AluminaSolution_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147319993",
+   "code": "Desc_Silica_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147319992",
+   "code": "Desc_AluminumScrap_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147319992",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147191968",
+   "code": "Desc_Plastic_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147191968",
+   "code": "Desc_HeavyOilResidue_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147191967",
+   "code": "Desc_Plastic_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147191967",
+   "code": "Desc_HeavyOilResidue_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147191943",
+   "code": "Desc_Plastic_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147191943",
+   "code": "Desc_HeavyOilResidue_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147191942",
+   "code": "Desc_Plastic_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147191942",
+   "code": "Desc_HeavyOilResidue_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilRefinery_C_2147191941",
+   "code": "Desc_LiquidFuel_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_Packager_C_2147099563",
+   "code": "Desc_Fuel_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2146733426",
+   "code": "Desc_OreIron_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2147197753",
+   "code": "Desc_OreIron_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2146883227",
+   "code": "Desc_Coal_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2146869847",
+   "code": "Desc_Coal_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2146838849",
+   "code": "Desc_Coal_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2147099483",
+   "code": "Desc_Coal_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2146683513",
+   "code": "Desc_Stone_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2146505899",
+   "code": "Desc_OreIron_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2147386670",
+   "code": "Desc_Coal_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2146941912",
+   "code": "Desc_OreGold_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2147132166",
+   "code": "Desc_OreCopper_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2146704209",
+   "code": "Desc_OreBauxite_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2147215988",
+   "code": "Desc_Coal_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2147143546",
+   "code": "Desc_RawQuartz_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2146529526",
+   "code": "Desc_Stone_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_MinerMk2_C_2146166277",
+   "code": "Desc_OreCopper_C",
+   "solid": true,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilPump_C_2147361227",
+   "code": "Desc_LiquidOil_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_OilPump_C_2147372114",
+   "code": "Desc_LiquidOil_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FrackingExtractor_C_2147262596",
+   "code": "Desc_NitrogenGas_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_FrackingExtractor_C_2147260805",
+   "code": "Desc_NitrogenGas_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_WaterPump_C_2147051183",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_WaterPump_C_2147271207",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_WaterPump_C_2146743816",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_WaterPump_C_2146939710",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_WaterPump_C_2147398411",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_WaterPump_C_2145227088",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_WaterPump_C_2144234306",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_WaterPump_C_2147091827",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_WaterPump_C_2147388105",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_WaterPump_C_2147198815",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  },
+  {
+   "id": "Build_WaterPump_C_2147268724",
+   "code": "Desc_Water_C",
+   "solid": false,
+   "waste": "",
+   "belt": false
+  }
+ ],
+ "disposal": [
+  {
+   "sink": "SNK4",
+   "xyz": "1044, -782, 164",
+   "source": "REF3",
+   "item": "Plastic",
+   "via": "STO22 → HM-1"
+  },
+  {
+   "sink": "SNK4",
+   "xyz": "1044, -782, 164",
+   "source": "REF5",
+   "item": "Plastic",
+   "via": "STO22 → HM-1"
+  },
+  {
+   "sink": "SNK4",
+   "xyz": "1044, -782, 164",
+   "source": "REF4",
+   "item": "Plastic",
+   "via": "STO22 → HM-1"
+  },
+  {
+   "sink": "SNK4",
+   "xyz": "1044, -782, 164",
+   "source": "REF1",
+   "item": "Rubber",
+   "via": "STO22 → HM-1"
+  },
+  {
+   "sink": "SNK4",
+   "xyz": "1044, -782, 164",
+   "source": "REF7",
+   "item": "Plastic",
+   "via": "STO22 → HM-1"
+  },
+  {
+   "sink": "SNK4",
+   "xyz": "1044, -782, 164",
+   "source": "REF8",
+   "item": "Plastic",
+   "via": "STO22 → HM-1"
+  },
+  {
+   "sink": "SNK4",
+   "xyz": "1044, -782, 164",
+   "source": "REF9",
+   "item": "Polymer Resin",
+   "via": "STO21 → HM-1"
+  },
+  {
+   "sink": "SNK4",
+   "xyz": "1044, -782, 164",
+   "source": "REF10",
+   "item": "Polymer Resin",
+   "via": "STO23 → HM-1"
+  }
+ ],
+ "centralSinks": [
+  "SNK4"
+ ]
+}

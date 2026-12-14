@@ -1,0 +1,235 @@
+import json
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import scene
+import snapshot
+
+
+class Privacy(unittest.TestCase):
+    def test_queue_excludes_chat_and_unknown_jobs(self):
+        record = {
+            "id": "p1",
+            "title": "private",
+            "state": "waiting",
+            "rank": 1,
+            "changed": 42,
+            "note": "private",
+            "reason": "private",
+            "deps": ["private"],
+        }
+        result = snapshot.queue(
+            {"jobs": [record, dict(record, id="private")]}, {"p1": ["Public", "p1"]}
+        )
+        self.assertEqual(len(result), 1)
+        self.assertNotIn("private", repr(result))
+
+    def test_signs_and_player_are_not_published(self):
+        raw = {
+            "meta": {"player": [1, 2, 3], "file": "private", "session": "private"},
+            "map": {},
+            "nodes": [],
+            "groups": [
+                {"label": "Sign", "cat": "sign", "n": 1, "info": ["private"]},
+                {"cat": "player", "n": 1, "info": ["private"]},
+            ],
+            "labels": [{"text": "🚉 private"}, {"text": "★ private"}],
+            "prod": {
+                key: []
+                for key in (
+                    "machines",
+                    "balance",
+                    "factories",
+                    "containers",
+                    "totals",
+                    "networks",
+                    "others",
+                    "power",
+                )
+            },
+        }
+        result = scene.world_data(raw)
+        self.assertNotIn("private", repr(result))
+        self.assertEqual(len(result["groups"]), 1)
+        self.assertEqual(result["labels"], [{"text": "Rail station"}])
+
+    def test_sensitive_strings_and_markup(self):
+        for value in [
+            "user@example.org",
+            "http://example.org",
+            "World.sav",
+            "127.0.0.1",
+            "0" * 18,
+            "/home/example",
+            "C:\\Users\\Example",
+        ]:
+            with self.assertRaises(ValueError):
+                snapshot.encode({"value": value})
+        self.assertNotIn(b"<", snapshot.encode("</script><script>"))
+
+    def test_only_reviewed_images(self):
+        with self.assertRaises(ValueError):
+            snapshot.photo(("/../test.png", "0" * 64))
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(snapshot, "STATE", Path(tmp)),
+            patch.object(snapshot, "local", return_value=b"new"),
+            self.assertRaises(ValueError),
+        ):
+            snapshot.photo(("/field/c8/test.png", "0" * 64))
+
+    def test_archive_uses_only_reviewed_bytes(self):
+        uri = "/archive/l2/Hamburg-station.png"
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(snapshot, "STATE", Path(tmp)),
+            patch.object(snapshot, "local") as local,
+        ):
+            folder = Path(tmp) / "reviewed"
+            folder.mkdir()
+            with self.assertRaises(ValueError):
+                snapshot.photo((uri, "../something"))
+            sha = "1" * 64
+            (folder / (sha + ".png")).write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "Review updated image"):
+                snapshot.photo((uri, sha))
+            local.assert_not_called()
+
+    def test_tampered_report_cache(self):
+        with TemporaryDirectory() as tmp, patch.object(snapshot, "STATE", Path(tmp)):
+            card = {"title": "new", "text": "unreviewed", "digest": "1" * 64, "at": 0}
+            (Path(tmp) / "reports.json").write_text(json.dumps({"site": card}))
+            with self.assertRaises(ValueError):
+                snapshot.reports({"site": ["job", card["digest"]]})
+
+
+class BuildNews(unittest.TestCase):
+    def test_multiple_sites_use_only_reviewed_story_photos(self):
+        from news import illustrate, rss
+
+        story = {"job": "north", "title": "Shipment", "at": 60}
+        sites = {"labels": {"n3": "Cooling", "o2b": "East"}, "plans": {}}
+        model = {
+            "jobs": [{"id": "north", "area": "n3", "state": "open", "cover": "stale"}],
+            "reports": [story],
+            "sites": sites,
+            "plans": [{"name": k, "center": [1, 2, 3]} for k in sites["labels"]],
+        }
+        paths = ["images/" + c * 24 + ".webp" for c in "ab"]
+        media = {"n3": {"flow": paths[0]}, "oil": {"field": paths[1]}}
+        with self.assertRaises(ValueError):
+            illustrate(story, [["n3", "../other", "test"]], media, sites)
+        illustrate(
+            story, [["n3", "flow", "Flow"], ["o2b", "field", "Oil"]], media, sites
+        )
+        feed = rss(model, "example.org").decode()
+        for word in paths + ["plan=n3", "plan=o2b"]:
+            self.assertIn(word, feed)
+        self.assertIn("#queue/north/60000", feed)
+        self.assertNotIn("stale", feed)
+
+    def test_rss_follows_combined_feed_and_escapes_rich_text(self):
+        import xml.etree.ElementTree as ET
+
+        from news import attach_covers, rss
+
+        path = "images/" + "a" * 24 + ".webp"
+        jobs = [
+            {"id": "p1", "area": "p1", "state": "done", "at": 100, "title": "Complete"}
+        ]
+        sites = {"labels": {"p1": "P1 & P2"}, "plans": {}, "jobs": {}, "covers": {}}
+        attach_covers(jobs, {"p1": {"release": path}}, sites)
+        model = {
+            "jobs": jobs,
+            "reports": [
+                {"job": "p1", "at": 200, "title": "New", "text": "<script>"},
+                {
+                    "job": "p1",
+                    "at": 4900,
+                    "title": "Follow-up",
+                    "text": "Checks passed",
+                },
+                {"job": "unlisted", "at": 5100, "title": "Private", "text": "Unknown"},
+            ],
+            "sites": sites,
+            "plans": [{"name": "p1", "center": [1, 2, 3]}],
+        }
+        raw = rss(model, "example.org")
+        self.assertNotIn(b"Private", raw)
+        items = ET.fromstring(raw).findall("channel/item")
+        self.assertEqual([i.findtext("title") for i in items], ["Follow-up", "New"])
+        self.assertNotEqual(items[0].findtext("guid"), items[1].findtext("guid"))
+        body = items[1].findtext("description")
+        self.assertIn("https://example.org/" + path, body)
+        self.assertIn("https://example.org/map.html?plan=p1", body)
+        self.assertIn("P1 &amp; P2", body)
+        self.assertIn("&lt;script&gt;", body)
+        custom = ET.fromstring(rss(model, "works.example.org", identity="example.org"))
+        self.assertEqual(
+            custom.findtext("channel/item/guid"), items[0].findtext("guid")
+        )
+        self.assertTrue(
+            custom.findtext("channel/item/link").startswith(
+                "https://works.example.org/"
+            )
+        )
+        self.assertIn(
+            "https://works.example.org/images/",
+            custom.findtext("channel/item/description"),
+        )
+        for domain in (
+            "localhost",
+            "host.example.org/path",
+            "x.org:80",
+            "a@b.org",
+            "x..org",
+            "127.0.0.1",
+        ):
+            with self.assertRaises(ValueError):
+                rss(model, domain, identity="example.org")
+        model["reports"].clear()
+        updated = ET.fromstring(rss(model, "example.org"))
+        self.assertEqual(updated.findtext("channel/item/title"), "Complete")
+        with self.assertRaises(ValueError):
+            rss(model, "localhost")
+        jobs[0]["cover"] = "../file"
+        with self.assertRaises(ValueError):
+            rss(model, "example.org")
+
+
+class Archive(unittest.TestCase):
+    def test_only_reviewed_save(self):
+        data = b"z" * 510000
+        sha = snapshot.digest(data)
+        catalog = [{"id": "first", "at": 123, "sha": sha}]
+        images = {"history": {"first": "image"}}
+        with TemporaryDirectory() as root:
+            p = Path(root)
+            (p / "first.sav").write_bytes(data)
+            (p / "other.sav").write_bytes(data)
+            files = {}
+            snapshot.releases(files, catalog, images, p)
+            self.assertEqual(list(files), [f"saves/first-{sha[:12]}.sav"])
+            (p / "first.sav").write_bytes(data + b"changed")
+            with self.assertRaises(ValueError):
+                snapshot.releases({}, catalog, images, p)
+            for key in ("..", "/tmp/first", "first.sav"):
+                with self.assertRaises(ValueError):
+                    snapshot.releases({}, [dict(catalog[0], id=key)], images, p)
+
+    def test_first_stable_post_event_save(self):
+        from capture import choose
+
+        events = {"a": 50, "b": 100, "c": 180}
+        files = [(180, "writing"), (119, "later"), (92, "first"), (30, "old")]
+        self.assertEqual(
+            list(choose(events, files, 184)),
+            [("a", (92, "first")), ("b", (119, "later"))],
+        )
+        self.assertFalse(list(choose({"old": 5}, [(1000, "late")], 1100)))
+
+
+if __name__ == "__main__":
+    unittest.main()

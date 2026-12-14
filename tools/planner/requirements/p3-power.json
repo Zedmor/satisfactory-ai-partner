@@ -1,0 +1,10 @@
+{"name": "P3 power station 2 on oil (save test, tier 7)", "tier": 7, "unlocks": "save",
+ "plannedUnlocks": ["Petroleum Power", "Pipeline Engineering Mk.2"], "mam": "none", "alternates": "none",
+ "region": {"center": [510, -40], "radiusM": 400}, "hub": "none", "topology": "direct",
+ "targets": [],
+ "factories": [{"id": "F-P3", "item": "Fuel", "layout": "block", "at": [620, -80, 132]}],
+ "power": {"generator": "Build_GeneratorFuel_C", "fuel": "Fuel", "site": [720, -10, 132], "exportMW": 1700, "marginPct": 25,
+           "note": "fuel generators at the source (docs/14 P3); exportMW is what goes to the existing grid"},
+ "modes": ["belt", "pipe"], "existing": {"usedNodes": "exclude"}, "minerClock": 1.0,
+ "notes": ["oil from the two free normal nodes at 526,-89 and 494,-47 (240 m3/min); the pure node at 496,7 is already used in the save",
+           "the line from the station to the existing grid is not planned yet; plant and site positions are unconfirmed in the game"]}

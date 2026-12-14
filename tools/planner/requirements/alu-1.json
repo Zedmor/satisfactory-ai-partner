@@ -1,0 +1,7 @@
+{ "name": "Alu-1 SE bauxite (tier 7, aluminium ingots)", "tier": 7,
+  "region": { "center": [1060, 505], "radiusM": 1100 },
+  "hub": "auto",
+  "targets": [ { "item": "Aluminum Ingot", "rate": 60 } ],
+  "factories": [ { "id": "F-ALU", "item": "Aluminum Ingot" } ],
+  "power": { "generator": "auto", "site": "auto", "marginPct": 15 },
+  "topology": "hub", "minerClock": 1.0, "rateStep": 0.25 }

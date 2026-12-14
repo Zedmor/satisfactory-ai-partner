@@ -1,0 +1,835 @@
+{
+  "uid": "partner-production",
+  "title": "Production planning",
+  "description": "Plan the direct inputs and all outputs of one installed recipe. Capacity reflects the assigned machines, clocks and boosts. Quantities assume steady operation for the horizon and exclude on-hand stock, belt limits and downtime.",
+  "tags": [
+    "factory-operations",
+    "mrp"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-48h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "graphTooltip": 1,
+  "links": [
+    {
+      "type": "link",
+      "title": "Factory supply chain",
+      "url": "/d/partner-chain/factory-supply-chain",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": false,
+      "targetBlank": false
+    },
+    {
+      "type": "dashboards",
+      "asDropdown": true,
+      "tags": [
+        "factory-operations"
+      ],
+      "title": "Factory dashboards",
+      "includeVars": false,
+      "keepTime": true
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "source",
+        "label": "Source",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "definition": "SELECT DISTINCT url FROM cache WHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' ORDER BY 1",
+        "query": "SELECT DISTINCT url FROM cache WHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' ORDER BY 1",
+        "refresh": 1,
+        "options": [],
+        "current": {
+          "text": "http://host.docker.internal:8080",
+          "value": "http://host.docker.internal:8080"
+        },
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "sort": 1,
+        "regex": "",
+        "description": "Live FRM source for this factory."
+      },
+      {
+        "name": "session",
+        "label": "Factory",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "definition": "SELECT DISTINCT session_name FROM cache WHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring} AND session_name <> '' ORDER BY 1",
+        "query": "SELECT DISTINCT session_name FROM cache WHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring} AND session_name <> '' ORDER BY 1",
+        "refresh": 1,
+        "options": [],
+        "current": {
+          "text": "test",
+          "value": "test"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "multi": false,
+        "sort": 1,
+        "regex": "",
+        "description": "One save on the live source."
+      },
+      {
+        "name": "recipe",
+        "label": "Recipe",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "definition": "SELECT DISTINCT data->>'Recipe' AS recipe\nFROM cache\nWHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring}\n  AND session_name = ${session:sqlstring} AND session_name <> ''\n  AND NULLIF(data->>'Recipe','') IS NOT NULL AND data->>'Recipe' <> 'Unassigned'\nORDER BY 1",
+        "query": "SELECT DISTINCT data->>'Recipe' AS recipe\nFROM cache\nWHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring}\n  AND session_name = ${session:sqlstring} AND session_name <> ''\n  AND NULLIF(data->>'Recipe','') IS NOT NULL AND data->>'Recipe' <> 'Unassigned'\nORDER BY 1",
+        "refresh": 1,
+        "options": [],
+        "current": {
+          "text": "Plastic",
+          "value": "Plastic"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "multi": false,
+        "sort": 1,
+        "regex": "",
+        "description": "Manufacturing recipe currently assigned to at least one machine."
+      },
+      {
+        "type": "custom",
+        "name": "minutes",
+        "label": "Horizon (min)",
+        "description": "Duration of the constant-load plan, in minutes.",
+        "query": "15,30,60,120,240",
+        "options": [
+          {
+            "text": "15",
+            "value": "15",
+            "selected": false
+          },
+          {
+            "text": "30",
+            "value": "30",
+            "selected": false
+          },
+          {
+            "text": "60",
+            "value": "60",
+            "selected": true
+          },
+          {
+            "text": "120",
+            "value": "120",
+            "selected": false
+          },
+          {
+            "text": "240",
+            "value": "240",
+            "selected": false
+          }
+        ],
+        "current": {
+          "text": "60",
+          "value": "60"
+        },
+        "includeAll": false,
+        "multi": false,
+        "hide": 0
+      },
+      {
+        "type": "custom",
+        "name": "load",
+        "label": "Planned load (%)",
+        "description": "Share of installed recipe capacity to run throughout the horizon.",
+        "query": "25,50,75,90,100",
+        "options": [
+          {
+            "text": "25",
+            "value": "25",
+            "selected": false
+          },
+          {
+            "text": "50",
+            "value": "50",
+            "selected": false
+          },
+          {
+            "text": "75",
+            "value": "75",
+            "selected": false
+          },
+          {
+            "text": "90",
+            "value": "90",
+            "selected": false
+          },
+          {
+            "text": "100",
+            "value": "100",
+            "selected": true
+          }
+        ],
+        "current": {
+          "text": "100",
+          "value": "100"
+        },
+        "includeAll": false,
+        "multi": false,
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Assigned machines",
+      "description": "Machines in the latest factory cache with this recipe, including paused machines.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS machines\nFROM cache\nWHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring}\n  AND session_name = ${session:sqlstring} AND session_name <> ''\n  AND data->>'Recipe' = ${recipe:sqlstring}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Output utilization",
+      "description": "Aggregate first-product output divided by its configured capacity. Weighting by capacity accounts for different machine clocks.",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT SUM((data->'production'->0->>'CurrentProd')::double precision) / NULLIF(SUM((data->'production'->0->>'MaxProd')::double precision), 0) AS utilization\nFROM cache\nWHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring}\n  AND session_name = ${session:sqlstring} AND session_name <> ''\n  AND data->>'Recipe' = ${recipe:sqlstring}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Load change to plan",
+      "description": "Planned load minus observed utilization, in percentage points. Positive values require more output.",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT ${load:sqlstring}::double precision - 100 * (SUM((data->'production'->0->>'CurrentProd')::double precision) / NULLIF(SUM((data->'production'->0->>'MaxProd')::double precision), 0)) AS change\nFROM cache\nWHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring}\n  AND session_name = ${session:sqlstring} AND session_name <> ''\n  AND data->>'Recipe' = ${recipe:sqlstring}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: pp",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Last recipe sample",
+      "description": "Age of the most recent recipe history snapshot in seconds. The cache normally refreshes about once per minute.",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT EXTRACT(EPOCH FROM (now() AT TIME ZONE 'UTC' - MAX(time)))::double precision AS age\nFROM cache_with_history\nWHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring}\n  AND session_name = ${session:sqlstring} AND session_name <> ''\n  AND data->>'Recipe' = ${recipe:sqlstring}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 180
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Input requirements · $recipe",
+      "description": "Procure or feed the planned quantity of each direct ingredient. Rates are in the row unit per minute. Plan quantity is configured capacity × planned load × horizon. Change is relative to continuing at the current rate. Unit mapping covers base-game fluids.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 6
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH machines AS (\n  SELECT data\n  FROM cache\nWHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring}\n  AND session_name = ${session:sqlstring} AND session_name <> ''\n  AND data->>'Recipe' = ${recipe:sqlstring}\n), rates AS (\n  SELECT entry->>'Name' AS material, entry->>'ClassName' AS class,\n         SUM((entry->>'CurrentConsumed')::double precision) AS observed,\n         SUM((entry->>'MaxConsumed')::double precision) AS capacity\n  FROM machines\n  CROSS JOIN LATERAL jsonb_array_elements(data->'ingredients') entry\n  GROUP BY 1, 2\n), plan AS (\n  SELECT *, capacity * ${load:sqlstring}::double precision / 100 AS planned\n  FROM rates\n)\nSELECT material AS \"Ingredient\",\n       CASE WHEN class IN ('Desc_AluminaSolution_C', 'Desc_DarkEnergy_C', 'Desc_DissolvedSilica_C', 'Desc_HeavyOilResidue_C', 'Desc_IonizedFuel_C', 'Desc_LiquidBiofuel_C', 'Desc_LiquidFuel_C', 'Desc_LiquidOil_C', 'Desc_LiquidTurboFuel_C', 'Desc_NitricAcid_C', 'Desc_NitrogenGas_C', 'Desc_QuantumEnergy_C', 'Desc_RocketFuel_C', 'Desc_SulfuricAcid_C', 'Desc_Water_C') THEN 'm³' ELSE 'items' END AS \"Unit\",\n       observed AS \"Current /min\", capacity AS \"Capacity /min\", planned AS \"Plan /min\",\n       planned * ${minutes:sqlstring}::double precision AS \"Plan quantity\",\n       (planned - observed) * ${minutes:sqlstring}::double precision AS \"Change in quantity\"\nFROM plan\nORDER BY material",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "minWidth": 68
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ingredient"
+            },
+            "properties": [
+              {
+                "id": "custom.minWidth",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unit"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Plan quantity"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Output plan · $recipe",
+      "description": "Allow room for every product, including by-products. Rates are in the row unit per minute. Plan quantity is configured capacity × planned load × horizon. Change is relative to continuing at the current rate. Unit mapping covers base-game fluids.",
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 24,
+        "h": 6
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH machines AS (\n  SELECT data\n  FROM cache\nWHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring}\n  AND session_name = ${session:sqlstring} AND session_name <> ''\n  AND data->>'Recipe' = ${recipe:sqlstring}\n), rates AS (\n  SELECT entry->>'Name' AS material, entry->>'ClassName' AS class,\n         SUM((entry->>'CurrentProd')::double precision) AS observed,\n         SUM((entry->>'MaxProd')::double precision) AS capacity\n  FROM machines\n  CROSS JOIN LATERAL jsonb_array_elements(data->'production') entry\n  GROUP BY 1, 2\n), plan AS (\n  SELECT *, capacity * ${load:sqlstring}::double precision / 100 AS planned\n  FROM rates\n)\nSELECT material AS \"Product\",\n       CASE WHEN class IN ('Desc_AluminaSolution_C', 'Desc_DarkEnergy_C', 'Desc_DissolvedSilica_C', 'Desc_HeavyOilResidue_C', 'Desc_IonizedFuel_C', 'Desc_LiquidBiofuel_C', 'Desc_LiquidFuel_C', 'Desc_LiquidOil_C', 'Desc_LiquidTurboFuel_C', 'Desc_NitricAcid_C', 'Desc_NitrogenGas_C', 'Desc_QuantumEnergy_C', 'Desc_RocketFuel_C', 'Desc_SulfuricAcid_C', 'Desc_Water_C') THEN 'm³' ELSE 'items' END AS \"Unit\",\n       observed AS \"Current /min\", capacity AS \"Capacity /min\", planned AS \"Plan /min\",\n       planned * ${minutes:sqlstring}::double precision AS \"Plan quantity\",\n       (planned - observed) * ${minutes:sqlstring}::double precision AS \"Change in quantity\"\nFROM plan\nORDER BY material",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "minWidth": 68
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Product"
+            },
+            "properties": [
+              {
+                "id": "custom.minWidth",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unit"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Plan quantity"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "$recipe · utilization over time",
+      "description": "First-product output divided by capacity at each recorded machine snapshot. The dashed target uses the selected planning load.",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT time AS \"time\",\n       SUM((data->'production'->0->>'CurrentProd')::double precision) / NULLIF(SUM((data->'production'->0->>'MaxProd')::double precision), 0) AS \"Observed\",\n       ${load:sqlstring}::double precision / 100 AS \"Planned\"\nFROM partner_factory_history\nWHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring}\n  AND session_name = ${session:sqlstring} AND session_name <> ''\n  AND data->>'Recipe' = ${recipe:sqlstring}\n  AND $__timeFilter(time)\nGROUP BY time ORDER BY time",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 5,
+            "showPoints": "auto",
+            "insertNulls": 180000,
+            "spanNulls": false,
+            "axisCenteredZero": false
+          },
+          "min": 0,
+          "max": 1
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Observed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Planned"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Assigned machines · lowest utilization first",
+      "description": "State is instantaneous. Utilization uses reported first-product output and capacity. Machine suffixes identify individual buildings in the save.",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT data->>'Name' || ' · ' || split_part(data->>'ID','_C_',2) AS \"Machine\",\n       CASE WHEN (data->>'IsPaused')::boolean THEN 'Paused'\n            WHEN (data->>'IsProducing')::boolean THEN 'Running'\n            ELSE 'Idle' END AS \"State\",\n       (data->>'ManuSpeed')::double precision AS \"Clock\",\n       (data->'production'->0->>'CurrentProd')::double precision / NULLIF((data->'production'->0->>'MaxProd')::double precision, 0) AS \"Utilization\"\nFROM cache\nWHERE metric = 'factory' AND url <> '' AND url NOT ILIKE '%fakeserver%' AND url = ${source:sqlstring}\n  AND session_name = ${session:sqlstring} AND session_name <> ''\n  AND data->>'Recipe' = ${recipe:sqlstring}\nORDER BY \"Utilization\" NULLS LAST, \"Machine\"",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "minWidth": 68
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Machine"
+            },
+            "properties": [
+              {
+                "id": "custom.minWidth",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Clock"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Utilization"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "gauge",
+                  "mode": "basic"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    }
+  ]
+}

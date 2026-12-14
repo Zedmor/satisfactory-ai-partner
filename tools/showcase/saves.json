@@ -1,0 +1,517 @@
+[
+  {
+    "id": "handoff",
+    "at": 1796786411,
+    "play": 250470,
+    "build": 523335,
+    "mods": [
+      "SmartFoundations 21.1.638",
+      "SS_Mod 1.1.32"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "bac12e694a134a4eb8a208b1e1d97068e8fd7cd3c9a9bd7f051c2e111e6de817",
+    "area": "factory",
+    "title": "The factory the player handed over",
+    "text": "After 69 hours of play, the original Northern Forest factory had 179 production machines, 25 containers and no Phase 4 deliveries. This is the starting point, before the AI build program.",
+    "job": "",
+    "machines": 179,
+    "bins": 25
+  },
+  {
+    "id": "survey",
+    "at": 1796874894,
+    "play": 277872,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "3d205a5b88804f7b989c6356bebcecef3fda8d7ac4af546892f1ca91b692d713",
+    "area": "factory",
+    "title": "Surveying the next district",
+    "text": "Tier 7 opened up aluminum. Compare the existing transport corridors with the empty land before the new industrial district.",
+    "job": "",
+    "machines": 179,
+    "bins": 28
+  },
+  {
+    "id": "early",
+    "at": 1796980019,
+    "play": 293361,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "13b67414deffebebdc4eb3082d229c30d9378e5e72064294ad98ec1bd91edf47",
+    "area": "factory",
+    "title": "Before the warehouse",
+    "text": "The player and foreman prepared the first supply lines. The original factory had grown to 31 containers. The central warehouse had yet to appear.",
+    "job": "",
+    "machines": 183,
+    "bins": 31
+  },
+  {
+    "id": "products",
+    "at": 1797069855,
+    "play": 315794,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "2197f5645b754643d70c0a3b48b4b5143dd3ce87c2c50645f5c2170536416bb3",
+    "area": "l1",
+    "title": "Hamburg becomes the supply hub",
+    "text": "The new warehouse and the first aluminum equipment share one world. Inspect the stacked storage floors at Hamburg and follow the rail corridor south.",
+    "job": "hm1",
+    "machines": 197,
+    "bins": 90
+  },
+  {
+    "id": "quartz",
+    "at": 1797071230,
+    "play": 316990,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "9e30c1db113556ec3bca486931146dfc67d8326a8214d6b8f3eaa757741d729d",
+    "area": "p1",
+    "title": "Routing quartz to the works",
+    "text": "Aluminum ingots need silica. Trace the incoming material path at the works before final commissioning.",
+    "job": "",
+    "machines": 198,
+    "bins": 90
+  },
+  {
+    "id": "rail",
+    "at": 1797073279,
+    "play": 318785,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "01d0ae1598f44975cbf899c50f65b5bf873da5d563a680090f741d1a3e0418ce",
+    "area": "l2",
+    "title": "A rail link to Aluminum Works",
+    "text": "Follow the viaduct from Hamburg to the aluminum district and inspect both freight interfaces. A connected track alone cannot tell us how much freight arrived.",
+    "job": "l2-trial",
+    "machines": 198,
+    "bins": 90
+  },
+  {
+    "id": "aluminum",
+    "at": 1797076226,
+    "play": 321178,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "3748d444c39da0767b281680ca9053f9244d5d33ca12389820b92b6214f4af21",
+    "area": "p1",
+    "title": "Aluminum Works comes online",
+    "text": "Follow the refinery line from alumina solution to scrap, then inspect the ingot and finishing equipment on the same deck.",
+    "job": "p1-live",
+    "machines": 198,
+    "bins": 90
+  },
+  {
+    "id": "controls",
+    "at": 1797078555,
+    "play": 323271,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "3eddfa95d5e57a135cedda81e8cfb6d2820cab7ad22d8f192d7e6dfc889d3671",
+    "area": "p1",
+    "title": "Preparing the next unlock",
+    "text": "The works is built. Inspect the process deck and the supplies available to the player before Tier 8.",
+    "job": "p4-control",
+    "machines": 198,
+    "bins": 90
+  },
+  {
+    "id": "tier8",
+    "at": 1797079241,
+    "play": 323869,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "0febc3478179728a75bdb5d17beb815d4e5a5731ea9fe88433f6cd7ab5267804",
+    "area": "leading",
+    "title": "First deliveries toward Tier 8",
+    "text": "The factory is still at Tier 7 in this save. The HUB is the next destination for the upgrade materials.",
+    "job": "",
+    "machines": 198,
+    "bins": 90
+  },
+  {
+    "id": "advanced",
+    "at": 1797081957,
+    "play": 326262,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "d8b75ec6e26886cd8ab1621c351c2ba1c72f2e568fcdf186d173a78870bb1ec1",
+    "area": "p1",
+    "title": "Advanced aluminum unlocked",
+    "text": "Tier 8 is visible in the save. The aluminum district can now support the next generation of components.",
+    "job": "p4-advanced",
+    "machines": 199,
+    "bins": 90
+  },
+  {
+    "id": "g3",
+    "at": 1797083710,
+    "play": 327758,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "e52614451245c9928e897404793f557a476a368c5541f24f82272ac384c0cf9e",
+    "area": "power",
+    "title": "Generation expands to the south",
+    "text": "The south deck adds fuel generation for the next assembly lines. Compare its footprint with the older power connections.",
+    "job": "p4-south-g3",
+    "machines": 199,
+    "bins": 90
+  },
+  {
+    "id": "radio",
+    "at": 1797084852,
+    "play": 328655,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "2346f3d88e7469d7504fd0cbdf1c4d801368b1e70317da001f89c43d5f671d52",
+    "area": "r1",
+    "title": "Foundations for radio control",
+    "text": "The support frame is visible beside the original plant. The radio control recipe first appears in the next archived world.",
+    "job": "p4-radio-kit",
+    "machines": 199,
+    "bins": 90
+  },
+  {
+    "id": "startup",
+    "at": 1797087270,
+    "play": 330749,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sha": "094210d09b59c00cf07590484fe5cd94b32208c3132e69a2924cac9a20cd56bf",
+    "area": "r1",
+    "title": "Radio control units enter production",
+    "text": "The new manufacturer now has a Radio Control Unit recipe. The first assembly director deliveries are still ahead.",
+    "job": "p4-radio-first",
+    "machines": 202,
+    "bins": 96
+  },
+  {
+    "id": "iron",
+    "at": 1797091119,
+    "play": 333740,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      5,
+      0,
+      0,
+      0
+    ],
+    "sha": "bd2c92dcd7d8d558fd07655cc09b432f233a61213fe3a595e6e46bb95b1ea324",
+    "area": "c1",
+    "title": "Five assembly directors delivered",
+    "text": "The elevator records its first five Assembly Director Systems in this archive. Nearby, the new materials deck supports expansion.",
+    "job": "",
+    "machines": 210,
+    "bins": 108
+  },
+  {
+    "id": "elevator",
+    "at": 1797091885,
+    "play": 334339,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      5,
+      0,
+      0,
+      0
+    ],
+    "sha": "7e3aea652d25ca96e41aa186bafd6a3bed55785eccf0b9e058e6c5061e567ed2",
+    "area": "e1",
+    "title": "Inside the elevator district",
+    "text": "The north inlet and assembly hall are in place. Inspect the approach to the line that made the first five directors.",
+    "job": "p4-ads-first",
+    "machines": 210,
+    "bins": 108
+  },
+  {
+    "id": "crude",
+    "at": 1797111409,
+    "play": 351608,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      63,
+      56,
+      0,
+      0
+    ],
+    "sha": "15765f1ce98eb53ebfe9144875310b9802eeb2960d61b28d9fded25c73a939b4",
+    "area": "oil",
+    "title": "Crossing the shore for oil",
+    "text": "The north field reaches across the shore. Back at the elevator, 63 directors and 56 magnetic field generators have arrived.",
+    "job": "o2-line",
+    "machines": 246,
+    "bins": 124
+  },
+  {
+    "id": "sink",
+    "at": 1797121448,
+    "play": 360582,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      84,
+      62,
+      0,
+      0
+    ],
+    "sha": "941e81a1163d1d7e2a84335f2af7ac385e8a42bb98976e7b10f08a770b521d9d",
+    "area": "l1",
+    "title": "Centralizing overflow",
+    "text": "Inspect the Hamburg return line, storage floors and overflow connections after the local sink migration.",
+    "job": "",
+    "machines": 247,
+    "bins": 127
+  },
+  {
+    "id": "oil",
+    "at": 1797124752,
+    "play": 363871,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      114,
+      92,
+      0,
+      0
+    ],
+    "sha": "5bde3375072d5b47574128437a445278cfcfefa5c9f33b589e2a3216b725f912",
+    "area": "oil",
+    "title": "The first two production lines gather pace",
+    "text": "The elevator has accepted 114 directors and 92 field generators. Compare this save with the earlier oil crossing to see how much moved.",
+    "job": "o2-g4",
+    "machines": 247,
+    "bins": 127
+  },
+  {
+    "id": "nitrogen",
+    "at": 1797172533,
+    "play": 409024,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      414,
+      442,
+      0,
+      0
+    ],
+    "sha": "63fa60bf777ce0bc5519167f612adfe18f47c05b3f2859712470f0902bd9fa55",
+    "area": "n3",
+    "title": "Nitrogen, frames and cooling",
+    "text": "The nitrogen district now includes fused frames and cooling systems. The first two orders have reached 414 and 442 units, with neither rockets nor pasta delivered yet.",
+    "job": "",
+    "machines": 282,
+    "bins": 158
+  },
+  {
+    "id": "rockets",
+    "at": 1797207975,
+    "play": 429955,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      500,
+      500,
+      126,
+      43
+    ],
+    "sha": "db58fc8641381ee70fbd98675e776e6d966436472bd10f42793661afeb2f4bc5",
+    "area": "c8",
+    "title": "All four orders on the board",
+    "text": "Both 500-unit orders are complete. The elevator has also accepted 126 rockets and 43 Nuclear Pasta. Inspect the accelerator and trace its copper supply.",
+    "job": "p4-pasta-power",
+    "machines": 307,
+    "bins": 176
+  }
+]

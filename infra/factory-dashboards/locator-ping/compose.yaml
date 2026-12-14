@@ -1,0 +1,6 @@
+services:
+  locator-panel:
+    environment:
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: satisfactory-locatorping-panel
+    volumes:
+      - ./plugin:/var/lib/grafana/plugins/satisfactory-locatorping-panel:ro

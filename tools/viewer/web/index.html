@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Satisfactory base viewer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="preload" as="fetch" crossorigin href="/data/world.json">
+<link rel="preload" as="fetch" crossorigin href="/data/terrain.json">
+<link rel="preload" as="fetch" crossorigin href="/data/tiles.json">
+<link rel="stylesheet" href="/web/preview.css">
+<script defer src="/web/preview.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; background: #0e1116; color: #e6e6e6; font: 13px/1.4 system-ui, -apple-system, sans-serif; overflow: hidden; }
+  #c { display: block; width: 100vw; height: 100vh; }
+  .box { background: rgba(14,17,22,.9); border: 1px solid #2a2f36; border-radius: 8px; box-sizing: border-box; }
+  #panel { position: absolute; z-index: 3; top: 12px; left: 12px; width: 360px; max-height: calc(100vh - 24px); display: flex; flex-direction: column; }
+  #head { padding: 10px 14px 6px; }
+  #head h1 { font-size: 15px; margin: 0 0 3px; }
+  .sub { color: #a8adb4; }
+  .box a { color: #83d3ff; }
+  #plansBody summary { cursor: pointer; padding: 4px 0; }
+  #plansBody ul { padding-left: 18px; }
+  #plansBody li { margin-bottom: 5px; }
+  #plansBody .row span { overflow-wrap: anywhere; min-width: 0; }
+  #plansBody .row .n { flex-shrink: 0; }
+  #plansBody .layer { padding: 4px 0; border-bottom: 1px solid #29303a; }
+  #plansBody .layer b { font-size: 12px; }
+  .tabs { display: flex; gap: 2px; padding: 0 10px; border-bottom: 1px solid #2a2f36; }
+  .tabs button { border: 0; border-radius: 5px 5px 0 0; background: transparent; color: #a8adb4; padding: 6px 10px; margin: 0; }
+  .tabs button.on { background: #1f252d; color: #fff; }
+  section { display: none; padding: 8px 14px 12px; overflow: auto; min-height: 0; }
+  section.on { display: block; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #8b9199; margin: 12px 0 5px; }
+  h2:first-child { margin-top: 2px; }
+  label.layer { display: flex; align-items: center; gap: 8px; margin: 2px 0; cursor: pointer; }
+  .sw { width: 11px; height: 11px; border-radius: 3px; flex: none; display: inline-block; }
+  .n { margin-left: auto; color: #8b9199; font-variant-numeric: tabular-nums; }
+  button { background: #1f252d; color: #e6e6e6; border: 1px solid #353c45; border-radius: 5px; padding: 3px 8px; margin: 2px 3px 2px 0; cursor: pointer; font: inherit; }
+  button:hover { background: #29313a; }
+  input[type=range] { width: 100%; }
+  input[type=search] { width: 100%; box-sizing: border-box; background: #161b21; color: #e6e6e6; border: 1px solid #353c45; border-radius: 5px; padding: 4px 7px; margin: 2px 0 6px; font: inherit; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th { position: sticky; top: -8px; background: #161b21; color: #8b9199; font-weight: 500; text-align: right; padding: 3px 4px; cursor: pointer; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  td { padding: 2px 4px; text-align: right; border-top: 1px solid #20262d; white-space: nowrap; }
+  td:first-child { white-space: normal; }
+  tr.click { cursor: pointer; } tr.click:hover td { background: #1c232b; } tr.sel td { background: #24303c; }
+  .pos { color: #6fdc8c; } .neg { color: #ff8389; } .dim { color: #7d838b; }
+  .scroll { max-height: 42vh; overflow: auto; }
+  .row { display: flex; gap: 6px; align-items: baseline; padding: 3px 0; border-top: 1px solid #20262d; cursor: pointer; }
+  .row:hover { background: #1c232b; }
+  .res { margin: 10px 0 4px; } .grid3 { display: grid; grid-template-columns: 64px 1fr auto; }
+  .bar { height: 4px; background: #2a3038; border-radius: 2px; margin-top: 2px; } .bar i { display: block; height: 4px; border-radius: 2px; }
+  #card { position: absolute; z-index: 3; top: 12px; right: 12px; width: 340px; max-height: calc(100vh - 170px); overflow: auto; padding: 10px 14px; display: none; }
+  #card h3 { margin: 0 24px 4px 0; font-size: 14px; }
+  #card .x { position: absolute; top: 6px; right: 8px; border: 0; background: transparent; font-size: 16px; color: #8b9199; }
+  .chip { display: inline-block; padding: 1px 6px; margin: 1px 2px 1px 0; border-radius: 9px; background: #1f252d; border: 1px solid #353c45; cursor: pointer; }
+  .chip:hover { background: #29313a; }
+  #tip { position: absolute; z-index: 4; pointer-events: none; background: rgba(14,17,22,.94); border: 1px solid #353c45; border-radius: 5px; padding: 5px 8px; display: none; max-width: 380px; }
+  #coords { position: absolute; right: 12px; bottom: 12px; padding: 4px 8px; color: #c9cdd2; font-variant-numeric: tabular-nums; }
+  #legend { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); bottom: 12px; padding: 5px 10px; display: none; }
+  #compass { position: absolute; z-index: 3; right: 14px; bottom: 50px; width: 88px; height: 88px; cursor: pointer; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
+  #compass text { font: 600 12px system-ui, sans-serif; fill: #e6e6e6; text-anchor: middle; dominant-baseline: central; }
+  #compass text.n { fill: #ff5a5a; font-size: 14px; }
+  #credit { position: absolute; left: 384px; bottom: 12px; color: #d0d4d9; font-size: 11px; text-shadow: 0 0 3px #000; max-width: 40vw; }
+  .lbl { color: #fff; font-size: 11px; background: rgba(0,0,0,.6); padding: 1px 6px; border-radius: 3px; white-space: nowrap; pointer-events: none; }
+  .lbl.p9, .lbl.p10 { font-size: 13px; font-weight: 600; background: rgba(20,24,30,.8); }
+  .lbl.fac { background: rgba(40,70,110,.75); }
+  .lbl.me { background: rgba(160,30,150,.8); }
+  .lbl.plan { background: rgba(18,110,140,.85); font-weight: 600; }
+  code { font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; background: #161b21; padding: 0 3px; border-radius: 3px; word-break: break-all; }
+  .lbl.measure { background: rgba(255,220,0,.9); color: #000; }
+  .warn { color: #e2b93b; }
+  #find { margin: 8px 0 2px; }
+  #findRes { display: none; max-height: 40vh; }
+  .tag { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; white-space: nowrap; }
+  .chip.tag { font-size: 11px; }
+  .lbl.id { font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace; background: rgba(10,12,16,.75); border-left: 3px solid #8b9199; padding: 0 5px; }
+  .lbl.id.run { border-left-color: #3ddc84; } .lbl.id.full { border-left-color: #e2b93b; } .lbl.id.starved { border-left-color: #ff5c5c; } .lbl.id.partial { border-left-color: #5aa9ff; }
+  .lbl.id.sel { background: #fff; color: #000; font-size: 12px; }
+  kbd { background: #1f252d; border: 1px solid #353c45; border-radius: 3px; padding: 0 4px; font-size: 11px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+</script>
+<link rel="modulepreload" href="/vendor/three/build/three.core.js">
+<link rel="modulepreload" href="/vendor/three/build/three.module.js">
+<link rel="modulepreload" href="/web/plans.js">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel" class="box">
+  <div id="head"><h1 id="title">Loading…</h1><div class="sub" id="sub"></div>
+    <input type="search" id="find" placeholder="Find a building: CPG9 · 636,-913 · coal gen · starved (/)" autocomplete="off" spellcheck="false">
+    <div id="findRes" class="scroll"></div></div>
+  <div class="tabs" id="tabs">
+    <button data-tab="map" class="on">Map</button><button data-tab="prod">Production</button><button data-tab="inv">Inventory</button><button data-tab="res">Resources</button><button data-tab="plans">Plans</button>
+  </div>
+  <section id="tab-map" class="on">
+    <h2>Go to</h2>
+    <div><button id="goHub">HUB</button><button id="goWarehouse">HM-1</button><button id="goBase">Base</button><button id="goMe">You</button><button id="goMap">Whole map</button><button id="goTop">Top view</button></div>
+    <div id="hmGuide" hidden style="margin:8px 0">
+      <a style="color:#82d9ff" href="/data/HM1.svg" target="_blank" rel="noopener">HM-1 bay directory</a>
+      &nbsp;·&nbsp; <a style="color:#82d9ff" href="/data/HM1.dxf" download>Floor plans (DXF)</a>
+      <div style="margin-top:6px">Site photos &nbsp;
+        <a style="color:#82d9ff" href="/data/HM1-1426.png" target="_blank" rel="noopener">Walkway</a> ·
+        <a style="color:#82d9ff" href="/data/HM1-1429.png" target="_blank" rel="noopener">Stairs</a> ·
+        <a style="color:#82d9ff" href="/data/HM1-1427.png" target="_blank" rel="noopener">Original pick list</a>
+      </div>
+      <div style="margin-top:6px">Board photos &nbsp;
+        <a style="color:#82d9ff" href="/data/HM1-works.png" target="_blank" rel="noopener">L1 power, stock &amp; freight</a> ·
+        <a style="color:#82d9ff" href="/data/HM1-research.png" target="_blank" rel="noopener">L2 research</a>
+      </div>
+      <div style="margin-top:6px">Power &nbsp;
+        <a style="color:#82d9ff" href="/data/HM1-south.png" target="_blank" rel="noopener">South deck</a> ·
+        <a style="color:#82d9ff" href="/data/plans/r1/files/site-cad/G3.png" target="_blank" rel="noopener">G3 drawing</a> ·
+        <a style="color:#82d9ff" href="/data/HM1-grid8.png" target="_blank" rel="noopener">Circuit 8 test</a>
+      </div>
+    </div>
+    <h2>Layers</h2>
+    <div id="layers"></div>
+    <h2>Terrain</h2>
+    <div class="row"><span id="qualityLabel">Graphics</span><a href="?quality=full" id="qualityLink">Full detail</a></div>
+    <label class="layer"><input type="checkbox" id="terrainOn" checked> Terrain with map imagery</label>
+    <label class="layer"><input type="checkbox" id="shadowOn" checked> Shadows</label>
+    <div>Height offset <span id="offV">0</span> m</div>
+    <input type="range" id="off" min="-40" max="20" step="0.5" value="0">
+    <div>Opacity</div>
+    <input type="range" id="opa" min="0.2" max="1" step="0.05" value="1">
+    <div class="sub warn" id="terrainNote"></div>
+    <h2>Controls</h2>
+    <div class="sub">Left drag: pan · right drag: rotate · wheel: zoom to cursor · hover: details · click: select ·
+      <kbd>Shift</kbd>+click twice: measure · <kbd>Esc</kbd>: clear · compass click: north up · <kbd>/</kbd> find · <kbd>H</kbd> HUB · <kbd>B</kbd> base · <kbd>M</kbd> map · <kbd>T</kbd> top</div>
+    <div class="sub" style="margin-top:6px">Building ids are type and number: <b class="tag">CPG9</b> is coal-powered generator 9. A building keeps its id in later saves, and the save report (save-info.mjs) uses the same ids. The search also takes coordinates: <b class="tag">636,-913</b>.</div>
+  </section>
+  <section id="tab-prod">
+    <div id="powerLine" class="sub"></div>
+    <h2>Factories (machines joined by belts and pipes)</h2>
+    <div id="factories"></div>
+    <h2>Item balance, per minute now <span class="dim">(click: show the chain)</span></h2>
+    <input type="search" id="balFilter" placeholder="Filter items">
+    <div class="scroll"><table id="balance"></table></div>
+    <h2>Pipes short of supply <span class="dim">(click: show the network)</span></h2>
+    <div id="nets"></div>
+    <h2>Running below 50%</h2>
+    <div id="low"></div>
+    <div class="sub" style="margin-top:8px">"Now" scales each machine by its own productivity over its last ~5 minutes, as saved. "Max" is full input at its clock speed.</div>
+  </section>
+  <section id="tab-inv">
+    <div id="invLine" class="sub"></div>
+    <h2>Stored items <span class="dim">(click: show where)</span></h2>
+    <input type="search" id="invFilter" placeholder="Filter items">
+    <div class="scroll"><table id="inventory"></table></div>
+    <h2>Storage places</h2>
+    <div id="places" class="scroll"></div>
+  </section>
+  <section id="tab-plans">
+    <div class="sub">Select a plan to explore it. Check additional layers to compare.</div>
+    <label class="layer"><input type="checkbox" id="plansOnly"> Isolate plans · hide saved buildings and routes</label>
+    <div id="plansBody"></div>
+  </section>
+  <section id="tab-res">
+    <div class="sub">Every resource node on the map, from game data. Ringed nodes are mined by you. Distances are from the HUB, straight line.</div>
+    <div id="resources"></div>
+  </section>
+</div>
+<div id="card" class="box"><button class="x" id="cardX">×</button><div id="cardBody"></div></div>
+<div id="legend" class="box"></div>
+<div id="tip"></div>
+<div id="coords" class="box"></div>
+<svg id="compass" viewBox="0 0 88 88" aria-label="Compass: click to turn north up"><title>Compass: click to turn north up</title>
+  <circle cx="44" cy="44" r="42" fill="rgba(14,17,22,.88)" stroke="#353c45"/>
+  <g id="rose"><circle cx="44" cy="44" r="30" fill="none" stroke="#2f363e"/>
+    <path d="M44 16 L50 44 L44 40 L38 44 Z" fill="#ff5a5a"/><path d="M44 72 L50 44 L44 48 L38 44 Z" fill="#8b9199"/>
+    <path d="M44 6 V12 M44 76 V82 M6 44 H12 M76 44 H82" stroke="#5d646d" stroke-width="2"/></g>
+  <text id="cN" class="n">N</text><text id="cE">E</text><text id="cS">S</text><text id="cW">W</text>
+</svg>
+<div id="credit"></div>
+<script type="module" src="/web/main.js"></script>
+</body>
+</html>

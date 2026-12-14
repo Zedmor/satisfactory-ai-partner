@@ -1,0 +1,72 @@
+{
+  "uid": "blueprint-designer",
+  "title": "Blueprint Designer",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Design jobs",
+      "type": "table",
+      "gridPos": {
+        "h": 17,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT id AS \"Design\", source AS \"Source\", status AS \"Status\", created_at AS \"Created\", updated_at AS \"Updated\", detail AS \"Detail\" FROM public.blueprint_jobs ORDER BY updated_at DESC, id"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Design"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open design outputs",
+                    "url": "http://localhost:3031/jobs/${__value.raw:percentencode}/",
+                    "targetBlank": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "link",
+      "title": "Start design",
+      "url": "http://localhost:3031/",
+      "targetBlank": true
+    },
+    {
+      "type": "link",
+      "title": "Factory overview",
+      "url": "/d/partner-overview",
+      "targetBlank": false
+    }
+  ]
+}

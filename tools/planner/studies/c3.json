@@ -1,0 +1,63 @@
+{
+  "name": "C3 \u00b7 Iron works \u00b7 Frames and plate reserve",
+  "mam": "none",
+  "alternates": "none",
+  "hub": "none",
+  "unlocks": "save",
+  "region": {
+    "center": [
+      1416,
+      -12
+    ],
+    "radiusM": 480
+  },
+  "power": {
+    "source": "grid",
+    "tieIn": [
+      1545,
+      -102.5,
+      175
+    ],
+    "spareMW": 180,
+    "marginPct": 25,
+    "note": "W1 north post 2146108629 has two spare sockets. Include an additional 5 MW for the miner and verify the loaded reserve."
+  },
+  "targets": [
+    {
+      "item": "Modular Frame",
+      "rate": 4
+    },
+    {
+      "item": "Iron Plate",
+      "rate": 12
+    }
+  ],
+  "factories": [
+    {
+      "id": "F-C3",
+      "layout": "block",
+      "item": "Modular Frame",
+      "at": [
+        1416,
+        -12,
+        188
+      ],
+      "outputs": {
+        "Iron Plate": 12
+      },
+      "inputs": {
+        "Iron Ore": {
+          "supply": "external",
+          "rate": 114,
+          "stock": 0,
+          "note": "Dedicated Mk.1 miner at pure node 518 via Mk.3 belt. Export 4 frames/min to heavy frames and 12 plates/min to C1 via HM-1."
+        }
+      },
+      "fieldYaw": 180,
+      "beltUpgrades": {
+        "Mk1": "Mk4",
+        "Mk2": "Mk4"
+      }
+    }
+  ]
+}

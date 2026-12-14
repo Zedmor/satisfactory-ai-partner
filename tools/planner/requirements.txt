@@ -1,0 +1,7 @@
+# Python packages for tools/planner (tested with Python 3.12-3.14). Install into tools/planner/.venv:
+#   python3 -m venv tools/planner/.venv && tools/planner/.venv/bin/pip install -r tools/planner/requirements.txt
+numpy>=2.0
+scipy>=1.11        # scipy.optimize.milp = HiGHS (the MILP solver for solve.py and masterplan.py)
+ezdxf>=1.4         # DXF drawings (cad.py)
+matplotlib>=3.8    # PNG/SVG renders of the drawings and the 3D model
+pillow>=10         # map imagery for the 3D viewer (tools/viewer: fetch_tiles.py, terrain.py)

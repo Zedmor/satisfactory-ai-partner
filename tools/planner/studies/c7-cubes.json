@@ -1,0 +1,16 @@
+{
+  "name":"C7 · Pressure Conversion Cube assembly",
+  "mam":"none","alternates":"none","hub":"none","unlocks":"save",
+  "plannedUnlocks":["Particle Enrichment"],
+  "region":{"center":[1416,96],"radiusM":220},
+  "power":{"source":"grid","tieIn":[1482.5,67,183],"spareMW":30,"marginPct":25,
+    "note":"Assembly and lights only. Accelerator requires a separate feed and verified cycle headroom."},
+  "targets":[{"item":"Pressure Conversion Cube","rate":0.25}],
+  "factories":[{"id":"F-C7","layout":"block","item":"Pressure Conversion Cube","at":[1416,96,176],
+    "inputs":{"Fused Modular Frame":{"supply":"external","rate":0.25,"stock":100,
+        "note":"N2 after HUB and accelerator reserves."},
+       "Radio Control Unit":{"supply":"external","rate":0.5,"stock":200,
+        "note":"Ship 40 per 20 cubes. Keep T1 supplied for the accelerator and rocket lots."}},
+    "machineAisleM":4,"fieldYaw":0
+  }]
+}

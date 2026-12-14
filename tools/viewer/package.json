@@ -1,0 +1,12 @@
+{
+  "name": "sf-viewer",
+  "private": true,
+  "type": "module",
+  "description": "Local 3D viewer of a Satisfactory save (terrain, buildings, belts, pipes, rails, power)",
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

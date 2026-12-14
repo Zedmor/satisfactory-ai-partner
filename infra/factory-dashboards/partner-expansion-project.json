@@ -1,0 +1,1556 @@
+{
+  "uid": "partner-expansion-project",
+  "title": "Expansion project plan",
+  "description": "Engineering plan, capacity, construction kit and acceptance record for the selected expansion.",
+  "tags": [
+    "factory-operations",
+    "expansion-planning"
+  ],
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": {
+    "from": "now-48h",
+    "to": "now"
+  },
+  "links": [
+    {
+      "type": "link",
+      "title": "Aluminum works survey map",
+      "url": "http://localhost:3033/project-map.html",
+      "targetBlank": true
+    },
+    {
+      "type": "link",
+      "title": "Edit project",
+      "url": "http://localhost:3031/projects/${project:percentencode}/edit",
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Start project blueprint",
+      "url": "http://localhost:3031/?project=${project:percentencode}",
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Expansion projects",
+      "url": "/d/partner-expansion/expansion-projects",
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Blueprint Designer",
+      "url": "/d/blueprint-designer/blueprint-designer",
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Batch requirements",
+      "url": "/d/partner-batch",
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Power operations",
+      "url": "/d/partner-power?var-session=${session:percentencode}",
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Item locator",
+      "url": "/d/partner-locator?var-session=${session:percentencode}",
+      "targetBlank": false
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Stage",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT array_position(ARRAY['Draft','Design','Construction','Commissioning','Complete'],p.status) FROM public.expansion_projects p WHERE p.id=${project:sqlstring}"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "Draft",
+                  "color": "gray",
+                  "index": 0
+                },
+                "2": {
+                  "text": "Design",
+                  "color": "blue",
+                  "index": 1
+                },
+                "3": {
+                  "text": "Construction",
+                  "color": "orange",
+                  "index": 2
+                },
+                "4": {
+                  "text": "Commissioning",
+                  "color": "purple",
+                  "index": 3
+                },
+                "5": {
+                  "text": "Complete",
+                  "color": "green",
+                  "index": 4
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "title": "Checks verified · of 11",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (SELECT count(*) FROM (VALUES (1,'output','Demand & output'), (2,'site','Site & unlocks'), (3,'inputs','Supply contracts'), (4,'machines','Machines & clocks'), (5,'power','Power & reserve'), (6,'water','Water & fluids'), (7,'logistics','Transport & storage'), (8,'materials','Construction materials'), (9,'blueprints','Blueprints & interfaces'), (10,'construction','Build sequence & cutover'), (11,'commissioning','Commissioning & handover')) k(ord, key, label) WHERE p.checks->>k.key='true') FROM public.expansion_projects p WHERE p.id=${project:sqlstring}"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "Capacity lines",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(*) FROM public.expansion_capacity WHERE project_id=${project:sqlstring}"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "title": "Linked designs",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT cardinality(p.job_ids) FROM public.expansion_projects p WHERE p.id=${project:sqlstring}"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 21,
+      "type": "table",
+      "title": "Next on site",
+      "description": "First line of the editable construction sequence. Update it at each handoff.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "options": {
+        "showHeader": false,
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "wrapText": true
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT CASE WHEN p.status='Complete' THEN 'Complete' ELSE coalesce(nullif(split_part(p.sections->>'construction', E'\\n', 1),''),'Add the first construction step in Edit project') END AS \"Next on site\" FROM public.expansion_projects p WHERE p.id=${project:sqlstring}"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Construction BOM · requirements and stock on hand",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 17
+      },
+      "description": "Click a material for pickup locations. Short · reserved leaves machine inputs, freight and fuel/waste in place. Short · all counts those inventories as collectible. Both include machine outputs. World pickups are shown in the location details and excluded from held stock. Blank inventory means the complete live sample is older than three minutes or unavailable. Required includes priced construction kits and any supplied field equipment allowance. Route-dependent materials are additional.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH project AS (\n  SELECT id,session_name FROM public.expansion_projects WHERE id=${project:sqlstring}\n), fresh AS (\n  SELECT i.session_name,i.sampled_at FROM public.partner_construction_inventory i JOIN project USING(session_name)\n  WHERE i.sampled_at BETWEEN now()-interval '3 minutes' AND now()\n), stock AS (\n  SELECT item, sum(qty) AS held,\n         sum(qty) FILTER (WHERE category NOT IN ('Machine inputs','Fuel / waste','Freight')) AS collectible,\n         sum(qty) FILTER (WHERE category='Storage') AS storage,\n         sum(qty) FILTER (WHERE category='Backpacks') AS packs,\n         sum(qty) FILTER (WHERE category='Depot') AS depot,\n         sum(qty) FILTER (WHERE category='Crates') AS crates,\n         sum(qty) FILTER (WHERE category='Machine outputs') AS outputs,\n         sum(qty) FILTER (WHERE category='Machine inputs') AS inputs,\n         sum(qty) FILTER (WHERE category='Freight') AS freight,\n         sum(qty) FILTER (WHERE category IN ('Fuel / waste','Companions')) AS other\n  FROM public.partner_construction_stock JOIN project USING(session_name)\n  WHERE category <> 'Ground' GROUP BY item\n)\nSELECT c.item AS \"Material\",c.required AS \"Required\",\n  CASE WHEN f.sampled_at IS NOT NULL THEN greatest(c.required-coalesce(s.collectible,0),0) END AS \"Short · reserved\",\n  CASE WHEN f.sampled_at IS NOT NULL THEN greatest(c.required-coalesce(s.held,0),0) END AS \"Short · all\",\n  CASE WHEN f.sampled_at IS NOT NULL THEN coalesce(s.held,0) END AS \"On hand\",\n  CASE WHEN f.sampled_at IS NOT NULL THEN coalesce(s.storage,0) END AS \"Storage\",\n  CASE WHEN f.sampled_at IS NOT NULL THEN coalesce(s.packs,0) END AS \"Backpacks\",\n  CASE WHEN f.sampled_at IS NOT NULL THEN coalesce(s.depot,0) END AS \"Depot\",\n  CASE WHEN f.sampled_at IS NOT NULL THEN coalesce(s.crates,0) END AS \"Crates\",\n  CASE WHEN f.sampled_at IS NOT NULL THEN coalesce(s.outputs,0) END AS \"Outputs\",\n  CASE WHEN f.sampled_at IS NOT NULL THEN coalesce(s.inputs,0) END AS \"Inputs\",\n  CASE WHEN f.sampled_at IS NOT NULL THEN coalesce(s.freight,0) END AS \"Freight\",\n  CASE WHEN f.sampled_at IS NOT NULL THEN coalesce(s.other,0) END AS \"Other\"\nFROM project p JOIN public.partner_construction_cost c ON c.project_id=p.id\nLEFT JOIN fresh f USING(session_name) LEFT JOIN stock s ON s.item=c.item\nORDER BY \"Short · reserved\" DESC NULLS LAST,c.required DESC,c.item"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        },
+        "frozenColumns": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "wrapText": true,
+            "minWidth": 73
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Material"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 190
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show pickup locations",
+                    "url": "/d/partner-expansion-project/expansion-project-plan?var-project=${project:percentencode}&var-bom_material=${__value.text:percentencode}&viewPanel=22",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Short · reserved"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 125
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "title": "Pickup locations · $bom_material",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 11
+      },
+      "description": "Snapshot coordinates are world metres. Train positions refer to the train at sampling time. Ground pickups include uncollected world items. Depot stock can be accessed remotely. Stocks are shared between projects.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT s.category AS \"Stock source\",s.location AS \"Location\",\n sum(s.qty) AS \"Quantity\",s.pocket AS \"Inventory\",\n CASE WHEN s.x_m IS NOT NULL THEN concat_ws(', ',round(s.x_m),round(s.y_m),round(s.z_m)) END AS \"X, Y, Z (m)\",\n s.actor_id AS \"Location ID\",s.sampled_at AS \"Sampled\"\nFROM public.expansion_projects p JOIN public.partner_construction_stock s USING(session_name)\nJOIN public.partner_construction_cost c ON c.project_id=p.id AND c.item=s.item\nWHERE p.id=${project:sqlstring} AND s.item=${bom_material:sqlstring}\nGROUP BY s.category,s.location,s.pocket,s.actor_id,s.x_m,s.y_m,s.z_m,s.sampled_at\nORDER BY CASE s.category WHEN 'Backpacks' THEN 0 WHEN 'Depot' THEN 1 WHEN 'Storage' THEN 2 WHEN 'Crates' THEN 3 WHEN 'Ground' THEN 9 ELSE 4 END, \"Quantity\" DESC,s.actor_id"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        },
+        "frozenColumns": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "wrapText": true,
+            "minWidth": 73
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Stock source"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 142
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Quantity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "title": "Project brief",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 24,
+        "h": 5
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT p.title AS \"Project\",p.session_name AS \"Save\",p.brief AS \"Objective\" FROM public.expansion_projects p WHERE p.id=${project:sqlstring}"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "wrapText": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Project"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 280
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Save"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 96
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "title": "Design basis",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 41,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT k.label AS \"Workstream\",CASE WHEN nullif(trim(p.sections->>k.key),'') IS NULL THEN 'Needs a plan' WHEN p.checks->>k.key='true' THEN 'Verified' ELSE 'Planned' END AS \"Status\",coalesce(nullif(p.sections->>k.key,''),'Add this in Edit project') AS \"Plan and acceptance criteria\" FROM public.expansion_projects p CROSS JOIN (VALUES (1,'output','Demand & output'), (2,'site','Site & unlocks'), (3,'inputs','Supply contracts'), (4,'machines','Machines & clocks'), (5,'power','Power & reserve'), (6,'water','Water & fluids'), (7,'logistics','Transport & storage'), (8,'materials','Construction materials'), (9,'blueprints','Blueprints & interfaces'), (10,'construction','Build sequence & cutover'), (11,'commissioning','Commissioning & handover')) k(ord, key, label) WHERE p.id=${project:sqlstring} AND k.key IN ('output','site','inputs','machines') ORDER BY k.ord"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "wrapText": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Workstream"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "title": "Utilities & logistics",
+      "type": "row",
+      "gridPos": {
+        "x": 0,
+        "y": 51,
+        "w": 24,
+        "h": 1
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 8,
+      "title": "Utility and transport contracts",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 52,
+        "w": 24,
+        "h": 11
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT k.label AS \"Workstream\",CASE WHEN nullif(trim(p.sections->>k.key),'') IS NULL THEN 'Needs a plan' WHEN p.checks->>k.key='true' THEN 'Verified' ELSE 'Planned' END AS \"Status\",coalesce(nullif(p.sections->>k.key,''),'Add this in Edit project') AS \"Plan and acceptance criteria\" FROM public.expansion_projects p CROSS JOIN (VALUES (1,'output','Demand & output'), (2,'site','Site & unlocks'), (3,'inputs','Supply contracts'), (4,'machines','Machines & clocks'), (5,'power','Power & reserve'), (6,'water','Water & fluids'), (7,'logistics','Transport & storage'), (8,'materials','Construction materials'), (9,'blueprints','Blueprints & interfaces'), (10,'construction','Build sequence & cutover'), (11,'commissioning','Commissioning & handover')) k(ord, key, label) WHERE p.id=${project:sqlstring} AND k.key IN ('power','water','logistics') ORDER BY k.ord"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "wrapText": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Workstream"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "table",
+      "title": "Grid expansion budget · MW",
+      "description": "Snapshot budget for the receiving grid. Required MW includes existing connected peak, new process, auxiliary load and target reserve. Enter confirmed zeros explicitly. Blank values need a budget in Edit project.",
+      "gridPos": {
+        "x": 0,
+        "y": 63,
+        "w": 13,
+        "h": 7
+      },
+      "datasource": {
+        "uid": "GhzMNppVk",
+        "type": "grafana-postgresql-datasource"
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "uid": "GhzMNppVk",
+            "type": "grafana-postgresql-datasource"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH b AS (SELECT v.* FROM public.expansion_projects p CROSS JOIN LATERAL jsonb_to_record(coalesce(to_jsonb(p)->'utilities','{}'::jsonb)) AS v(existing_peak_mw numeric,existing_generation_mw numeric,process_mw numeric,auxiliary_mw numeric,generation_mw numeric,reserve_pct numeric,water_gross numeric,water_return numeric,water_supply numeric) WHERE p.id=${project:sqlstring}) SELECT existing_peak_mw AS \"Grid peak\",process_mw AS \"New process\",auxiliary_mw AS \"Auxiliaries\",round((existing_peak_mw+process_mw+auxiliary_mw)*(1+reserve_pct/100),1) AS \"Required with reserve\",existing_generation_mw+generation_mw AS \"Planned generation\",round(existing_generation_mw+generation_mw-(existing_peak_mw+process_mw+auxiliary_mw)*(1+reserve_pct/100),1) AS \"Margin\" FROM b"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—",
+          "custom": {
+            "minWidth": 72,
+            "wrapHeaderText": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Margin"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "table",
+      "title": "Water circuit budget · m³/min",
+      "description": "Fresh demand equals gross water use less usable return. Only count fresh water reserved for this project. Blank values need a budget in Edit project.",
+      "gridPos": {
+        "x": 13,
+        "y": 63,
+        "w": 11,
+        "h": 7
+      },
+      "datasource": {
+        "uid": "GhzMNppVk",
+        "type": "grafana-postgresql-datasource"
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "uid": "GhzMNppVk",
+            "type": "grafana-postgresql-datasource"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH b AS (SELECT v.* FROM public.expansion_projects p CROSS JOIN LATERAL jsonb_to_record(coalesce(to_jsonb(p)->'utilities','{}'::jsonb)) AS v(existing_peak_mw numeric,existing_generation_mw numeric,process_mw numeric,auxiliary_mw numeric,generation_mw numeric,reserve_pct numeric,water_gross numeric,water_return numeric,water_supply numeric) WHERE p.id=${project:sqlstring}) SELECT water_gross AS \"Process demand\",water_return AS \"Return\",water_gross-water_return AS \"Fresh needed\",water_supply AS \"Reserved supply\",water_supply-(water_gross-water_return) AS \"Margin\" FROM b"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—",
+          "custom": {
+            "minWidth": 72,
+            "wrapHeaderText": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Margin"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "title": "Power reserve at peak demand by live circuit",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 70,
+        "w": 24,
+        "h": 7
+      },
+      "description": "Available generation minus maximum connected draw in the project save. Negative MW identifies a shortfall before any additional project load.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "power_capacity{url=\"${server}\",session_name=\"${session}\"} - power_max_consumed{url=\"${server}\",session_name=\"${session}\"}",
+          "legendFormat": "Circuit {{circuit_id}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: MW",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "axisCenteredZero": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "lastNotNull",
+            "min"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "Production capacity",
+      "type": "row",
+      "gridPos": {
+        "x": 0,
+        "y": 77,
+        "w": 24,
+        "h": 1
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 11,
+      "title": "Capacity ledger · planned and installed",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 78,
+        "w": 24,
+        "h": 16
+      },
+      "description": "¹ Minimum additional equipment at the planning baseline if existing capacity can be reserved. Dedicated and clock size an independent line. Live capacity is current installed primary-recipe capacity across the selected save, including other consumers. A missing recent sample leaves live capacity blank.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH fresh AS (\n SELECT metric,max(time) AS sampled FROM public.cache_with_history\n WHERE metric IN ('factory','extractor') AND url=${server:sqlstring} AND session_name=${session:sqlstring}\n AND time > timezone('UTC',now())-interval '3 minutes' GROUP BY metric\n), rates AS (\n SELECT CASE WHEN c.metric='extractor' THEN c.data->'production'->0->>'Name' ELSE c.data->>'Recipe' END AS item,\n sum((c.data->'production'->0->>'MaxProd')::numeric) AS capacity\n FROM public.cache c JOIN fresh f USING(metric)\n WHERE c.url=${server:sqlstring} AND c.session_name=${session:sqlstring} GROUP BY 1\n)\nSELECT c.item AS \"Item or recipe\", c.work_center AS \"Work center\", c.unit AS \"Unit\",\n round(c.rate,3) AS \"Target/min\",round(c.live_capacity,2) AS \"Baseline/min\",\n CASE WHEN (SELECT count(*) FROM fresh)=2 THEN round(coalesce(r.capacity,0),2) END AS \"Live cap/min\",\n c.equipment AS \"Equipment\",c.extra AS \"Add¹\",c.dedicated AS \"Dedicated\",c.clock_pct AS \"Clock %\"\nFROM public.expansion_capacity c LEFT JOIN rates r ON r.item=c.item\nWHERE c.project_id=${project:sqlstring} ORDER BY c.work_center,c.item"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "wrapText": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Item or recipe"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 205
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Work center"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unit"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Target/min"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Baseline/min"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Live cap/min"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 112
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Add¹"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 63
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Dedicated"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Clock %"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 85
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "title": "Inter-factory inputs and byproducts per minute",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 94,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT item AS \"Output\", inputs AS \"Feed required\", coproducts AS \"Return or byproduct\" FROM public.expansion_capacity WHERE project_id=${project:sqlstring} AND (nullif(inputs,'') IS NOT NULL OR nullif(coproducts,'') IS NOT NULL) ORDER BY nullif(coproducts,'') IS NULL,work_center,item"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "wrapText": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Output"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 220
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "title": "Blueprints & construction",
+      "type": "row",
+      "gridPos": {
+        "x": 0,
+        "y": 103,
+        "w": 24,
+        "h": 1
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 14,
+      "title": "Construction release",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 104,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT k.label AS \"Workstream\",CASE WHEN nullif(trim(p.sections->>k.key),'') IS NULL THEN 'Needs a plan' WHEN p.checks->>k.key='true' THEN 'Verified' ELSE 'Planned' END AS \"Status\",coalesce(nullif(p.sections->>k.key,''),'Add this in Edit project') AS \"Plan and acceptance criteria\" FROM public.expansion_projects p CROSS JOIN (VALUES (1,'output','Demand & output'), (2,'site','Site & unlocks'), (3,'inputs','Supply contracts'), (4,'machines','Machines & clocks'), (5,'power','Power & reserve'), (6,'water','Water & fluids'), (7,'logistics','Transport & storage'), (8,'materials','Construction materials'), (9,'blueprints','Blueprints & interfaces'), (10,'construction','Build sequence & cutover'), (11,'commissioning','Commissioning & handover')) k(ord, key, label) WHERE p.id=${project:sqlstring} AND k.key IN ('materials','blueprints','construction') ORDER BY k.ord"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "wrapText": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Workstream"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "title": "Linked designs · drawings, renders, specs and game files",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 114,
+        "w": 24,
+        "h": 7
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT coalesce(j.production_plan->>'target',split_part(j.detail,' · ',1),a.job) AS \"Open design\",a.job AS id,j.status AS \"Design status\",j.production_plan->>'ratePerMin' AS \"Output/min\",j.detail AS \"Design notes\" FROM public.expansion_projects p CROSS JOIN LATERAL unnest(p.job_ids) AS a(job) LEFT JOIN public.blueprint_jobs j ON j.id=a.job WHERE p.id=${project:sqlstring} ORDER BY j.updated_at DESC"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "wrapText": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "id"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Open design"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open all design artifacts",
+                    "url": "http://localhost:3031/jobs/${__data.fields.id}/"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Open design"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 240
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Design status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 145
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Output/min"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "title": "Commissioning",
+      "type": "row",
+      "gridPos": {
+        "x": 0,
+        "y": 121,
+        "w": 24,
+        "h": 1
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 18,
+      "title": "Acceptance and handover",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 122,
+        "w": 24,
+        "h": 6
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT k.label AS \"Workstream\",CASE WHEN nullif(trim(p.sections->>k.key),'') IS NULL THEN 'Needs a plan' WHEN p.checks->>k.key='true' THEN 'Verified' ELSE 'Planned' END AS \"Status\",coalesce(nullif(p.sections->>k.key,''),'Add this in Edit project') AS \"Plan and acceptance criteria\" FROM public.expansion_projects p CROSS JOIN (VALUES (1,'output','Demand & output'), (2,'site','Site & unlocks'), (3,'inputs','Supply contracts'), (4,'machines','Machines & clocks'), (5,'power','Power & reserve'), (6,'water','Water & fluids'), (7,'logistics','Transport & storage'), (8,'materials','Construction materials'), (9,'blueprints','Blueprints & interfaces'), (10,'construction','Build sequence & cutover'), (11,'commissioning','Commissioning & handover')) k(ord, key, label) WHERE p.id=${project:sqlstring} AND k.key IN ('commissioning') ORDER BY k.ord"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "wrapText": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Workstream"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "type": "query",
+        "name": "project",
+        "label": "Project",
+        "hide": 0,
+        "query": "SELECT title AS __text,id AS __value FROM public.expansion_projects ORDER BY (status='Complete'),updated_at DESC,id",
+        "definition": "SELECT title AS __text,id AS __value FROM public.expansion_projects ORDER BY (status='Complete'),updated_at DESC,id",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "refresh": 1,
+        "sort": 0,
+        "current": {},
+        "options": [],
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false
+      },
+      {
+        "type": "query",
+        "name": "session",
+        "label": "Save session",
+        "hide": 2,
+        "query": "SELECT p.session_name FROM public.expansion_projects p WHERE p.id=${project:sqlstring}",
+        "definition": "SELECT p.session_name FROM public.expansion_projects p WHERE p.id=${project:sqlstring}",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "refresh": 1,
+        "sort": 0,
+        "current": {},
+        "options": [],
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": true
+      },
+      {
+        "type": "query",
+        "name": "server",
+        "label": "Live server",
+        "hide": 2,
+        "query": "SELECT DISTINCT url FROM public.cache WHERE url NOT ILIKE '%fakeserver%'",
+        "definition": "SELECT DISTINCT url FROM public.cache WHERE url NOT ILIKE '%fakeserver%'",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "refresh": 1,
+        "sort": 0,
+        "current": {},
+        "options": [],
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": true
+      },
+      {
+        "type": "query",
+        "name": "bom_material",
+        "label": "BOM material",
+        "hide": 0,
+        "query": "SELECT item FROM public.partner_construction_cost WHERE project_id=${project:sqlstring} ORDER BY required DESC,item",
+        "definition": "SELECT item FROM public.partner_construction_cost WHERE project_id=${project:sqlstring} ORDER BY required DESC,item",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "refresh": 1,
+        "sort": 0,
+        "current": {},
+        "options": [],
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false
+      }
+    ]
+  }
+}

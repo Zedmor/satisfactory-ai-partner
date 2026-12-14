@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+set -eu
+pilot=$(CDPATH= cd -- "$(dirname -- "$0")/../tools/pilot" && pwd)
+exec "$pilot/.venv/bin/python" "$pilot/control.py" "$@"

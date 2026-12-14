@@ -1,0 +1,378 @@
+{
+  "p0-hazmat": [
+    "P0 · Radiation protection for aluminum works",
+    "hazmat"
+  ],
+  "p0-stability": [
+    "Check power and material gaps before expansion",
+    "power"
+  ],
+  "p4-grid-reserve": [
+    "Main grid · dependable capacity before expansion",
+    "g5"
+  ],
+  "c5-sheets": [
+    "C5 · Copper sheets for electronics and cooling",
+    "c5"
+  ],
+  "c3-frames": [
+    "C3 · Eastern iron works for heavy frames",
+    "c3"
+  ],
+  "n2-fusion": [
+    "N2 · South nitrogen works and fused frames",
+    "n2"
+  ],
+  "p4-oil": [
+    "O2 plastic and circuit board expansion",
+    "oil"
+  ],
+  "p4-turbo": [
+    "T1 · Turbo motor hall and first 50 motors",
+    "t1"
+  ],
+  "n3-cooling": [
+    "N3 · Cooling systems for propulsion and research",
+    "n3"
+  ],
+  "r3-feed": [
+    "R3 · Continuous sheet and plastic supply",
+    "r3"
+  ],
+  "p4-powder": [
+    "Nuclear Pasta · dedicated copper and powder",
+    "c6"
+  ],
+  "p4-wiring": [
+    "Supply E1 control units and wiring",
+    "w1"
+  ],
+  "r3-access": [
+    "R3 · East access and vegetation",
+    "r3"
+  ],
+  "p4-pasta-power": [
+    "C8 · Accelerator passes its 40% power trial",
+    "c8"
+  ],
+  "p4-electronics": [
+    "Supply computers to R1 and E1",
+    "r2"
+  ],
+  "p4-resin": [
+    "Recover polymer resin for electronics",
+    "oil"
+  ],
+  "p4-c1": [
+    "C1 construction materials and R1 supply",
+    "c1"
+  ],
+  "p4-c2": [
+    "C2 cable production above C1",
+    "c2"
+  ],
+  "p4-ads": [
+    "Commission Assembly Director System production",
+    "e1"
+  ],
+  "p4-radio": [
+    "R1 crystal and radio control hall",
+    "r1"
+  ],
+  "p4-nitrogen": [
+    "N1 pure nitrogen well and P1 supply",
+    "n1"
+  ],
+  "p4-cubes": [
+    "Nuclear Pasta · pressure conversion cubes",
+    "c7"
+  ],
+  "p4-rockets": [
+    "Thermal propulsion rockets",
+    "t2"
+  ],
+  "p4-pasta": [
+    "Nuclear pasta",
+    "c8"
+  ],
+  "p4-elevator": [
+    "Deliver Phase 4 and launch the elevator",
+    "e1"
+  ],
+  "l2-region": [
+    "Regional extensions beyond the first production line",
+    "l2"
+  ],
+  "p4-engines": [
+    "Propulsion · stage modular engines",
+    "propulsion"
+  ],
+  "p4-mfg": [
+    "E1 magnetic field generators",
+    "e1"
+  ],
+  "p4-particle": [
+    "Particle Enrichment",
+    "c6"
+  ],
+  "p0-telemetry": [
+    "Restore telemetry, check FRM and Prometheus, restart Satisfactory if needed, verify worker",
+    null
+  ],
+  "n3-water": [
+    "N3 · Water well and power feeder",
+    "n3"
+  ],
+  "p4-leading": [
+    "Leading-Edge Production",
+    "leading"
+  ],
+  "r3-boards": [
+    "R3 · Circuit boards above Hamburg electronics",
+    "r3"
+  ],
+  "c4-steel-pipe": [
+    "C4 · Steel pipe for heavy frames and stators",
+    "c4"
+  ],
+  "g5-plateau": [
+    "G5 · Plateau geothermal station",
+    "g5"
+  ],
+  "o2-g4": [
+    "O2 · Local fuel generation and isolated start",
+    "oil"
+  ],
+  "o2-joints": [
+    "O2 · Intake and refinery pipe spools",
+    "oil"
+  ],
+  "o2-line": [
+    "O2 · Six continuous crude main sections",
+    "oil"
+  ],
+  "o2-arm": [
+    "O2 · East pipe support from plant deck",
+    "oil"
+  ],
+  "o2-shore": [
+    "O2 · East shore supports",
+    "oil"
+  ],
+  "o2-cross": [
+    "O2 · South crossing supports",
+    "oil"
+  ],
+  "o2-west-02": [
+    "O2 · Pump approach and west pipe supports",
+    "oil"
+  ],
+  "o2-process": [
+    "O2 · Polymer line, fuel recovery and tank farm",
+    "oil"
+  ],
+  "o2-frame": [
+    "O2 · 27 piers, steel supports and 136 × 40 m deck",
+    "oil"
+  ],
+  "p0-wiring-check": [
+    "Check Automated Wiring",
+    "w1"
+  ],
+  "w1-feed": [
+    "W1 dedicated copper delivery",
+    "w1"
+  ],
+  "w1-hall": [
+    "W1 copper, cable and wiring hall",
+    "w1"
+  ],
+  "w1-frame": [
+    "W1 portal frame and foundations",
+    "w1"
+  ],
+  "w1-grid-east": [
+    "W1 copper feeder from P1",
+    "w1"
+  ],
+  "p4-rods": [
+    "Nuclear Power",
+    "e1"
+  ],
+  "p4-rods-kit": [
+    "Tier 8 payment plus building reserve",
+    "e1"
+  ],
+  "p4-ads-first": [
+    "E1 first Assembly Director System in ST-106",
+    "e1"
+  ],
+  "p4-radio-first": [
+    "R1 first radio control batch at ST-106",
+    "r1"
+  ],
+  "p4-radio-kit": [
+    "R1 hall with belt joins and wiring · frames installed",
+    "r1"
+  ],
+  "grid8-water": [
+    "Circuit 8 generator water and peak reserve",
+    "grid8"
+  ],
+  "p4-south-g3": [
+    "G3 south fuel generation",
+    "power"
+  ],
+  "p4-advanced": [
+    "Advanced Aluminum Production",
+    "p1"
+  ],
+  "p4-control": [
+    "Unlock Control System Development",
+    "r1"
+  ],
+  "p4-control-kit": [
+    "Stage Control System Development at HM-1",
+    "l1"
+  ],
+  "p4-logistics": [
+    "Unlock Logistics Mk.5",
+    "l2"
+  ],
+  "p4-logistics-kit": [
+    "Stage Logistics Mk.5 after Control System Development",
+    "l1"
+  ],
+  "p1-live": [
+    "Commission the first aluminum works",
+    "p1"
+  ],
+  "p1-inputs": [
+    "Connect ore, coal, quartz, copper and water",
+    "p1"
+  ],
+  "p1-quartz": [
+    "Supply 60 raw quartz/min for silica",
+    "p1"
+  ],
+  "p1-coal": [
+    "Supply 60 coal/min to the scrap refinery",
+    "p1"
+  ],
+  "p1-bauxite": [
+    "Supply 120 bauxite/min from BX",
+    "p1"
+  ],
+  "p4-circuits": [
+    "Restore copper sheets to the circuit board assemblers",
+    "r3"
+  ],
+  "p4-stator": [
+    "Restore the steel pipe feed to both stator assemblers",
+    "c4"
+  ],
+  "p1-freight": [
+    "Automate P1 copper and return freight",
+    "p1"
+  ],
+  "p1-water": [
+    "Prime the P1 water main",
+    "p1"
+  ],
+  "p1-feeder": [
+    "Connect the rail station to the aluminum plant",
+    "p1"
+  ],
+  "p1-core": [
+    "Build P1 foundations and production hall",
+    "p1"
+  ],
+  "p1-grid": [
+    "Secure the 171 MW plant supply",
+    "l2"
+  ],
+  "l2-main": [
+    "L2 main line and paired stations to the P1 yard",
+    "l2"
+  ],
+  "l2-trial": [
+    "Run the first loaded HM-1 to P1 round trip",
+    "l2"
+  ],
+  "platform-sill": [
+    "Fit the low tread on the freight approach",
+    "l2"
+  ],
+  "platform-steps": [
+    "Bridge the one-metre HM-1 freight platform step",
+    "l2"
+  ],
+  "railwalk": [
+    "Connect HM-1 south stairs to the freight platform",
+    "l2"
+  ],
+  "f1x": [
+    "Increase concrete supply at Hamburg",
+    "l1"
+  ],
+  "p1-kit": [
+    "Stage materials for the P1 process block",
+    "p1"
+  ],
+  "south-flow": [
+    "Connect the crude branch and prove 500 MW available",
+    "power"
+  ],
+  "access-clear": [
+    "Clear the stair beam and test the oil service walkway",
+    "l1"
+  ],
+  "station-steps": [
+    "Build station access to the utility bridge",
+    "l2"
+  ],
+  "service-walk": [
+    "Hamburg oil district access walkway",
+    "l1"
+  ],
+  "p1-generation": [
+    "Build the 500 MW south fuel block",
+    "power"
+  ],
+  "l2-piers": [
+    "Install 29 bridge supports and freight decks",
+    "l2"
+  ],
+  "l2-south": [
+    "Build south rail pair and both freight stations",
+    "l2"
+  ],
+  "l2-kit": [
+    "Stage steel and concrete in HM-1 for the rail approach",
+    "l2"
+  ],
+  "p1-supply": [
+    "Survey the bauxite buffer and P1 grid",
+    "p1"
+  ],
+  "hm1": [
+    "HM-1 warehouse and automatic sorting",
+    "l1"
+  ],
+  "w1-grid": [
+    "W1 east copper feeder",
+    "w1"
+  ],
+  "o2-west": [
+    "O2 · Pump approach and west pipe supports",
+    "oil"
+  ],
+  "p4-leading-stock": [
+    "Leading-Edge · Hamburg staging",
+    "leading"
+  ],
+  "g6-east": [
+    "G6 · East basin geothermal crossing",
+    "g6"
+  ]
+}

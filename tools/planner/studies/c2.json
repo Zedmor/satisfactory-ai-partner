@@ -1,0 +1,52 @@
+{
+  "name": "C2 · Copper utility hall",
+  "mam": "none",
+  "alternates": "none",
+  "hub": "none",
+  "unlocks": "save",
+  "region": {
+    "center": [
+      844,
+      -700
+    ],
+    "radiusM": 440
+  },
+  "power": {
+    "source": "grid",
+    "tieIn": [
+      863,
+      -649.5,
+      151
+    ],
+    "spareMW": 64,
+    "marginPct": 25,
+    "note": "C1 southeast pole 2146501904, one existing span. Route the new feeder outside the east edge to the C2 southern terminal. Allow 30 MW with reserve."
+  },
+  "targets": [
+    {
+      "item": "Cable",
+      "rate": 60
+    }
+  ],
+  "factories": [
+    {
+      "id": "F-C2",
+      "item": "Cable",
+      "layout": "block",
+      "at": [
+        844,
+        -700,
+        160
+      ],
+      "inputs": {
+        "Copper Ingot": {
+          "supply": "external",
+          "rate": 60,
+          "stock": 0,
+          "note": "Three copper smelters on the sheet branch at 554–557, −879 to −867. Withdraw only blocked output while copper sheet buffers and ore feed remain healthy. Confirm 60/min before accepting."
+        }
+      },
+      "fieldYaw": -90
+    }
+  ]
+}

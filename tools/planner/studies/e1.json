@@ -1,0 +1,85 @@
+{
+  "name": "E1 \u00b7 Elevator assembly hall \u00b7 design",
+  "mam": "none",
+  "alternates": "none",
+  "hub": "none",
+  "unlocks": "save",
+  "region": {
+    "center": [
+      748,
+      -684
+    ],
+    "radiusM": 450
+  },
+  "power": {
+    "source": "grid",
+    "tieIn": [
+      660.8,
+      -721,
+      111.4
+    ],
+    "spareMW": 100,
+    "marginPct": 15,
+    "note": "Circuit 3 pole 2147342230. Two connections free at survey. Design allocation 100 MW. Check load before tying in."
+  },
+  "targets": [
+    {
+      "item": "Assembly Director System",
+      "rate": 0.5
+    },
+    {
+      "item": "Magnetic Field Generator",
+      "rate": 0.5
+    }
+  ],
+  "factories": [
+    {
+      "id": "F-E1",
+      "item": "Assembly Director System",
+      "outputs": {
+        "Magnetic Field Generator": 0.5
+      },
+      "layout": "block",
+      "at": [
+        748,
+        -684,
+        140
+      ],
+      "inputs": {
+        "Adaptive Control Unit": {
+          "supply": "external",
+          "rate": 1.0,
+          "note": "Allow one hour of startup stock. Supply route under design.",
+          "stock": 60
+        },
+        "Supercomputer": {
+          "supply": "external",
+          "rate": 0.5,
+          "note": "Allow one hour of startup stock. Supply route under design.",
+          "stock": 30
+        },
+        "Stator": {
+          "supply": "external",
+          "rate": 0.75,
+          "note": "Allow one hour of startup stock. Supply route under design.",
+          "stock": 45
+        },
+        "AI Limiter": {
+          "supply": "external",
+          "rate": 0.5,
+          "note": "Allow one hour of startup stock. Supply route under design.",
+          "stock": 30
+        },
+        "Versatile Framework": {
+          "supply": "external",
+          "rate": 1.25,
+          "note": "Allow one hour of startup stock. Supply route under design.",
+          "stock": 75
+        }
+      }
+    }
+  ],
+  "plannedUnlocks": [
+    "Nuclear Power"
+  ]
+}

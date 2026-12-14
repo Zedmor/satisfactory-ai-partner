@@ -1,0 +1,59 @@
+{
+ "name": "O2 · Process study · North oil and polymer works A",
+ "mam": "none",
+ "alternates": "none",
+ "hub": "none",
+ "unlocks": "save",
+ "region": {
+  "center": [
+   484,
+   -164
+  ],
+  "radiusM": 400
+ },
+ "power": {
+  "source": "grid",
+  "tieIn": [
+   496,
+   6,
+   132
+  ],
+  "spareMW": 220,
+  "marginPct": 25,
+  "note": "Check feeder load before energizing the pump. Fuel export supplies two dedicated generators."
+ },
+ "targets": [
+  {
+   "item": "Plastic",
+   "rate": 80
+  }
+ ],
+ "factories": [
+  {
+   "id": "F-O2",
+   "item": "Plastic",
+   "layout": "block",
+   "at": [
+    524,
+    -228,
+    136
+   ],
+   "outputs": {
+    "Fuel": 26.666666666666668
+   },
+   "byproducts": {
+    "Heavy Oil Residue": "reuse"
+   },
+   "inputs": {
+    "Crude Oil": {
+     "supply": "external",
+     "rate": 120,
+     "stock": 400,
+     "note": "Independent oil extractor at node 458."
+    }
+   },
+   "machineAisleM": 3,
+   "fieldYaw": 90
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+  "uid": "partner-alerts",
+  "title": "Factory alerting",
+  "tags": ["factory-operations"],
+  "schemaVersion": 40,
+  "version": 1,
+  "timezone": "browser",
+  "refresh": "15s",
+  "time": {"from": "now-1h", "to": "now"},
+  "links": [
+    {"type": "dashboards", "title": "Factory dashboards", "asDropdown": true, "tags": ["factory-operations"], "keepTime": true}
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "alertlist",
+      "title": "Satisfactory alert instances",
+      "description": "Grafana-managed instances grouped by rule, with active problems first.",
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 10},
+      "options": {
+        "datasource": "-- Grafana --",
+        "alertInstanceLabelFilter": "{service=\"satisfactory\"}",
+        "dashboardAlerts": false,
+        "viewMode": "list",
+        "groupMode": "default",
+        "sortOrder": 3,
+        "maxItems": 100,
+        "showInstances": true,
+        "stateFilter": {"firing": true, "pending": true, "recovering": true, "noData": true, "normal": true, "error": true}
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Scheduler lag",
+      "description": "Time the Grafana alert scheduler is running behind.",
+      "gridPos": {"x": 0, "y": 10, "w": 8, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "PBFA97CFB590B2093"},
+      "fieldConfig": {"defaults": {"unit": "s", "min": 0}, "overrides": []},
+      "targets": [
+        {"refId": "A", "expr": "grafana_alerting_scheduler_behind_seconds{job=\"grafana-alerting\"}", "legendFormat": "Lag"}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Scheduler ticks per second",
+      "description": "Five-minute rate of scheduler runs. A sustained zero indicates that the scheduler has stopped ticking.",
+      "gridPos": {"x": 8, "y": 10, "w": 8, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "PBFA97CFB590B2093"},
+      "fieldConfig": {"defaults": {"unit": "ops", "min": 0}, "overrides": []},
+      "targets": [
+        {"refId": "A", "expr": "rate(grafana_alerting_schedule_periodic_duration_seconds_count{job=\"grafana-alerting\"}[5m])", "legendFormat": "Scheduler ticks"}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Failed notifications",
+      "description": "Cumulative delivery failures reported by Grafana across integrations and organizations. Counters can reset on restart. Grafana omits zero counters, so a healthy scrape supplies the zero baseline.",
+      "gridPos": {"x": 16, "y": 10, "w": 8, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "PBFA97CFB590B2093"},
+      "fieldConfig": {"defaults": {"unit": "short", "decimals": 0, "min": 0}, "overrides": []},
+      "targets": [
+        {"refId": "A", "expr": "sum(grafana_alerting_notifications_failed_total{job=\"grafana-alerting\"}) or (0 * max(up{job=\"grafana-alerting\"} == 1))", "legendFormat": "Delivery failures"}
+      ]
+    }
+  ]
+}

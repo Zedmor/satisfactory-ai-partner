@@ -1,0 +1,1847 @@
+{
+ "_doc": "Footprints and ports for facility buildings (docs/12 section 3). Local metres, building pivot at the origin (footprint centre, floor level), yaw 0. Frame = the game's own local frame of the building (what tile-bp writes as yaw 0; model yaw = game yaw). Ports are connector points (where a belt or pipe end snaps), measured from community blueprints; they are NOT always on -y (generators, truck and drone stations differ: see each entry). conn lists the game component name of each port in the same order as belt/pipe in/out; normals give each port's outward direction (x, y). power.at is the power connector (wire end). calibrated:true = every port measured (or fixed by a measured pattern, said in source); false = some port or the footprint is estimated. bp-writer owns calibration. role: generator, extractor, storage, station, platform, fluid (pumps, junctions, valves), pipe, rail, sink, or process: a production machine that block.py places in a process block (recipe, clock, belt and pipe ports from here; the solid hall machines keep their lift positions in layout.PORTS). calibratedParts says which parts of a calibrated entry are measured.",
+ "Build_GeneratorCoal_C": {
+  "name": "Coal-Powered Generator",
+  "role": "generator",
+  "w": 10,
+  "l": 26,
+  "h": 36,
+  "belt": {
+   "in": [
+    [
+     2.0,
+     11.42,
+     1.0
+    ]
+   ],
+   "out": []
+  },
+  "pipe": {
+   "in": [
+    [
+     -2.0,
+     11.42,
+     1.75
+    ]
+   ],
+   "out": []
+  },
+  "designer": {
+   "min": "Mk2",
+   "never": false
+  },
+  "unlockTier": 3,
+  "source": "v52 #12364 (8 generators): water pipe (-2, 11.42, 1.75) facing +y, power (-2.67, -13.12, 9.38) [measured]; coal belt Input0 only via lifts at (2, 14, 1), so the belt connector (2, 11.42, 1) is estimated (refinery pattern: belt and pipe at the same y, x = +-2). Inputs are on +y. v36 #4047 (36 generators) has the pipe at y 9.42: the old model is 2 m shorter, use v52 values. Packing pitch 10 m along x (#12364) matches w 10; wiki dims.",
+  "calibrated": false,
+  "conn": {
+   "belt": {
+    "in": [
+     "Input0"
+    ],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     "FGPipeConnectionFactory"
+    ],
+    "out": []
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [
+     [
+      0,
+      1
+     ]
+    ],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     [
+      0,
+      1
+     ]
+    ],
+    "out": []
+   }
+  },
+  "power": {
+   "name": "PowerConnection",
+   "at": [
+    -2.67,
+    -13.12,
+    9.38
+   ]
+  }
+ },
+ "Build_GeneratorFuel_C": {
+  "name": "Fuel-Powered Generator",
+  "role": "generator",
+  "w": 20,
+  "l": 20,
+  "h": 27,
+  "belt": {
+   "in": [],
+   "out": []
+  },
+  "pipe": {
+   "in": [
+    [
+     0.0,
+     -8.6,
+     1.75
+    ]
+   ],
+   "out": []
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 5,
+  "source": "v46 #8369 (4 generators): fuel pipe (0, -8.6, 1.75) facing -y, power (0, 5.38, 9.61) [measured]; packing pitch 20 x 20 m matches the 20 x 20 footprint; height estimated. Not yet seen in a v52 blueprint.",
+  "calibrated": true,
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     "FGPipeConnectionFactory"
+    ],
+    "out": []
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     [
+      0,
+      -1
+     ]
+    ],
+    "out": []
+   }
+  },
+  "power": {
+   "name": "PowerConnection",
+   "at": [
+    0.0,
+    5.38,
+    9.61
+   ]
+  }
+ },
+ "Build_GeneratorNuclear_C": {
+  "name": "Nuclear Power Plant",
+  "role": "generator",
+  "w": 36,
+  "l": 43,
+  "h": 49,
+  "belt": {
+   "in": [
+    [
+     -2.0,
+     19.88,
+     1.0
+    ]
+   ],
+   "out": [
+    [
+     2.0,
+     19.88,
+     1.0
+    ]
+   ]
+  },
+  "pipe": {
+   "in": [
+    [
+     0.0,
+     20.65,
+     5.75
+    ]
+   ],
+   "out": []
+  },
+  "designer": {
+   "min": "Mk3",
+   "never": false
+  },
+  "unlockTier": 8,
+  "source": "v46 #8371 (12 plants): fuel-rod belt Input0 (-2, 19.88, 1), waste Output0 (2, 19.88, 1), water pipe (0, 20.65, 5.75), all facing +y; power (-6.62, -18.99, 8.89) [measured]. Inputs are on +y. Footprint: wiki/estimated. Not yet seen in a v52 blueprint. h 49 m is taller than the 48 m Mk3 designer cube: tile-bp's bounds check fails a Mk3 tile with a nuclear plant until the height is checked in game.",
+  "calibrated": true,
+  "conn": {
+   "belt": {
+    "in": [
+     "Input0"
+    ],
+    "out": [
+     "Output0"
+    ]
+   },
+   "pipe": {
+    "in": [
+     "FGPipeConnectionFactory"
+    ],
+    "out": []
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [
+     [
+      0,
+      1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "pipe": {
+    "in": [
+     [
+      0,
+      1
+     ]
+    ],
+    "out": []
+   }
+  },
+  "power": {
+   "name": "PowerConnection",
+   "at": [
+    -6.62,
+    -18.99,
+    8.89
+   ]
+  }
+ },
+ "Build_WaterPump_C": {
+  "name": "Water Extractor",
+  "role": "extractor",
+  "w": 20,
+  "l": 20,
+  "h": 26,
+  "belt": {
+   "in": [],
+   "out": []
+  },
+  "pipe": {
+   "in": [],
+   "out": [
+    [
+     0.0,
+     -4.6,
+     2.4
+    ]
+   ]
+  },
+  "designer": {
+   "min": null,
+   "never": true
+  },
+  "unlockTier": 3,
+  "source": "v52 #10013 (5) + v46 #8371 (62): pipe out (0, -4.6, 2.4) facing -y, power (-5.93, 3.22, 10.47) [measured]. Packing pitch 22 m along y. Both blueprints are SCIM megaprints (designer 24 x 24 foundations), so they do not prove the in-game designer accepts extractors: never stays true. Footprint estimated.",
+  "calibrated": true,
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [],
+    "out": [
+     "FGPipeConnectionFactory"
+    ]
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [],
+    "out": [
+     [
+      0,
+      -1
+     ]
+    ]
+   }
+  },
+  "power": {
+   "name": "PowerConnection",
+   "at": [
+    -5.93,
+    3.22,
+    10.47
+   ]
+  }
+ },
+ "Build_MinerMk1_C": {
+  "name": "Miner Mk.1",
+  "role": "extractor",
+  "w": 6,
+  "l": 14,
+  "h": 18,
+  "belt": {
+   "in": [],
+   "out": [
+    [
+     0.0,
+     7.0,
+     1.0
+    ]
+   ]
+  },
+  "pipe": {
+   "in": [],
+   "out": []
+  },
+  "designer": {
+   "min": null,
+   "never": true
+  },
+  "unlockTier": 0,
+  "source": "no community blueprint contains miners (not blueprintable); dims and output port estimated, component name Output0 assumed",
+  "calibrated": false,
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": [
+     "Output0"
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  }
+ },
+ "Build_MinerMk2_C": {
+  "name": "Miner Mk.2",
+  "role": "extractor",
+  "w": 6,
+  "l": 14,
+  "h": 18,
+  "belt": {
+   "in": [],
+   "out": [
+    [
+     0.0,
+     7.0,
+     1.0
+    ]
+   ]
+  },
+  "pipe": {
+   "in": [],
+   "out": []
+  },
+  "designer": {
+   "min": null,
+   "never": true
+  },
+  "unlockTier": 4,
+  "source": "no community blueprint contains miners (not blueprintable); dims and output port estimated, component name Output0 assumed",
+  "calibrated": false,
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": [
+     "Output0"
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  }
+ },
+ "Build_MinerMk3_C": {
+  "name": "Miner Mk.3",
+  "role": "extractor",
+  "w": 6,
+  "l": 14,
+  "h": 18,
+  "belt": {
+   "in": [],
+   "out": [
+    [
+     0.0,
+     7.0,
+     1.0
+    ]
+   ]
+  },
+  "pipe": {
+   "in": [],
+   "out": []
+  },
+  "designer": {
+   "min": null,
+   "never": true
+  },
+  "unlockTier": 8,
+  "source": "no community blueprint contains miners (not blueprintable); dims and output port estimated, component name Output0 assumed",
+  "calibrated": false,
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": [
+     "Output0"
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  }
+ },
+ "Build_StorageContainerMk1_C": {
+  "name": "Storage Container",
+  "role": "storage",
+  "w": 5,
+  "l": 11,
+  "h": 4,
+  "slots": 24,
+  "belt": {
+   "in": [
+    [
+     0.0,
+     -4.0,
+     1.0
+    ]
+   ],
+   "out": [
+    [
+     0.0,
+     4.0,
+     1.0
+    ]
+   ]
+  },
+  "pipe": {
+   "in": [],
+   "out": []
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 0,
+  "source": "v52 #11709: Input0 (0, -4, 1) facing -y [measured, 1 sample]; Output1 (0, 4, 1) by symmetry with the Mk2 container (not measured: the only other Mk1 sample, #8204, is a clipped tower). Wiki dims.",
+  "calibrated": false,
+  "conn": {
+   "belt": {
+    "in": [
+     "Input0"
+    ],
+    "out": [
+     "Output1"
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [
+     [
+      0,
+      -1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  }
+ },
+ "Build_StorageContainerMk2_C": {
+  "name": "Industrial Storage Container",
+  "role": "storage",
+  "w": 5,
+  "l": 11,
+  "h": 8,
+  "slots": 48,
+  "belt": {
+   "in": [
+    [
+     0.0,
+     -4.0,
+     1.0
+    ],
+    [
+     0.0,
+     -4.0,
+     5.0
+    ]
+   ],
+   "out": [
+    [
+     0.0,
+     4.0,
+     1.0
+    ],
+    [
+     0.0,
+     4.0,
+     5.0
+    ]
+   ]
+  },
+  "pipe": {
+   "in": [],
+   "out": []
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 4,
+  "source": "v52 #10013 #11103 #11145 #10412 #11488 (47 containers, 64 belt ends): inputs stacked at (0, -4, 1) and (0, -4, 5), outputs at (0, 4, 1) and (0, 4, 5) [measured]; packing pitch 5 m along x matches w 5. Wiki dims.",
+  "calibrated": true,
+  "conn": {
+   "belt": {
+    "in": [
+     "Input0",
+     "Input1"
+    ],
+    "out": [
+     "Output1",
+     "Output2"
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  }
+ },
+ "Build_IndustrialTank_C": {
+  "name": "Industrial Fluid Buffer",
+  "role": "storage",
+  "w": 8,
+  "l": 8,
+  "h": 15,
+  "capacityM3": 2400,
+  "belt": {
+   "in": [],
+   "out": []
+  },
+  "pipe": {
+   "in": [
+    [
+     0.0,
+     -6.0,
+     1.75
+    ]
+   ],
+   "out": [
+    [
+     0.0,
+     6.0,
+     1.75
+    ]
+   ]
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 5,
+  "source": "v52 #11161 #11110 #11488 (36 buffers): ConnectionAny1 (0, -6, 1.75) facing -y, ConnectionAny0 (0, 6, 1.75) facing +y [measured]; both ports are bidirectional (in/out here is a convention). Packing pitch 12 m along x; footprint w/l estimated.",
+  "calibrated": true,
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     "ConnectionAny1"
+    ],
+    "out": [
+     "ConnectionAny0"
+    ]
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     [
+      0,
+      -1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "Build_TruckStation_C": {
+  "name": "Truck Station",
+  "role": "station",
+  "w": 16,
+  "l": 22,
+  "h": 12,
+  "slots": 48,
+  "belt": {
+   "in": [
+    [
+     7.0,
+     -10.05,
+     1.0
+    ],
+    [
+     3.0,
+     -10.05,
+     1.0
+    ],
+    [
+     3.0,
+     -10.05,
+     5.0
+    ]
+   ],
+   "out": [
+    [
+     -3.0,
+     -10.06,
+     1.0
+    ],
+    [
+     -3.0,
+     -10.06,
+     5.0
+    ]
+   ]
+  },
+  "pipe": {
+   "in": [],
+   "out": []
+  },
+  "fuelInput": 0,
+  "dock": {
+   "side": "N",
+   "note": "conveyor ports on -y (measured); vehicle bay assumed on +y (not measurable from blueprints)"
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 3,
+  "source": "v52 #11709: Input0 = fuel (7, -10.05, 1) and Output0 (-3, -10.06, 1), facing -y [measured]; power (-2.51, -9.94, 10.68) [measured, #11708 #11709 #12006]. Input1/Input2/Output1 positions estimated from the fluid truck station (#12006, v59: pipes at x = +-3 stacked 2 m apart) and the 4 m belt stacking of containers and freight platforms. Ports are on -y (not +y as first assumed). Game exports carry a FGDockingStationInfo actor per truck station (mStation and parentObject -> the station; #11708, #11709); tile-bp writes one too.",
+  "calibrated": false,
+  "conn": {
+   "belt": {
+    "in": [
+     "Input0",
+     "Input1",
+     "Input2"
+    ],
+    "out": [
+     "Output0",
+     "Output1"
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      -1
+     ]
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  },
+  "power": {
+   "name": "PowerInput",
+   "at": [
+    -2.51,
+    -9.94,
+    10.68
+   ]
+  }
+ },
+ "Build_TrainStation_C": {
+  "name": "Train Station",
+  "role": "station",
+  "w": 16,
+  "l": 34,
+  "h": 20,
+  "belt": {
+   "in": [],
+   "out": []
+  },
+  "pipe": {
+   "in": [],
+   "out": []
+  },
+  "rail": {
+   "axis": "x",
+   "offsetX": 0.0,
+   "offsetY": 0.0,
+   "z": 0.0,
+   "lengthM": 16.0,
+   "integrated": "Build_RailroadTrackIntegrated_C, actor at (8, 0, 0), spline (8, 0, 0) -> (-8, 0, 0)",
+   "chain": "PlatformConnection0 at +x links the next platform at +16 m; PlatformConnection1 at -x"
+  },
+  "designer": {
+   "min": "Mk2",
+   "never": false
+  },
+  "unlockTier": 6,
+  "source": "v52 #11103 #11110 #11423 #11488 (8 stations): integrated track along local x through the pivot (16 m), platforms chained every 16 m along x, power (-0.26, -16.63, 18.8) [measured]. w = 16 along the rail (measured), l = 34 across (wiki); the power connector at y -16.6 and dock ports at y +16 suggest the body is centred on the rail. Around the stations in #11103 the foundations end at y +-16 and the walls stand at y +-19.7, which fits a body centred on the rail.",
+  "calibrated": true,
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  },
+  "power": {
+   "name": "PowerConnection",
+   "at": [
+    -0.26,
+    -16.63,
+    18.8
+   ]
+  }
+ },
+ "Build_TrainDockingStation_C": {
+  "name": "Freight Platform",
+  "role": "platform",
+  "w": 16,
+  "l": 34,
+  "h": 20,
+  "slots": 48,
+  "belt": {
+   "in": [
+    [
+     -3.0,
+     16.0,
+     1.0
+    ],
+    [
+     -3.0,
+     16.0,
+     5.0
+    ]
+   ],
+   "out": [
+    [
+     3.0,
+     16.0,
+     1.0
+    ],
+    [
+     3.0,
+     16.0,
+     5.0
+    ]
+   ]
+  },
+  "pipe": {
+   "in": [],
+   "out": []
+  },
+  "rail": {
+   "axis": "x",
+   "offsetX": 0.0,
+   "offsetY": 0.0,
+   "z": 0.0,
+   "lengthM": 16.0,
+   "integrated": "Build_RailroadTrackIntegrated_C, actor at (8, 0, 0), spline (8, 0, 0) -> (-8, 0, 0)"
+  },
+  "dockTimeS": 27.08,
+  "designer": {
+   "min": "Mk2",
+   "never": false
+  },
+  "unlockTier": 6,
+  "source": "v52 #11103 #11488 (8 platforms): Output1 belt (3, 16, 5) facing +y [measured]; Input0/Input1/Output0 from attached lifts (x and z measured, y = 16 from Output1 and the fluid platform pipes); rail as for the train station [measured]. Ports are on +y at x -3 (in) / +3 (out), stacked z 1 and 5.",
+  "calibrated": true,
+  "conn": {
+   "belt": {
+    "in": [
+     "Input0",
+     "Input1"
+    ],
+    "out": [
+     "Output0",
+     "Output1"
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  }
+ },
+ "Build_DroneStation_C": {
+  "name": "Drone Port",
+  "role": "station",
+  "w": 24,
+  "l": 24,
+  "h": 15,
+  "slots": 18,
+  "belt": {
+   "in": [
+    [
+     12.0,
+     7.0,
+     1.0
+    ],
+    [
+     12.0,
+     -5.0,
+     1.0
+    ]
+   ],
+   "out": [
+    [
+     12.0,
+     -9.0,
+     1.0
+    ]
+   ]
+  },
+  "pipe": {
+   "in": [],
+   "out": []
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 8,
+  "source": "v52 #11145 (belts) + #10299 (32 ports, lifts 2 m further out at x 14): Input0 (12, 7, 1), Input1 (12, -5, 1), Output0 (12, -9, 1), all on the +x side [measured]; power (9.74, -8.49, 13.78) [#10299]. Wiki dims 24 x 24 (ports at x = 12 = the edge).",
+  "calibrated": true,
+  "conn": {
+   "belt": {
+    "in": [
+     "Input0",
+     "Input1"
+    ],
+    "out": [
+     "Output0"
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "out": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  },
+  "power": {
+   "name": "PowerConnection",
+   "at": [
+    9.74,
+    -8.49,
+    13.78
+   ]
+  }
+ },
+ "Build_PipelinePump_C": {
+  "name": "Pipeline Pump Mk.1",
+  "role": "fluid",
+  "w": 2,
+  "l": 2,
+  "h": 2,
+  "headLiftM": 20,
+  "belt": {
+   "in": [],
+   "out": []
+  },
+  "pipe": {
+   "in": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "out": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 3,
+  "source": "v52 #10013 #12364 + v36 #4047 (22 pumps): both pipe ends meet the pump at its pivot, Connection0 facing -x, Connection1 facing +x; power (1.78, 0.45, 1.12) [measured]. Flow Connection0 -> Connection1 assumed (pump arrow).",
+  "calibrated": true,
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     "Connection0"
+    ],
+    "out": [
+     "Connection1"
+    ]
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     [
+      -1,
+      0
+     ]
+    ],
+    "out": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "power": {
+   "name": "PowerInput",
+   "at": [
+    1.78,
+    0.45,
+    1.12
+   ]
+  }
+ },
+ "Build_PipelinePumpMk2_C": {
+  "name": "Pipeline Pump Mk.2",
+  "role": "fluid",
+  "w": 2,
+  "l": 2,
+  "h": 2,
+  "headLiftM": 50,
+  "belt": {
+   "in": [],
+   "out": []
+  },
+  "pipe": {
+   "in": [
+    [
+     -2.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "out": [
+    [
+     2.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 6,
+  "source": "v52 #11110 #11161 + v46 #8371 (23 pumps, many vertical): Connection0 (-2, 0, 0) facing -x, Connection1 (2, 0, 0) facing +x; power (1.16, -1.41, 0.49) [measured]. Flow Connection0 -> Connection1 assumed.",
+  "calibrated": true,
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     "Connection0"
+    ],
+    "out": [
+     "Connection1"
+    ]
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     [
+      -1,
+      0
+     ]
+    ],
+    "out": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "power": {
+   "name": "PowerInput",
+   "at": [
+    1.16,
+    -1.41,
+    0.49
+   ]
+  }
+ },
+ "Build_PipelineJunction_Cross_C": {
+  "name": "Pipeline Junction Cross",
+  "role": "fluid",
+  "w": 2,
+  "l": 2,
+  "h": 2,
+  "belt": {
+   "in": [],
+   "out": []
+  },
+  "pipe": {
+   "in": [],
+   "out": []
+  },
+  "pipeAny": [
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 3,
+  "source": "v52/v46/v36 #10013 #11110 #11488 #12364 #8369 #8371 #4047 (408 junctions, about 1100 pipe ends): Connection0 (-1, 0, 0), Connection1 (1, 0, 0), Connection2 (0, 1, 0), Connection3 (0, -1, 0), each facing outward [measured]",
+  "calibrated": true,
+  "conn": {
+   "pipeAny": [
+    "Connection0",
+    "Connection1",
+    "Connection2",
+    "Connection3"
+   ]
+  }
+ },
+ "Build_TrainDockingStationLiquid_C": {
+  "name": "Fluid Freight Platform",
+  "role": "platform",
+  "w": 16,
+  "l": 34,
+  "h": 20,
+  "capacityM3": 2400,
+  "belt": {
+   "in": [],
+   "out": []
+  },
+  "pipe": {
+   "in": [
+    [
+     -3.0,
+     16.0,
+     1.75
+    ],
+    [
+     -3.0,
+     16.0,
+     5.75
+    ]
+   ],
+   "out": [
+    [
+     3.0,
+     16.0,
+     1.75
+    ],
+    [
+     3.0,
+     16.0,
+     5.75
+    ]
+   ]
+  },
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     "PipeFactoryInput0",
+     "PipeFactoryInput1"
+    ],
+    "out": [
+     "PipeFactoryOutput0",
+     "PipeFactoryOutput1"
+    ]
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  "rail": {
+   "axis": "x",
+   "offsetX": 0.0,
+   "offsetY": 0.0,
+   "z": 0.0,
+   "lengthM": 16.0,
+   "integrated": "Build_RailroadTrackIntegrated_C"
+  },
+  "dockTimeS": 27.08,
+  "designer": {
+   "min": "Mk2",
+   "never": false
+  },
+  "unlockTier": 6,
+  "source": "v52 #11110 #11488 (16 platforms): pipe inputs (-3, 16, 1.75/5.75), outputs (3, 16, 1.75/5.75) facing +y [measured]; rail as for the train station.",
+  "calibrated": true
+ },
+ "Build_Valve_C": {
+  "name": "Valve",
+  "role": "fluid",
+  "w": 2,
+  "l": 2,
+  "h": 2,
+  "belt": {
+   "in": [],
+   "out": []
+  },
+  "pipe": {
+   "in": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "out": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     "Connection0"
+    ],
+    "out": [
+     "Connection1"
+    ]
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     [
+      -1,
+      0
+     ]
+    ],
+    "out": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 5,
+  "source": "v52 #10013 #11488 (20 valves): both pipe ends at the pivot, Connection0 facing -x, Connection1 facing +x [measured]; flow Connection0 -> Connection1 assumed; unlock tier estimated",
+  "calibrated": true
+ },
+ "Build_PipeStorageTank_C": {
+  "name": "Fluid Buffer",
+  "role": "storage",
+  "w": 4,
+  "l": 4,
+  "h": 8,
+  "capacityM3": 400,
+  "belt": {
+   "in": [],
+   "out": []
+  },
+  "pipe": {
+   "in": [
+    [
+     0.0,
+     -2.0,
+     1.75
+    ]
+   ],
+   "out": [
+    [
+     0.0,
+     2.0,
+     1.75
+    ]
+   ]
+  },
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     "ConnectionAny1"
+    ],
+    "out": [
+     "ConnectionAny0"
+    ]
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [
+     [
+      0,
+      -1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 3,
+  "source": "v52 #11708: ConnectionAny0 (0, 2, 1.75) facing +y [measured, 1 sample]; ConnectionAny1 (0, -2, 1.75) by symmetry; dims estimated",
+  "calibrated": false
+ },
+ "Build_Pipeline_C": {
+  "name": "Pipeline Mk.1",
+  "role": "pipe",
+  "capacityM3min": 300,
+  "conn": {
+   "ends": [
+    "PipelineConnection0",
+    "PipelineConnection1"
+   ]
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 3,
+  "source": "v52 #10013 (234 pipes): straight or curved spline, actor at the first point, PipelineConnection0 = first point, PipelineConnection1 = last point [measured]; corners: tile-bp rounds each corner with r = 1 m and bend tangents 1.523 r (the ratio seen in game-routed pipes in #10013). Longest straight pieces seen: Mk1 52 m (#8371), Mk2 53 m (#11488); 56 m limit assumed.",
+  "calibrated": true,
+  "maxLengthM": 56,
+  "bendRadiusM": 1.0,
+  "costRule": "buildCost x max(1, round(arc length / 4 m)) per pipe piece. Fitted to the pipe residual of the game itemCosts (header cost minus every other building): exact on v52 #11161, #12364, #11708 and v46 #8369, -6% on #10013 and -5% on #11488. The old buildCost-per-2 m rule overshot by about 85% on the pipes alone."
+ },
+ "Build_PipelineMK2_C": {
+  "name": "Pipeline Mk.2",
+  "role": "pipe",
+  "capacityM3min": 600,
+  "conn": {
+   "ends": [
+    "PipelineConnection0",
+    "PipelineConnection1"
+   ]
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 6,
+  "source": "v52 #10013 #11161 #11488 [measured]",
+  "calibrated": true,
+  "maxLengthM": 56,
+  "bendRadiusM": 1.0,
+  "costRule": "buildCost x max(1, round(arc length / 4 m)) per pipe piece. Fitted to the pipe residual of the game itemCosts (header cost minus every other building): exact on v52 #11161, #12364, #11708 and v46 #8369, -6% on #10013 and -5% on #11488. The old buildCost-per-2 m rule overshot by about 85% on the pipes alone."
+ },
+ "Build_RailroadTrack_C": {
+  "name": "Railway",
+  "role": "rail",
+  "conn": {
+   "ends": [
+    "TrackConnection0",
+    "TrackConnection1"
+   ]
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 6,
+  "source": "v52 #11103 #11110 #11488 (94 tracks): spline, TrackConnection0 = first point, TrackConnection1 = last point, mConnectedComponents arrays [measured]. Stations and platforms carry their own 16 m Build_RailroadTrackIntegrated_C. Straight pieces: Arrive = Leave = L x direction at both points (#11423); pieces up to 96.5 m (#11488).",
+  "calibrated": true,
+  "maxLengthM": 96,
+  "costRule": "buildCost x (1 + ceil((L - 18 m) / 12 m)) per track piece (wiki rule): exact on the Steel Pipe residual of #11103 and #11110 and the Steel Beam residual of #11423. Integrated station tracks cost nothing extra (part of the station)."
+ },
+ "Build_Blender_C": {
+  "name": "Blender",
+  "role": "process",
+  "w": 18,
+  "l": 16,
+  "h": 15,
+  "belt": {
+   "in": [
+    [
+     2,
+     -7,
+     1
+    ],
+    [
+     6,
+     -7,
+     1
+    ]
+   ],
+   "out": [
+    [
+     -2,
+     7,
+     1
+    ]
+   ]
+  },
+  "pipe": {
+   "in": [
+    [
+     -2,
+     -7,
+     1.75
+    ],
+    [
+     -6,
+     -7,
+     1.75
+    ]
+   ],
+   "out": [
+    [
+     -6,
+     7.4,
+     1.75
+    ]
+   ]
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false,
+   "note": "Allow 18 x 16 m at the base, 15 m high."
+  },
+  "unlockTier": 7,
+  "source": "v46 #8371, nine Blenders. Pipes measured at spline ends. Belt lift axes at (2,-10), (6,-10) and (-2,8), assuming 3 m input and 1 m output offset. Wires measured using cached relative locations. Envelope from plan.py.",
+  "calibrated": true,
+  "calibratedParts": {
+   "ports": "Pipe and lift measurements, belt face Y inferred",
+   "w": false,
+   "l": false,
+   "h": false,
+   "power": true
+  },
+  "conn": {
+   "belt": {
+    "in": [
+     "Input0",
+     "Input1"
+    ],
+    "out": [
+     "Output1"
+    ]
+   },
+   "pipe": {
+    "in": [
+     "PipeInputFactory",
+     "PipeInputFactory1"
+    ],
+    "out": [
+     "PipeOutputFactory"
+    ]
+   }
+  },
+  "normals": {
+   "pipe": {
+    "in": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "belt": {
+    "in": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  "power": {
+   "name": "PowerConnection",
+   "at": [
+    -8.81,
+    -6.9,
+    10.94
+   ]
+  }
+ },
+ "Build_OilRefinery_C": {
+  "name": "Refinery",
+  "role": "process",
+  "w": 10,
+  "l": 20,
+  "h": 31,
+  "belt": {
+   "in": [
+    [
+     2.0,
+     9.0,
+     1.0
+    ]
+   ],
+   "out": [
+    [
+     2.0,
+     -9.0,
+     1.0
+    ]
+   ]
+  },
+  "pipe": {
+   "in": [
+    [
+     -2.0,
+     9.0,
+     1.75
+    ]
+   ],
+   "out": [
+    [
+     -2.0,
+     -9.0,
+     1.75
+    ]
+   ]
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false,
+   "note": "31 m (estimated) fits the 32 m Mk1 cube; block.py plans Mk2 40 m tiles whenever the Mk2 designer is bought"
+  },
+  "unlockTier": 5,
+  "source": "v52 #10013 (57 refineries), #11488 (48), v46 #8371 (4) and the test save (8 refineries): belt Input0 (2, 9, 1) and pipe PipeInputFactory (-2, 9, 1.75) on the +y face, belt Output1 (2, -9, 1) and pipe PipeOutputFactory (-2, -9, 1.75) on the -y face (each 1 m inside the 20 m box), power PowerConnection (0, -9.7, 18.7) [measured]; packing pitch 10 m along x in #10013 and #11488 matches w 10; l 20 from the connectors; height 31 m estimated (wiki). Inputs are on +y: yaw 180 puts them south.",
+  "calibrated": true,
+  "calibratedParts": {
+   "ports": true,
+   "w": true,
+   "l": "from the connectors (1 m inside each face)",
+   "h": false,
+   "power": true
+  },
+  "conn": {
+   "belt": {
+    "in": [
+     "Input0"
+    ],
+    "out": [
+     "Output1"
+    ]
+   },
+   "pipe": {
+    "in": [
+     "PipeInputFactory"
+    ],
+    "out": [
+     "PipeOutputFactory"
+    ]
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [
+     [
+      0,
+      1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      -1
+     ]
+    ]
+   },
+   "pipe": {
+    "in": [
+     [
+      0,
+      1
+     ]
+    ],
+    "out": [
+     [
+      0,
+      -1
+     ]
+    ]
+   }
+  },
+  "power": {
+   "name": "PowerConnection",
+   "at": [
+    0.0,
+    -9.69,
+    18.72
+   ]
+  }
+ },
+ "Build_ResourceSink_C": {
+  "name": "AWESOME Sink",
+  "role": "sink",
+  "w": 16,
+  "l": 13,
+  "h": 21,
+  "belt": {
+   "in": [
+    [
+     0.0,
+     -5.5,
+     1.0
+    ]
+   ],
+   "out": []
+  },
+  "pipe": {
+   "in": [],
+   "out": []
+  },
+  "designer": {
+   "min": "Mk1",
+   "never": false
+  },
+  "unlockTier": 2,
+  "source": "estimated: wiki footprint 16 x 13 m, height about 21 m; one belt input on the -y face, 1 m inside the box (the machines' pattern); power connector position estimated. Not yet seen in a template.",
+  "calibrated": false,
+  "conn": {
+   "belt": {
+    "in": [
+     "Input0"
+    ],
+    "out": []
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [
+     [
+      0,
+      -1
+     ]
+    ],
+    "out": []
+   },
+   "pipe": {
+    "in": [],
+    "out": []
+   }
+  },
+  "power": {
+   "name": "PowerConnection",
+   "at": [
+    0.0,
+    6.0,
+    2.0
+   ]
+  }
+ },
+ "Build_OilPump_C": {
+  "name": "Oil Extractor",
+  "role": "extractor",
+  "w": 8,
+  "l": 14,
+  "h": 20,
+  "belt": {
+   "in": [],
+   "out": []
+  },
+  "pipe": {
+   "in": [],
+   "out": [
+    [
+     0.0,
+     -7.0,
+     1.0
+    ]
+   ]
+  },
+  "designer": {
+   "min": null,
+   "never": true
+  },
+  "unlockTier": 5,
+  "source": "estimate: footprint about 8 x 14 m (wiki), pipe output at the back (-y); not calibrated. Extractors cannot be in blueprints.",
+  "calibrated": false,
+  "conn": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [],
+    "out": [
+     "FGPipeConnectionFactory"
+    ]
+   }
+  },
+  "normals": {
+   "belt": {
+    "in": [],
+    "out": []
+   },
+   "pipe": {
+    "in": [],
+    "out": [
+     [
+      0,
+      -1
+     ]
+    ]
+   }
+  }
+ }
+}

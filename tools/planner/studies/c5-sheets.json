@@ -1,0 +1,13 @@
+{
+  "name":"C5 · Eastern copper sheet expansion",
+  "mam":"none","alternates":"none","hub":"none","unlocks":"save",
+  "region":{"center":[1456,-80],"radiusM":360},
+  "power":{"source":"grid","tieIn":[1536,96,175],"spareMW":90,"marginPct":25,
+    "note":"Proposed W1 service junction. Verify the spare socket and the grid, plus 5 MW for a separate Mk.1 miner."},
+  "targets":[{"item":"Copper Sheet","rate":60}],
+  "factories":[{"id":"F-C5","layout":"block","item":"Copper Sheet","at":[1456,-80,188],
+    "inputs":{"Copper Ore":{"supply":"external","rate":120,"stock":0,
+      "note":"Dedicated Mk.1 at pure 515 through a Mk.3 belt. Do not touch W1 ore or its supply from 513. Preserve 514 for powder."}},
+    "machineAisleM":4,"fieldYaw":0,"beltUpgrades":{"Mk2":"Mk3"}
+  }]
+}

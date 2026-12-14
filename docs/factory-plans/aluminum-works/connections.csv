@@ -1,0 +1,41 @@
+From,To,Stream,Rate/min,Connection
+Dedicated normal bauxite Mk.2 miner,RE-01,Bauxite,120,Mk.2 belt
+Dedicated impure coal Mk.2 miner,RE-02,Coal,60,Mk.1 belt
+Dedicated normal quartz Mk.2 miner,RE-03,Raw Quartz,60,Mk.1 belt
+Dedicated pure copper Mk.2 miner,RE-04,Copper Ore,10,Mk.1 belt
+RE-01,WE-01,Bauxite,80,Mk.2 trunk split three ways and merge two outlets
+RE-01,WE-02,Bauxite,40,Third outlet of bauxite splitter
+RE-02,WE-03,Coal,60,Dedicated belt
+RE-03,DR-01,Raw Quartz,22.5,Single quartz manifold to three constructors
+RE-03,DR-02,Raw Quartz,22.5,Single quartz manifold to three constructors
+RE-03,DR-03,Raw Quartz,15,End of quartz manifold
+RE-04,RE-05,Copper Ore,10,Short belt inside receiving
+RE-05,FI-02,Copper Ingot,10,Separate lane across street
+New water extractor,WE-01,Water,120,Fresh-only Mk.1 pipe to Fresh-water handoff
+WE-01,WE-03,Alumina Solution,80,Installed solution tee and tile stitches
+WE-02,WE-03,Alumina Solution,40,Installed solution tee and tile stitches
+WE-03,WE-02,Water,60,Installed isolated return pipe and tile stitch
+WE-01,DR-04,Silica,33.333333,Merge the two wet silica belts
+WE-02,DR-04,Silica,16.666667,Merge wet silica then add DR-03
+DR-03,DR-04,Silica,25,Mk.2 belt after merge to foundry A
+DR-01,DR-05,Silica,37.5,Merge two dry silica belts
+DR-02,DR-05,Silica,37.5,Mk.2 belt after merge to foundry B
+WE-03,DR-04,Aluminum Scrap,90,Mk.3 trunk split to two Mk.2 branches
+WE-03,DR-05,Aluminum Scrap,90,Second Mk.2 branch
+DR-04,FI-01,Aluminum Ingot,60,Merge foundries onto one Mk.2 ingot belt
+DR-05,FI-01,Aluminum Ingot,30,Split merged ingots into four equal lanes then merge three to casing
+DR-05,FI-02,Aluminum Ingot,30,Fourth lane to sheet assembler
+FI-01,DI-01,Aluminum Casing,60,Dedicated belt into casing storage
+FI-02,DI-02,Alclad Aluminum Sheet,30,Dedicated belt into sheet storage
+DI-01,Casing consumer or stock,Aluminum Casing,60,Dedicated outbound belt
+DI-02,Sheet consumer or stock,Alclad Aluminum Sheet,30,Dedicated outbound belt
+Dedicated normal oil extractor,PO-01,Crude Oil,60,120 crude trunk into two Mk.1 pipe branches
+Dedicated normal oil extractor,PO-02,Crude Oil,60,Second crude branch
+PO-01,Fuel buffer,Fuel,40,Merge two fuel outlets into 400 m³ buffer
+PO-02,Fuel buffer,Fuel,40,Second fuel outlet
+PO-01,Resin sink,Polymer Resin,30,Merge onto dedicated Mk.2 resin belt
+PO-02,Resin sink,Polymer Resin,30,Same resin belt to dedicated powered sink
+Fuel buffer,PO-03,Fuel,20,Common 80 m³/min manifold inlet and tile stitches
+Fuel buffer,PO-04,Fuel,20,Installed generator manifold
+Fuel buffer,PO-05,Fuel,20,Installed generator manifold
+Fuel buffer,PO-06,Fuel,20,Installed generator manifold

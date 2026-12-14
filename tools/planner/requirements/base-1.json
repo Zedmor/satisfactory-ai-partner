@@ -1,0 +1,12 @@
+{ "name": "Base-1 Grass Fields (tier 6, 2 HMF/min)", "tier": 6,
+  "region": { "center": [-419, 2069], "radiusM": 1500 },
+  "hub": "auto",
+  "targets": [ { "item": "Heavy Modular Frame", "rate": 2 }, { "item": "Reinforced Iron Plate", "rate": 10 } ],
+  "factories": [
+    { "id": "F-HMF", "item": "Heavy Modular Frame", "buy": ["Modular Frame", "Steel Pipe", "Encased Industrial Beam"] },
+    { "id": "F-MF", "item": "Modular Frame", "buy": ["Reinforced Iron Plate"] },
+    { "id": "F-RIP", "item": "Reinforced Iron Plate" },
+    { "id": "F-PIPE", "item": "Steel Pipe" },
+    { "id": "F-EIB", "item": "Encased Industrial Beam" } ],
+  "power": { "generator": "auto", "site": "auto", "marginPct": 15 },
+  "topology": "hub", "minerClock": 1.0, "rateStep": 0.25 }

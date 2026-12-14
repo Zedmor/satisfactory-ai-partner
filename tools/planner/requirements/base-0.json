@@ -1,0 +1,6 @@
+{ "name": "Base-0 Grass Fields (tier 3)", "tier": 3,
+  "region": { "center": [-419, 2069], "radiusM": 1200 },
+  "hub": "auto",
+  "targets": [ { "item": "Reinforced Iron Plate", "rate": 5 }, { "item": "Modular Frame", "rate": 2 }, { "item": "Concrete", "rate": 30 }, { "item": "Steel Beam", "rate": 15 } ],
+  "power": { "generator": "auto", "marginPct": 15 },
+  "topology": "hub", "minerClock": 1.0 }

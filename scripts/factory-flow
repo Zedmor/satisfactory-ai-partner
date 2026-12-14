@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Read the same live supply-chain snapshot as the Grafana panel."""
+
+import argparse
+import json
+import time
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+DASHBOARD = ROOT / "infra/factory-dashboards/partner-chain.json"
+
+
+def snapshot():
+    dashboard = json.loads(DASHBOARD.read_text())
+    target = dashboard["panels"][0]["targets"][0]
+    # Fixed session and query. All operator filters are applied locally.
+    target["rawSql"] = target["rawSql"].replace("${session:sqlstring}", "'test'")
+    payload = {"queries": [target], "from": "now-30m", "to": "now"}
+    req = Request(
+        "http://localhost:3030/api/ds/query",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urlopen(req, timeout=8) as response:
+        result = json.load(response)["results"]["A"]
+    if result.get("error") or not result.get("frames"):
+        raise SystemExit("Supply chain query unavailable")
+    rows = result["frames"][0]["data"]["values"]
+    if not rows or not rows[0]:
+        raise SystemExit("No live factory snapshot")
+    report = json.loads(rows[0][0])
+    if not report.get("lines") or not -5 <= time.time() - report["at"] <= 100:
+        raise SystemExit("No current supply-chain sample")
+    return report
+
+
+def report(data, query):
+    lines = data["lines"]
+    print(
+        time.strftime("%Y-%m-%d %H:%M:%S %Z", time.localtime(data["at"])),
+        "PAUSED" if data["paused"] else "live",
+        len(lines),
+        "lines",
+        sum(x["active"] for x in lines),
+        "active of",
+        sum(x["units"] for x in lines),
+    )
+    print(
+        "  ·  ".join(
+            f"{x['item']} {x['delivered']}/{x['goal']}" for x in data["elevator"]
+        )
+    )
+    selected = [
+        x
+        for x in lines
+        if query in ("", "*")
+        or query.casefold()
+        in (x["site"].casefold(), x["stage"].casefold(), x["item"].casefold())
+    ]
+    if not selected:
+        raise SystemExit("No such site, stage or product")
+    if query and query != "*":
+        suppliers = {i for x in selected for i in x["inputs"]}
+        products = {x["item"] for x in selected}
+        selected += [
+            x
+            for x in lines
+            if x not in selected
+            and (
+                x["item"] in suppliers
+                or suppliers.intersection(x["secondary"])
+                or products.intersection(x["inputs"])
+            )
+        ]
+    print("Site · output   current / capacity   mean (30m)   active / units   reasons")
+    for x in sorted(selected, key=lambda x: (x["site"], x["item"])):
+        stops = x["blocked"]
+        issues = set(stops).intersection({"Tripped", "No power", "No recipe"})
+        recent = x.get("recent", 0)
+        persistent = (
+            recent >= 3 and 2 * x.get("waits", 0) >= recent and stops.get("Input")
+        )
+        if not query and not (
+            issues or persistent or x["site"] in {"E1", "ACU", "R1", "R2", "P1", "W1"}
+        ):
+            continue
+        mean = x.get("mean")
+        avg = "—" if mean is None else f"{mean:.2f}"
+        reasons = " ".join(f"{v}×{k}" for k, v in stops.items())
+        missing = ", ".join(x["missing"])
+        print(
+            f"{x['site']} · {x['item']}  {x['actual']:g}/{x['capacity']:g} {x['unit']}  {avg}  "
+            f"{x['active']}/{x['units']}  {reasons} {missing}",
+            "persistent" if persistent else "",
+        )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "query",
+        nargs="?",
+        default="",
+        help="site, stage or output with adjacent lines, or * for all",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="full panel snapshot including recent trends",
+    )
+    args = parser.parse_args()
+    data = snapshot()
+    if args.json:
+        print(json.dumps(data, ensure_ascii=False))
+    else:
+        report(data, args.query)

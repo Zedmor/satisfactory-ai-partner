@@ -1,0 +1,191 @@
+"""Browser proof against a local preview or the public HTTPS distribution."""
+
+import hashlib
+import sys
+from urllib.parse import urlparse
+from xml.etree import ElementTree as ET
+
+from playwright.sync_api import sync_playwright
+
+from cloud import STATE
+
+
+def check(url):
+    origin = url.rstrip("/")
+    errors = []
+    with sync_playwright() as api:
+        browser = api.chromium.launch(args=["--enable-unsafe-swiftshader"])
+        p = browser.new_page(viewport={"width": 1400, "height": 975})
+        p.on("pageerror", lambda e: errors.append(str(e)))
+        p.on(
+            "response",
+            lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None,
+        )
+        p.on(
+            "request",
+            lambda r: (
+                errors.append("External request")
+                if urlparse(r.url).scheme in ("http", "https")
+                and not r.url.startswith(origin + "/")
+                else None
+            ),
+        )
+        p.set_default_timeout(14000)
+        p.goto(origin + "/")
+        p.wait_for_selector("article")
+        assert p.locator('link[rel="alternate"]').get_attribute("href") == "feed.xml"
+        assert p.locator('#updates a[href="feed.xml"]').is_visible()
+        if origin.startswith("https:"):
+            assert (
+                p.locator('link[rel="canonical"]').get_attribute("href") == origin + "/"
+            )
+            assert (
+                p.locator('meta[property="og:url"]').get_attribute("content")
+                == origin + "/"
+            )
+            preview = p.locator('meta[property="og:image"]').get_attribute("content")
+            assert preview.startswith(origin + "/images/") and p.request.get(preview).ok
+        feed = p.request.get(origin + "/feed.xml")
+        assert feed.ok
+        stories = ET.fromstring(feed.body()).findall("channel/item")
+        assert len(stories) == int(p.locator("#count").inner_text().split()[0])
+        assert len({s.findtext("guid") for s in stories}) == len(stories)
+        for item in stories:
+            assert '<img src="https://' in item.findtext("description")
+            assert "map.html?" in item.findtext("description"), item.findtext("title")
+            if origin.startswith("https:"):
+                assert item.findtext("link").startswith(
+                    (origin + "/#queue/", origin + "/#saves/")
+                )
+                assert origin + "/images/" in item.findtext("description")
+        print("Illustrated updates", len(stories))
+        p.screenshot(path=STATE / "desktop.jpg")
+        p.locator(".slide-next").first.click()
+        p.locator(".slide-previous").first.click()
+        p.get_by_role("button", name="Saves", exact=True).click()
+        p.locator("article h3 a").first.click()
+        p.wait_for_selector(".checkpoint")
+        checkpoints = p.evaluate(
+            "JSON.parse(document.querySelector('#snapshot').textContent).saves"
+        )
+        links = p.locator("a[download]")
+        assert links.count() == len(checkpoints) > 0
+        for link in links.all():
+            path = link.get_attribute("href")
+            obj = next(
+                c for c in checkpoints if path == f"saves/{c['id']}-{c['sha'][:12]}.sav"
+            )
+            res = p.request.get(origin + "/" + path)
+            assert res.ok and hashlib.sha256(res.body()).hexdigest() == obj["sha"]
+            if origin.startswith("https:"):
+                assert res.headers.get("content-disposition", "").startswith(
+                    "attachment;"
+                )
+        print("Verified save downloads", len(checkpoints), flush=True)
+        p.locator('nav a[href="#how"]').click()
+        p.wait_for_selector(".chapter")
+        assert p.locator(".chapter").count() == 5
+        assert p.locator(".chapter img").evaluate_all(
+            "images=>images.every(i=>!i.src.includes('undefined'))"
+        )
+        p.locator('nav a[href="#news"]').click()
+        p.get_by_role("button", name="Completed", exact=True).click()
+        while p.locator("#more").is_visible():
+            p.locator("#more").click()
+        assert p.locator("article").count() == p.locator("article img").count()
+        assert (
+            p.locator('article:has(a.location[href^="map.html?"])').count()
+            == p.locator("article").count()
+        )
+        for site, view in (
+            ("grid8", "coal8"),
+            ("leading", "hub"),
+            ("power", "utility"),
+            ("factory", "base"),
+        ):
+            p.get_by_label("Build site").select_option(site)
+            assert p.locator(f'article a[href="map.html?view={view}"]').count()
+        p.get_by_label("Build site").select_option("l2")
+        assert p.locator("article").count() > 0
+        assert (
+            p.locator('article a[href="map.html?plan=l2"]').count()
+            == p.locator("article").count()
+        )
+        p.get_by_label("Search build updates").fill("l2-trial")
+        assert p.locator("article").count() == 1
+        p.get_by_label("Search build updates").fill("")
+        p.get_by_label("Build site").select_option("")
+        p.get_by_role("button", name="Discord", exact=True).click()
+        assert p.locator("article").count() > 0
+        p.locator("article button").first.click()
+        assert p.locator("dialog[open]").count() == 1
+        p.keyboard.press("Escape")
+        p.locator("article h3 a").first.click()
+        p.wait_for_selector(".report")
+        for item in stories:
+            link = item.findtext("link")
+            if not link or "Discord" not in [c.text for c in item.findall("category")]:
+                continue
+            path = "#" + link.split("#", 1)[1]
+            p.goto(origin + "/" + path)
+            report = p.locator("#report-" + path.rsplit("/", 1)[1])
+            report.wait_for()
+            assert report.locator("h2").text_content() == item.findtext("title")
+            if item.findtext("description").count("<img ") > 1:
+                buttons = report.locator(".plates button")
+                assert buttons.count() == item.findtext("description").count("<img ")
+                for button in buttons.all():
+                    button.click()
+                    p.wait_for_function(
+                        "document.querySelector('dialog[open] img')?.naturalWidth>0"
+                    )
+                    p.keyboard.press("Escape")
+                break
+        p.locator('nav a[href="#operations"]').click()
+        p.wait_for_selector("#op-history-plot svg")
+        p.locator("[data-order]").last.click()
+        p.screenshot(path=STATE / "operation-feature.jpg")
+        p.locator("#gaps").click()
+        p.locator("#gaps").click()
+        p.locator("input").fill("Nuclear Pasta")
+        p.locator("summary").first.click()
+        p.screenshot(path=STATE / "ops.jpg")
+        p.locator('nav a[href="#stock"]').click()
+        p.wait_for_selector(".shelves")
+        p.screenshot(path=STATE / "warehouse.jpg")
+        p.locator(".tour .slide-next").click()
+        p.locator(".shelves button").first.click()
+        assert p.locator("input").input_value()
+        p.locator("input").fill("Plastic")
+        p.wait_for_selector("a.bay")
+        p.locator('nav a[href="#queue"]').click()
+        p.wait_for_selector(".order")
+        p.locator("input").fill("w1-feed")
+        p.locator(".order").first.click()
+        p.wait_for_selector(".gallery")
+        p.set_viewport_size({"width": 390, "height": 844})
+        for view in ("queue", "saves", "how", "operations", "stock", "news"):
+            p.locator('nav a[href="#' + view + '"]').click()
+            p.wait_for_timeout(200)
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), view
+        p.screenshot(path=STATE / "mobile.jpg")
+        p.set_viewport_size({"width": 1280, "height": 800})
+        p.goto(origin + "/map.html?plan=c8-accelerator&ppkg=F-C8")
+        try:
+            p.wait_for_selector("[data-pplan]", timeout=45000)
+            p.wait_for_selector('[data-ppkgfly="F-C8"]', timeout=20000)
+            assert p.locator("a:has(img)").count() > 0
+            p.wait_for_timeout(1500)
+            p.screenshot(path=STATE / "map.jpg")
+            p.locator("[data-tab=inv]").click()
+            p.locator("[data-tab=prod]").click()
+            p.locator("[data-tab=plans]").click()
+            print("3D plans", p.locator("[data-pplan]").count())
+        finally:
+            print("Browser errors", errors[:6], flush=True)
+        assert not errors
+        browser.close()
+
+
+if __name__ == "__main__":
+    check(sys.argv[1])

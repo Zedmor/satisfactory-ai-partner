@@ -1,0 +1,37 @@
+{
+ "project": "HMF-2",
+ "target": "Heavy Modular Frame",
+ "ratePerMin": 2,
+ "designer": "mk3",
+ "site": "Flat site. Raw ore (iron, coal, limestone) arrives by belt at the south wall. Finished frames leave at ground level on the south wall to a train station.",
+ "must": [
+  "Follow an industrial bottom-up flow: raw intake and hot works at grade, every intermediate moves up, no backflow",
+  "Every machine reachable on foot from the stair (walkable floors, overhead belts)",
+  "Each tile blueprint fits the Mk3 Blueprint Designer (48 m cube)"
+ ],
+ "prefer": [
+  "Compact footprint and few tile couplings to stitch",
+  "Balanced floors (similar machine counts and power per floor)",
+  "Room on each floor for future expansion",
+  "A building that reads as a real multi-storey plant"
+ ],
+ "avoid": [
+  "More than 5 floors",
+  "Rows longer than the building can hold"
+ ],
+ "alternates": "none",
+ "cells": [
+  1,
+  2
+ ],
+ "moduleSizes": [
+  0,
+  4
+ ],
+ "archetypes": [
+  "hall",
+  "modular"
+ ],
+ "optimizerEvals": 4000,
+ "floors": "3-5"
+}

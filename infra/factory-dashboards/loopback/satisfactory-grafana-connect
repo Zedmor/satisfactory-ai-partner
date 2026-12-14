@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+address=$(docker inspect --format '{{(index .NetworkSettings.Networks "satisfactory-monitoring_default").IPAddress}}' satisfactory-monitoring-grafana-1)
+test -n "$address"
+exec /usr/bin/nc -N "$address" 3000

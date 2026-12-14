@@ -1,0 +1,21 @@
+{
+  "name": "C4 · North steel pipe hall",
+  "mam": "none",
+  "alternates": "none",
+  "hub": "none",
+  "unlocks": "save",
+  "region": {"center": [608, -1112], "radiusM": 360},
+  "power": {
+    "source": "grid", "tieIn": [595.8, -1072.8, 125],
+    "spareMW": 40, "marginPct": 25,
+    "note": "Grid 8 pole 2146767063 had one spare terminal. Hold start until peak load and actual water reserve are checked. Allow 40 MW for this branch."
+  },
+  "targets": [{"item": "Steel Pipe", "rate": 60}],
+  "factories": [{
+    "id": "F-C4", "item": "Steel Pipe", "layout": "block", "fieldYaw": 0,
+    "at": [608, -1112, 128],
+    "inputs": {"Steel Ingot": {"supply": "external", "rate": 90, "stock": 0,
+      "note": "Four foundries at Y -1003, X 588–618. Draw only from backed-up outputs and preserve existing lines. Verify replenishment under load. Priority goes to the original heavy frame manufacturer then stators and HM-1."}},
+    "beltUpgrades": {"Mk1": "Mk4", "Mk2": "Mk4"}
+  }]
+}

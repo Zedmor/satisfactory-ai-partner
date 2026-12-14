@@ -1,0 +1,65 @@
+Work center,Recipe or extraction,Unit per minute,Campaign rate,Equipment,Per machine at 100%,Dedicated machines at or below 100%,Clock % each if dedicated,Configured live machines,Live capacity/min,Live output/min (snapshot),Minimum extra machines if live capacity reserved,Inputs/min at campaign rate,Co-products/min,Recipe unlocked
+01 Extraction,Bauxite,items,60.55,Mk.2 miner (normal),120,1,50.4583,0,0,0,1,,,
+01 Extraction,Caterium Ore,items,68.4,Mk.2 miner (normal),120,1,57,1,120,112.9412,0,,,
+01 Extraction,Coal,items,227.9,Mk.2 miner (pure),240,1,94.9583,5,960,343.0588,0,,,
+01 Extraction,Copper Ore,items,461.5333,Mk.2 miner (pure),240,2,96.1528,1,240,146.8235,1,,,
+01 Extraction,Crude Oil,m³,313.9125,Oil extractor (normal),120,3,87.1979,1,240,178.8235,1,,,
+01 Extraction,Iron Ore,items,505.3125,Mk.2 miner (pure),240,3,70.1823,3,720,250.3529,0,,,
+01 Extraction,Limestone,items,121.5,Mk.2 miner (normal),120,2,50.625,1,120,107.2941,1,,,
+01 Extraction,Nitrogen Gas,m³,52.5,Well extractor (pure) + pressurizer,120,1,43.75,0,0,0,1,,,
+01 Extraction,Raw Quartz,items,40.775,Mk.2 miner (impure),60,1,67.9583,0,0,0,1,,,
+01 Extraction,Water,m³,69.3,Water extractor,120,1,57.75,10,1200,1021.647,0,,,
+02 Metals & frames,Caterium Ingot,items,22.8,Smelter,15,2,76,3,45,35.7647,0,68.4 Caterium Ore,,True
+02 Metals & frames,Concrete,items,40.5,Constructor,15,3,90,5,75,52.5294,0,121.5 Limestone,,True
+02 Metals & frames,Encased Industrial Beam,items,6.75,Assembler,6,2,56.25,3,18,2.5647,0,20.25 Steel Beam + 40.5 Concrete,,True
+02 Metals & frames,Heavy Modular Frame,items,1.35,Manufacturer,2,1,67.5,1,2,2,0,6.75 Modular Frame + 27 Steel Pipe + 6.75 Encased Industrial Beam + 162 Screws,,True
+02 Metals & frames,Iron Ingot,items,307.6875,Smelter,30,11,93.2386,9,270,186,2,307.6875 Iron Ore,,True
+02 Metals & frames,Iron Plate,items,79.125,Constructor,20,4,98.9062,3,60,28.7843,1,118.6875 Iron Ingot,,True
+02 Metals & frames,Iron Rod,items,189,Constructor,15,13,96.9231,13,195,147.5294,0,189 Iron Ingot,,True
+02 Metals & frames,Modular Engine,items,0.625,Manufacturer,1,1,62.5,2,2,0,0,1.25 Motor + 9.375 Rubber + 1.25 Smart Plating,,True
+02 Metals & frames,Modular Frame,items,7.375,Assembler,2,4,92.1875,3,6,4.8392,1,11.0625 Reinforced Iron Plate + 44.25 Iron Rod,,True
+02 Metals & frames,Motor,items,2.25,Assembler,5,1,45,1,5,3.1765,0,4.5 Rotor + 4.5 Stator,,True
+02 Metals & frames,Reinforced Iron Plate,items,13.1875,Assembler,5,3,87.9167,4,20,4.9412,0,79.125 Iron Plate + 158.25 Screws,,True
+02 Metals & frames,Rotor,items,5.75,Assembler,4,2,71.875,3,12,5.7412,0,28.75 Iron Rod + 143.75 Screws,,True
+02 Metals & frames,Screws,items,464,Constructor,40,12,96.6667,11,440,382.4314,1,116 Iron Rod,,True
+02 Metals & frames,Smart Plating,items,1.25,Assembler,2,1,62.5,2,4,0,0,1.25 Reinforced Iron Plate + 1.25 Rotor,,True
+02 Metals & frames,Stator,items,10.25,Assembler,5,3,68.3333,2,10,6.4118,1,30.75 Steel Pipe + 82 Wire,,True
+02 Metals & frames,Steel Beam,items,27.75,Constructor,15,2,92.5,6,90,7.3529,0,111 Steel Ingot,,True
+02 Metals & frames,Steel Ingot,items,197.625,Foundry,45,5,87.8333,9,405,64.2353,0,197.625 Iron Ore + 197.625 Coal,,True
+02 Metals & frames,Steel Pipe,items,57.75,Constructor,20,3,96.25,2,40,22.5882,1,86.625 Steel Ingot,,True
+02 Metals & frames,Versatile Framework,items,1.25,Assembler,5,1,25,2,10,0,0,0.625 Modular Frame + 7.5 Steel Beam,,True
+03 Coastal polymers,Plastic,items,190.4,Refinery,20,10,95.2,5,100,100,5,285.6 Crude Oil,95.2 Heavy Oil Residue,True
+03 Coastal polymers,Residual Fuel,m³,76.05,Refinery,40,2,95.0625,1,40,17.8824,1,114.075 Heavy Oil Residue,,True
+03 Coastal polymers,Rubber,items,18.875,Refinery,20,1,94.375,1,20,20,0,28.3125 Crude Oil,18.875 Heavy Oil Residue,True
+04 Copper & electronics,AI Limiter,items,1.5,Assembler,5,1,30,3,15,5.8824,0,7.5 Copper Sheet + 30 Quickwire,,True
+04 Copper & electronics,Adaptive Control Unit,items,1,Manufacturer,1,1,100,1,1,0,0,5 Automated Wiring + 5 Circuit Board + 1 Heavy Modular Frame + 2 Computer,,True
+04 Copper & electronics,Automated Wiring,items,5,Assembler,2.5,2,100,1,2.5,0,1,5 Stator + 100 Cable,,True
+04 Copper & electronics,Cable,items,157.5,Constructor,30,6,87.5,4,120,22.4706,2,315 Wire,,True
+04 Copper & electronics,Circuit Board,items,25.3,Assembler,7.5,4,84.3333,2,15,5.6471,2,50.6 Copper Sheet + 101.2 Plastic,,True
+04 Copper & electronics,Computer,items,4.7,Manufacturer,2.5,2,94,1,2.5,2.5,1,18.8 Circuit Board + 37.6 Cable + 75.2 Plastic,,True
+04 Copper & electronics,Copper Ingot,items,461.5333,Smelter,30,16,96.1528,9,270,145.4118,7,461.5333 Copper Ore,,True
+04 Copper & electronics,Copper Sheet,items,68.6,Constructor,10,7,98,6,60,50.5098,1,137.2 Copper Ingot,,True
+04 Copper & electronics,Crystal Oscillator,items,0.35,Manufacturer,1,1,35,0,0,0,1,6.3 Quartz Crystal + 4.9 Cable + 0.875 Reinforced Iron Plate,,False
+04 Copper & electronics,Electromagnetic Control Rod,items,0.5,Assembler,4,1,12.5,0,0,0,1,0.75 Stator + 0.5 AI Limiter,,False
+04 Copper & electronics,High-Speed Connector,items,1.5,Manufacturer,3.75,1,40,1,3.75,0,0,84 Quickwire + 15 Cable + 1.5 Circuit Board,,True
+04 Copper & electronics,Quickwire,items,114,Constructor,60,2,95,3,180,180,0,22.8 Caterium Ingot,,True
+04 Copper & electronics,Radio Control Unit,items,0.7,Manufacturer,2.5,1,28,0,0,0,1,11.2 Aluminum Casing + 0.35 Crystal Oscillator + 0.7 Computer,,False
+04 Copper & electronics,Supercomputer,items,0.5,Manufacturer,1.875,1,26.6667,1,1.875,0,0,2 Computer + 1 AI Limiter + 1.5 High-Speed Connector + 14 Plastic,,True
+04 Copper & electronics,Wire,items,397,Constructor,30,14,94.5238,5,150,90,9,198.5 Copper Ingot,,True
+05 Aluminum & cooling,Alclad Aluminum Sheet,items,17.5,Assembler,30,1,58.3333,0,0,0,1,17.5 Aluminum Ingot + 5.8333 Copper Ingot,,False
+05 Aluminum & cooling,Alumina Solution,m³,60.55,Refinery,120,1,50.4583,0,0,0,1,60.55 Bauxite + 90.825 Water,25.2292 Silica,False
+05 Aluminum & cooling,Aluminum Casing,items,28.7,Constructor,60,1,47.8333,0,0,0,1,43.05 Aluminum Ingot,,False
+05 Aluminum & cooling,Aluminum Ingot,items,60.55,Foundry,60,2,50.4583,0,0,0,2,90.825 Aluminum Scrap + 75.6875 Silica,,False
+05 Aluminum & cooling,Aluminum Scrap,items,90.825,Refinery,360,1,25.2292,0,0,0,1,60.55 Alumina Solution + 30.275 Coal,30.275 Water,False
+05 Aluminum & cooling,Cooling System,items,1.75,Blender,6,1,29.1667,0,0,0,1,3.5 Heat Sink + 3.5 Rubber + 8.75 Water + 43.75 Nitrogen Gas,,False
+05 Aluminum & cooling,Fused Modular Frame,items,0.35,Blender,1.5,1,23.3333,0,0,0,1,0.35 Heavy Modular Frame + 17.5 Aluminum Casing + 8.75 Nitrogen Gas,,False
+05 Aluminum & cooling,Heat Sink,items,3.5,Assembler,7.5,1,46.6667,0,0,0,1,17.5 Alclad Aluminum Sheet + 10.5 Copper Sheet,,False
+05 Aluminum & cooling,Quartz Crystal,items,6.3,Constructor,22.5,1,28,0,0,0,1,10.5 Raw Quartz,,False
+05 Aluminum & cooling,Silica,items,50.4583,Constructor,37.5,2,67.2778,0,0,0,2,30.275 Raw Quartz,,False
+06 Elevator & pasta,Assembly Director System,items,0.5,Assembler,0.75,1,66.6667,0,0,0,1,1 Adaptive Control Unit + 0.5 Supercomputer,,False
+06 Elevator & pasta,Copper Powder,items,20,Constructor,50,1,40,0,0,0,1,120 Copper Ingot,,False
+06 Elevator & pasta,Magnetic Field Generator,items,0.5,Assembler,1,1,50,0,0,0,1,1.25 Versatile Framework + 0.5 Electromagnetic Control Rod,,False
+06 Elevator & pasta,Nuclear Pasta,items,0.1,Particle Accelerator,0.5,1,20,0,0,0,1,20 Copper Powder + 0.1 Pressure Conversion Cube,,False
+06 Elevator & pasta,Pressure Conversion Cube,items,0.1,Assembler,1,1,10,0,0,0,1,0.1 Fused Modular Frame + 0.2 Radio Control Unit,,False
+06 Elevator & pasta,Thermal Propulsion Rocket,items,0.25,Manufacturer,1,1,25,0,0,0,1,0.625 Modular Engine + 0.25 Turbo Motor + 0.75 Cooling System + 0.25 Fused Modular Frame,,False
+06 Elevator & pasta,Turbo Motor,items,0.25,Manufacturer,1.875,1,13.3333,0,0,0,1,1 Cooling System + 0.5 Radio Control Unit + 1 Motor + 6 Rubber,,False

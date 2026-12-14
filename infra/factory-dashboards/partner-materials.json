@@ -1,0 +1,988 @@
+{
+  "uid": "partner-materials",
+  "title": "Material balance & shortages",
+  "description": "Factory-wide FRM rates estimated from machine productivity. Shortfall rankings compare the uncovered share of demand. Only materials reported by FRM appear. Storage draws, transport limits and stockout times are outside this model.",
+  "tags": [
+    "factory-operations",
+    "mrp"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-48h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "graphTooltip": 1,
+  "links": [
+    {
+      "type": "link",
+      "title": "Factory supply chain",
+      "url": "/d/partner-chain/factory-supply-chain",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": false,
+      "targetBlank": false
+    },
+    {
+      "type": "dashboards",
+      "asDropdown": true,
+      "tags": [
+        "factory-operations"
+      ],
+      "title": "Factory dashboards",
+      "includeVars": false,
+      "keepTime": true
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "source",
+        "label": "Source",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "label_values(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\"},url)",
+        "query": {
+          "query": "label_values(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\"},url)",
+          "refId": "StandardVariableQuery"
+        },
+        "refresh": 1,
+        "options": [],
+        "current": {
+          "text": "http://host.docker.internal:8080",
+          "value": "http://host.docker.internal:8080"
+        },
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "sort": 1,
+        "regex": "",
+        "description": "Live FRM source for this factory."
+      },
+      {
+        "name": "session",
+        "label": "Factory",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "label_values(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name!=\"\"},session_name)",
+        "query": {
+          "query": "label_values(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name!=\"\"},session_name)",
+          "refId": "StandardVariableQuery"
+        },
+        "refresh": 1,
+        "options": [],
+        "current": {
+          "text": "test",
+          "value": "test"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "multi": false,
+        "sort": 1,
+        "regex": "",
+        "description": "One save on the live source."
+      },
+      {
+        "name": "material",
+        "label": "Trace material",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "label_values(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"},item_name)",
+        "query": {
+          "query": "label_values(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"},item_name)",
+          "refId": "StandardVariableQuery"
+        },
+        "refresh": 1,
+        "options": [],
+        "current": {
+          "text": "Circuit Board",
+          "value": "Circuit Board"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "multi": false,
+        "sort": 1,
+        "regex": "",
+        "description": "Selects the flow history and one-hour estimate."
+      },
+      {
+        "name": "quantity_unit",
+        "label": "Quantity unit",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "query_result(label_replace(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=\"$material\",item_name=~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}, \"unit\", \"m³\", \"\", \"\") or label_replace(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=\"$material\",item_name!~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}, \"unit\", \"items\", \"\", \"\"))",
+        "query": {
+          "query": "query_result(label_replace(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=\"$material\",item_name=~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}, \"unit\", \"m³\", \"\", \"\") or label_replace(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=\"$material\",item_name!~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}, \"unit\", \"items\", \"\", \"\"))",
+          "refId": "StandardVariableQuery"
+        },
+        "refresh": 1,
+        "options": [],
+        "current": {
+          "text": "items",
+          "value": "items"
+        },
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "sort": 1,
+        "regex": "/unit=\"([^\"]+)\"/",
+        "description": "Base-game unit for the selected live material."
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Materials reported",
+      "description": "Distinct material flow series with samples in the last five minutes.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "count(avg by (item_name) (avg_over_time(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"}[5m])))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Demand shortfalls",
+      "description": "Materials with five-minute supply more than 1% below consumption. Small oscillations are excluded.",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "sum((1 - avg by (item_name) (avg_over_time(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"}[5m])) / (avg by (item_name) (avg_over_time(items_consumed_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"}[5m])) > 0)) > bool 0.01) or (0 * count(avg by (item_name) (avg_over_time(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"}[5m]))))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Capacity shortfalls",
+      "description": "Materials whose configured production capacity is more than 1% below full configured demand.",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "sum((1 - max by (item_name) (item_production_capacity_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"}) / (max by (item_name) (item_consumption_capacity_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"}) > 0)) > bool 0.01) or (0 * count(max by (item_name) (item_production_capacity_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"})))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "purple",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 4,
+      "type": "barchart",
+      "title": "Demand uncovered · last 5 min",
+      "description": "Largest share of current consumption left uncovered by production. Five-minute averages; only gaps above 1% appear. Empty means no qualifying shortfall.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "sort_desc(topk(8, (1 - avg by (item_name) (avg_over_time(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"}[5m])) / (avg by (item_name) (avg_over_time(items_consumed_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"}[5m])) > 0)) > 0.01))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 0,
+          "min": 0,
+          "max": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "xField": "Material",
+        "showValue": "always",
+        "barWidth": 0.7,
+        "groupWidth": 0.84,
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "item_name": "Material",
+              "Value": "Uncovered"
+            },
+            "indexByName": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "barchart",
+      "title": "Demand uncovered · at full load",
+      "description": "Largest share of configured demand that installed production capacity cannot cover. Includes idle consumers. Only gaps above 1% appear.",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "sort_desc(topk(8, (1 - max by (item_name) (item_production_capacity_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"}) / (max by (item_name) (item_consumption_capacity_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\"}) > 0)) > 0.01))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 0,
+          "min": 0,
+          "max": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "xField": "Material",
+        "showValue": "always",
+        "barWidth": 0.7,
+        "groupWidth": 0.84,
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "item_name": "Material",
+              "Value": "Uncovered"
+            },
+            "indexByName": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Solid material balances · items/min",
+      "description": "Five-minute average rates. Lowest net first. Negative net means consumption exceeds production. Form grouping uses base-game material names.",
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "avg by (item_name) (avg_over_time(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name!~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}[5m]))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "avg by (item_name) (avg_over_time(items_consumed_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name!~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}[5m]))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "table",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "avg by (item_name) (avg_over_time(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name!~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}[5m])) - avg by (item_name) (avg_over_time(items_consumed_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name!~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}[5m]))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "table",
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "minWidth": 68
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Material"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Net"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "orange",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "item_name": "Material",
+              "Value #A": "Supply",
+              "Value #B": "Demand",
+              "Value #C": "Net"
+            },
+            "indexByName": {
+              "item_name": 0,
+              "Value #A": 1,
+              "Value #B": 2,
+              "Value #C": 3,
+              "Time": 4
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Net",
+                "desc": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Fluid balances · m³/min",
+      "description": "Five-minute average rates. Lowest net first. Negative net means consumption exceeds production. Form grouping uses base-game material names.",
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "avg by (item_name) (avg_over_time(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}[5m]))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "avg by (item_name) (avg_over_time(items_consumed_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}[5m]))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "table",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "avg by (item_name) (avg_over_time(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}[5m])) - avg by (item_name) (avg_over_time(items_consumed_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=~\"Alumina Solution|Crude Oil|Dark Matter Residue|Dissolved Silica|Excited Photonic Matter|Fuel|Heavy Oil Residue|Ionized Fuel|Liquid Biofuel|Nitric Acid|Nitrogen Gas|Rocket Fuel|Sulfuric Acid|Turbofuel|Water\"}[5m]))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "table",
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "minWidth": 68
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Material"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Net"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "orange",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "item_name": "Material",
+              "Value #A": "Supply",
+              "Value #B": "Demand",
+              "Value #C": "Net"
+            },
+            "indexByName": {
+              "item_name": 0,
+              "Value #A": 1,
+              "Value #B": 2,
+              "Value #C": 3,
+              "Time": 4
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Net",
+                "desc": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "$material · flow ($quantity_unit/min)",
+      "description": "Reported per-minute gauges across the selected time range. Solids use items/min and fluids use m³/min.",
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 16,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "max by (item_name) (items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=\"$material\"})",
+          "legendFormat": "Supply",
+          "range": true,
+          "instant": false,
+          "format": "time_series",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "max by (item_name) (items_consumed_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=\"$material\"})",
+          "legendFormat": "Demand",
+          "range": true,
+          "instant": false,
+          "format": "time_series",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:/min",
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 5,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisCenteredZero": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Supply"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Demand"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "$material · 1 h net ($quantity_unit)",
+      "description": "Five-minute mean supply minus demand, multiplied by 60 minutes. Positive values indicate surplus. Quantity is in items for solids or m³ for fluids. Assumes steady flow and excludes stock on hand.",
+      "gridPos": {
+        "x": 16,
+        "y": 22,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "(avg by (item_name) (avg_over_time(items_produced_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=\"$material\"}[5m])) - avg by (item_name) (avg_over_time(items_consumed_per_min{url!=\"\",url!~\".*fakeserver.*\",url=\"$source\",session_name=\"$session\",session_name!=\"\",item_name=\"$material\"}[5m]))) * 60",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    }
+  ]
+}

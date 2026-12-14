@@ -1,0 +1,149 @@
+{
+  "uid": "partner-chain",
+  "title": "Factory supply chain",
+  "description": "Live production by stage and site, recent output, missing inputs and downstream demand.",
+  "tags": [
+    "factory-operations",
+    "hamburg"
+  ],
+  "schemaVersion": 40,
+  "version": 1,
+  "editable": true,
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "graphTooltip": 1,
+  "links": [
+    {
+      "type": "link",
+      "title": "Home",
+      "url": "/d/partner-overview/fleet-overview",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Project performance",
+      "url": "/d/partner-sites/project-performance",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": false,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Central warehouse",
+      "url": "/d/partner-hamburg/central-warehouse",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Warehouse network",
+      "url": "/d/partner-warehouses/warehouse-network",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Item locator",
+      "url": "/d/partner-locator/item-locator",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Jobs",
+      "url": "http://localhost:8650/?v=2#queue",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": false,
+      "targetBlank": false
+    },
+    {
+      "type": "dashboards",
+      "title": "Factory dashboards",
+      "asDropdown": true,
+      "tags": [
+        "factory-operations"
+      ],
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "session",
+        "label": "Session",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "query_result(sort_desc(max by (session_name) (timestamp(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}) or (0 * present_over_time(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}[$__range])))))",
+        "query": {
+          "query": "query_result(sort_desc(max by (session_name) (timestamp(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}) or (0 * present_over_time(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}[$__range])))))",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "regex": "/session_name=\"([^\"]+)\"/",
+        "refresh": 2,
+        "sort": 0,
+        "multi": false,
+        "includeAll": false,
+        "hide": 0,
+        "current": {},
+        "options": [],
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "satisfactory-supplychain-panel",
+      "title": "",
+      "transparent": true,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 29
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH samples AS (\n SELECT sampled_at, report->'chain' AS lines\n FROM public.partner_operations\n WHERE session_name=${session:sqlstring} AND sampled_at > now()-interval '30 minutes'\n AND report ? 'chain' AND NOT (report->>'paused')::boolean\n), history AS (\n SELECT site,item, count(*) AS observations, avg(actual) AS mean,\n count(*) FILTER (WHERE sampled_at>now()-interval '5 min' AND blocked ? 'Input') AS waits,\n count(*) FILTER (WHERE sampled_at>now()-interval '5 min') AS recent,\n jsonb_agg(actual ORDER BY sampled_at) AS trend\n FROM samples CROSS JOIN LATERAL jsonb_to_recordset(lines) l(site text,item text,actual numeric,blocked jsonb)\n GROUP BY site,item\n)\nSELECT jsonb_build_object('at',extract(epoch FROM s.sampled_at),'paused',report->'paused',\n 'elevator', report->'elevator', 'lines', (\n SELECT jsonb_agg(line||coalesce(to_jsonb(h),'{}'::jsonb) ORDER BY line->>'item',line->>'site')\n FROM jsonb_array_elements(report->'chain') line LEFT JOIN history h\n ON h.site=line->>'site' AND h.item=line->>'item'))::text AS snapshot\nFROM public.partner_operations_current s\nWHERE session_name=${session:sqlstring} AND report ? 'chain'"
+        }
+      ],
+      "options": {},
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    }
+  ]
+}

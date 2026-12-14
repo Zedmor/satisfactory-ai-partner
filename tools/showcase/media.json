@@ -1,0 +1,503 @@
+{
+  "/archive/grid8/Circuit-8-water.png": {
+    "sha256": "54379526b313270ac5659b358ad532a2270728956aeeb3ba016a2b272e6cf0f7"
+  },
+  "/field/t1/Propulsion.png": {
+    "sha256": "f1d45c27cab7c8899efa3aead02522a59245e575cc2d6c7c5db70b625b08bf54"
+  },
+  "/field/t1/T1-exterior.png": {
+    "sha256": "43c2c87017be535da9cc7a9a30fb9df60d32afdb29f16e3e91fc3ebff4bd21c4"
+  },
+  "/field/t1/T1-docks.png": {
+    "sha256": "5d3f5d840d8a8930405b4471ba98a1409b235b86fb8ad8abf7308478d1ec11d3"
+  },
+  "/field/t1/T1-belts.png": {
+    "sha256": "57fa5b6453846c7c02ae549cee748ab65bd0b06d76637f86d92d9c51c4ddb75c"
+  },
+  "/field/t1/site-plan.png": {
+    "sha256": "3b49261070121f183a2775f4a16a51964d193b9063ba4e5899d0ef99a2814558"
+  },
+  "/field/t1/ga-L1.png": {
+    "sha256": "4a4cec6aa052d6dcf053131613be0b0f7dd5ba736f5d36453aa0f901501e2ec9"
+  },
+  "/field/t1/model-3d.png": {
+    "sha256": "6c5ee497f43eabb248bc1a5f5065ee8d99e46d9fc0b7a9c8dcb367599534bec9"
+  },
+  "/field/t1/pfd.png": {
+    "sha256": "22f1e12fd59842a5be8d97dbbc0e358f629803318575364c57a4e616d8bc2a4b"
+  },
+  "/field/t2/Propulsion.png": {
+    "sha256": "f1d45c27cab7c8899efa3aead02522a59245e575cc2d6c7c5db70b625b08bf54"
+  },
+  "/field/t2/T2-exterior.png": {
+    "sha256": "64a7dfb028ef7cab4114c6f1330fb880eb432ddaab5cb7e172d99e3b5cec5a5e"
+  },
+  "/field/t2/T2-docks.png": {
+    "sha256": "ec2f1cb147222132e690509331e99e2843278fe7da26436bf60a194fc8a4ac60"
+  },
+  "/field/t2/T2-lines.png": {
+    "sha256": "deabb4572e9692e2c578d61a125008f1ea553e6836a27407ab8bb4eeb4608923"
+  },
+  "/field/t2/site-plan.png": {
+    "sha256": "3b49261070121f183a2775f4a16a51964d193b9063ba4e5899d0ef99a2814558"
+  },
+  "/field/t2/ga-L1.png": {
+    "sha256": "f9886a482b477c21db2f07f5c95781a784fb366f3c71858a765949a8fa6da49c"
+  },
+  "/field/t2/model-3d.png": {
+    "sha256": "b3a61210d0c4b5311b79cb3b162796cd689f1b94aa50673f62ad06c3d05825d2"
+  },
+  "/field/t2/pfd.png": {
+    "sha256": "5f69476d0f62082db82e7b5b22a3166d32ad65929884f4db8b302c5ba9b8a631"
+  },
+  "/field/c5/C5-services.png": {
+    "sha256": "4ea589e3fe14510d12bbcd0cef6bed26ce7ddb3a9421847e301dd1da349042db"
+  },
+  "/field/c5/C5-hall.png": {
+    "sha256": "70c6637fa5a531226806bd71287e4c192b393e1a2b0512a9ee71954d5e249028"
+  },
+  "/field/c5/site-plan.png": {
+    "sha256": "46106487d8cd30f9e55ddf1efb96067c05afd694593fa93f98db32ad28bf815d"
+  },
+  "/field/c5/ga-L1.png": {
+    "sha256": "8cdbcde85f8a415cb31c94a6ae0d8d00c0ffbdf5962dab468c3a94c16485eff0"
+  },
+  "/field/c5/model-3d.png": {
+    "sha256": "eedab06d59e88cc3e6337d085f6f019d8522f874b787b29421689f2de290f0d7"
+  },
+  "/field/c5/pfd.png": {
+    "sha256": "01ef5549671889cfa8101e1da02224575c8619531c1ab390a97717d60afa2fed"
+  },
+  "/field/c6/C6-supply.png": {
+    "sha256": "f03c997134ad4424b6a940820a7774e467581322d73460644a08f668e9a3a3f5"
+  },
+  "/field/c6/C6-dispatch.png": {
+    "sha256": "944b51358eb1896508ce0c54b15b9b9eb538c7aebae76ebd597ba0809b81287f"
+  },
+  "/field/c6/C6-survey.png": {
+    "sha256": "e631f86ea66526caccc78cc04672be8825b40d7031400257f3f5b38a763c8603"
+  },
+  "/field/c6/C6-powder.png": {
+    "sha256": "0f8a6312f78f6114448f30ddda5424720dd8436b5d5a6f56a25be10264f87746"
+  },
+  "/field/c6/C6-mine.png": {
+    "sha256": "242514d58b4276fec085581dfc567cfda3c1a1abcc36ab69a4d3741df0cb3380"
+  },
+  "/field/c6/C6-hall.png": {
+    "sha256": "229a7e1558c2845c0b7b501df3a428401bdcfbec7aaeef7b646cf39eb30e922d"
+  },
+  "/field/c6/site-plan.png": {
+    "sha256": "45575eac3fc20e5087fcff33b6af6b5b712aca71ca7b22882165d3fab724116a"
+  },
+  "/field/c6/ga-L1.png": {
+    "sha256": "c7976cdf1df7049307d10158094a64716e85ac4baa9a35e1b7a439cbe1e9b296"
+  },
+  "/field/c6/model-3d.png": {
+    "sha256": "e78250d6bf1c77a6a6a0ab4c5470088a730fd56ef1fdb6d3f1d232887f041884"
+  },
+  "/field/c6/pfd.png": {
+    "sha256": "2d2d064f0e614b17730c6a662f680238165766803f1f1ace490986c57d34db94"
+  },
+  "/field/c7/C7-field.png": {
+    "sha256": "09c9ce5a8aa7915edc798ee481b035ec01885f28faa0cb259d567cb9053411f3"
+  },
+  "/field/c7/C7-dock.png": {
+    "sha256": "f2a3f821388e5e0c6777f08d7c52e3672a5d9d8e06a99eebe75b3672ae03f649"
+  },
+  "/field/c7/C7-aisle.png": {
+    "sha256": "095dc28503f582de0639a7b18f08150258a8ac505bfff02b9372f8af7e10fab8"
+  },
+  "/field/c7/site-plan.png": {
+    "sha256": "a3e6293b2718b89dc0609af6e8eb9bfc2c2058eba1671049c4a04baf5176e2a1"
+  },
+  "/field/c7/ga-L1.png": {
+    "sha256": "3ab7491f858b1b5088330d721482718a9cacaada17a9225835ef2051771dc161"
+  },
+  "/field/c7/model-3d.png": {
+    "sha256": "d7a00c507034394831052ed85385c2b1d5a3350cf83e977307dea018f24bb973"
+  },
+  "/field/c7/pfd.png": {
+    "sha256": "15de146b799fc24cc7b8ec90e4b620ad0aa315f982b806fc1a643e668c8b58e3"
+  },
+  "/field/n3/N3-operating.png": {
+    "sha256": "c27bd6e7a19db7f7f4bcd2acd6a11939656befc0f481c43a4093ba50dd26cb4e"
+  },
+  "/field/n3/N3-startup.png": {
+    "sha256": "ff755c2e1343c489499817b38c4effbcd1bbf9d5b5b1eed069abd09eb452c310"
+  },
+  "/field/n3/N3-survey.png": {
+    "sha256": "33dccdccba5d19c4ce8672dfae8cd83b670d027253ee13483b901866957a9fa4"
+  },
+  "/field/n3/N3-running.png": {
+    "sha256": "b1d9fdb6f75c07c0dcb8413cc485ee07264b42c79618465c7208236fa3b4ccdf"
+  },
+  "/field/n3/N3-blender.png": {
+    "sha256": "ef6c10b1abe0ce7c4a566de2c604137ab7794d8816b76140eebd288dbd370fc6"
+  },
+  "/field/n3/N3-access.png": {
+    "sha256": "6401aae1040e8f8c20153b4591b6d45b06b9f4a2bf701703d6b0de9458fa3eb4"
+  },
+  "/field/n3/N3-flow.png": {
+    "sha256": "597c63747daa3781b9dab1e773826249e4821984975f6e032c52b410199ee681"
+  },
+  "/field/n3/N3-duty.png": {
+    "sha256": "19845adf17a2b345b8bec5523a8b756dbec3e6806c5792f11604323bec5ee233"
+  },
+  "/field/n3/ga-L1.png": {
+    "sha256": "3f9ea43569fd4e323abed81793bcb69bfc0d2b4a308add05fa30e3d6602dc6a1"
+  },
+  "/field/n3/model-3d.png": {
+    "sha256": "54bef865765c1714c223ec45a6ee625e13ed7b4bdb535664a3261dac91b1de14"
+  },
+  "/field/n3/pfd.png": {
+    "sha256": "3e970b65b538d81d1695dc2b2dfaba014e254c881a8128add614b6a67801e54c"
+  },
+  "/field/leading/leading-receipt.png": {
+    "sha256": "c1e6a92c964aca9fb22167562fe0fed814a01391c7b15349c3ed84bbd7083578"
+  },
+  "/field/propulsion/engines.png": {
+    "sha256": "eb212c777c25a7922a01535448ac274edae6ee1c2e158cae1bad1f64379f05fd"
+  },
+  "/field/hazmat/P1-protection.png": {
+    "sha256": "8652a6cbc3be638420141f26bfcce7a079b852c527f1d460b8cfa047bb821211"
+  },
+  "/field/g5/G5.png": {
+    "sha256": "510b0d8526d486119072d7ae282527e040b79f0f164a8f7212b5baf865b58a69"
+  },
+  "/field/g5/g5-results.png": {
+    "sha256": "5ea95ebe66baccbdecef49b188cd9edc918373847688d3650fd5242d77632e6d"
+  },
+  "/field/n2/N2.png": {
+    "sha256": "9e7ca77f6d046e77dad2f32cdfb4d1d46db20892b507166707d5d01d3c1b6bd2"
+  },
+  "/field/n2/n2-results.png": {
+    "sha256": "76696892e513d8afb96d5ccac8ae8558cafa2f3011bc0959caff62e3fc38e575"
+  },
+  "/field/n2/ga-L1.png": {
+    "sha256": "126f3ee0e8bbd687773d1042b819085fa90abde84d4d153621c6e88a5d1d36dc"
+  },
+  "/field/n2/model-3d.png": {
+    "sha256": "6a00b42992fa2c9c8488f9fd7b6ccff238033c2e58c5f779ac1a4411779ac259"
+  },
+  "/field/n2/pfd.png": {
+    "sha256": "7daf8acbc679007ce94a6b7f807d89e41b81e99b10d488c64d4700305c5a2040"
+  },
+  "/field/c4/C4.png": {
+    "sha256": "589e946edb88222c9969dc2415133a0cdff9fab363aeda031fd5829fa3985222"
+  },
+  "/field/c4/c4-results.png": {
+    "sha256": "33b1c6cd88b4956a33283706384a82f3e018a7b463132222025d849327d542b3"
+  },
+  "/field/c4/ga-L1.png": {
+    "sha256": "e04eb943791eac9402ef45d5925f4e8473af8c36fb2ca97e4ae7efbad7256f26"
+  },
+  "/field/c4/model-3d.png": {
+    "sha256": "a03866102ea5e0e68749db41238f14ba9c615811160f0721b8bb185058d31bea"
+  },
+  "/field/c4/pfd.png": {
+    "sha256": "55b791b2e931a47373dbff18c2147162c20f8eab79f5f3e359e880050f8f3c89"
+  },
+  "/field/c3/C3.png": {
+    "sha256": "214641431c4c1e5e9b0fef66aa496b9449512272b14a8677a21b3eff7357afee"
+  },
+  "/field/c3/c3-results.png": {
+    "sha256": "ca322f4ee6cd476672ac4caa22ffff7b1212c52e70255316957ad0e55f1967b2"
+  },
+  "/field/c3/ga-L1.png": {
+    "sha256": "7ef2a53a9c75b024a8cb16e41910d464b1ef660cf812096009745e03b7b1c683"
+  },
+  "/field/c3/model-3d.png": {
+    "sha256": "d0bfcc9b007d490f7ef0e08bf726ba0f2c25593ae2c10f38de413b798183125e"
+  },
+  "/field/c3/pfd.png": {
+    "sha256": "02a3cf497c73a6d65ca940e74d119c952c15a3493b22335fd01b11fc856dac61"
+  },
+  "/field/r3/r3-results.png": {
+    "sha256": "65547964be1976e5460d0dedd88ea5543797e30bc21607925370fe00cf05f91a"
+  },
+  "/field/r3/R3.png": {
+    "sha256": "6487360d036e7ea9cdbc3f1767174ed993a47025f945af11127b42ec45a16c5d"
+  },
+  "/field/r3/ga-L1.png": {
+    "sha256": "4f0c1481adf6e5c5abed1fcebbe85c24da2db1501839466b84f07d4388f4517b"
+  },
+  "/field/r3/model-3d.png": {
+    "sha256": "2b24d056bf6b02906c37ecea83e4303c4fa5750fd443a322458f53845632224a"
+  },
+  "/field/r3/pfd.png": {
+    "sha256": "b3dd61f3f2a0cec24921ce54eecc22e45b10cbc59bfe27de66ef9ac4c070c61d"
+  },
+  "/field/n1/n1-well.png": {
+    "sha256": "bc50c512d40ea089c34a55ec5452240d733af7e7d7fbaad2cbedbe960bdb890d"
+  },
+  "/field/n1/N1.png": {
+    "sha256": "0d0ae0b8d371d05ade4b2462461dd3a4d61e6c2589f8d1bf330c8f47cc67c879"
+  },
+  "/field/w1/w1-east.png": {
+    "sha256": "6d0f40666ef6f144cac60bf8e7e017ddbf63613444d55da577c6da0ebf69b382"
+  },
+  "/field/w1/W1.png": {
+    "sha256": "3a656c4e887e5ecdb8a282187576544029593b215bd7d5bc244e1fc8809dd50d"
+  },
+  "/field/w1/w1-interior.png": {
+    "sha256": "4cd10e40d2944aa3c90e8ff5ee0f8387184256cc3192fc4e584afea8424c3e06"
+  },
+  "/field/w1/w1-north.png": {
+    "sha256": "498e980def490738eee3171803b0f7328b46573798a38a63e2b856f0630be51a"
+  },
+  "/field/w1/w1-rock.png": {
+    "sha256": "0f590a1c5fed9ffc02e136780d2a60f929425ee67dc0e546bb415db69c904fbb"
+  },
+  "/field/c1/c1-overview.png": {
+    "sha256": "24d8ec44b285a0dae1082ed83709001be5a9a0bae62bc5c4874d2ec6fe8aa7fe"
+  },
+  "/field/c1/C1.png": {
+    "sha256": "f670d92abf7b7cb6be09b88c4633f590c5a1367d91868f7986b3ca3ede7cac33"
+  },
+  "/field/c1/c1-stair.png": {
+    "sha256": "9ce3151825be10984f448613d09e2b7e5cf0a580f588032cba0cd1b6c2c9c845"
+  },
+  "/field/c2/c2-overview.png": {
+    "sha256": "95d00bf25a8247ea24a60052f11ca28c13b728d55c7cdd0e80cbfa5ebda3e023"
+  },
+  "/field/c2/C2.png": {
+    "sha256": "614078c0ff3474d9bbbd9bc891bae1d1c1497eb005b840ba361a67d191a1370b"
+  },
+  "/field/c2/c2-rate.png": {
+    "sha256": "3bf35a2b445a26cfbc780253dfaa381084e92f6c3e82d5e4d16638214799e5ff"
+  },
+  "/field/r1/interior.png": {
+    "sha256": "3a578d56ecf5f95917d988304985213b14862d418536379b332e3afd6c9902d6"
+  },
+  "/field/r1/site-plan.png": {
+    "sha256": "4996fa8784942e16be735e19c8fca556141527571b596bee48ba7937843067c8"
+  },
+  "/field/r1/stock-board.png": {
+    "sha256": "864e6046520c0ffa40bb5878251f973fa7e2f3a7cf303c0f38d1405effb26a9e"
+  },
+  "/field/power/south-deck.png": {
+    "sha256": "d9905fc628e4f12ac5f718129f1c785dbc205cb60d8ca32d8afbb16b4f9fb528"
+  },
+  "/field/power/G3.png": {
+    "sha256": "73bdc4159ec9bff0bc3bf91a500809486246e6180e4fdf227e7702b00d284bf6"
+  },
+  "/field/r2/r2-overview.png": {
+    "sha256": "0e096001591e0392ab3d0b1d74e36f3773b547138df97b0b2cc8a9151722c32a"
+  },
+  "/field/r2/R2.png": {
+    "sha256": "bba2c412d36ecb31d08e4229bbb17225d8b56f01c443ab3a714cb69273b21de5"
+  },
+  "/field/r2/r2-bridge.png": {
+    "sha256": "5acecccd5a1d6bc0000524a9a7f2cb880bc9f4e702fa899b217f247f7e608236"
+  },
+  "/field/oil/O2B-operating.png": {
+    "sha256": "c601a45ad41ddfe012ea11259c5bd06d8403de327f8e1e63e92c1b8c02ba2b38"
+  },
+  "/field/oil/O2B.png": {
+    "sha256": "67d3203f3b49ec8dea8947495fd6879d4600529c52bdcaa80153d5a796a240a2"
+  },
+  "/field/oil/O2B-duty.png": {
+    "sha256": "fdaa0fa4d7a2d1aeced7daeb3d5e91bab4aeb55863f0ebfb29f5aae4b4276e19"
+  },
+  "/field/oil/O2B-feeder.png": {
+    "sha256": "0ed92766b1a6196d3b0382df47cc464f881d392a07f6e6c261f90a61a50cdfa9"
+  },
+  "/field/oil/O2-ramp.png": {
+    "sha256": "25cc6c7047f725d04e20bc60b03677a34e0182c09d4971086a4d382dcbfba170"
+  },
+  "/field/oil/O2-startup.png": {
+    "sha256": "ea890536c96a64e3c9404681b81cef166735b5b44627e080b878b35184f915c8"
+  },
+  "/field/oil/O2-G4.png": {
+    "sha256": "90f888a77ae1741d3926868dfba5357c618aa83bba06dff2bc6659f18d0c9b42"
+  },
+  "/field/oil/o2-main.png": {
+    "sha256": "1ae20946bf5682975c9818a959b639a3af8467b6a4aa115690fb3dc92935e2f8"
+  },
+  "/field/oil/O2-main.png": {
+    "sha256": "386d2dca7c1049328f87f835c4efe7c8ca1cb87579a261aa3a4ad8f53522ef35"
+  },
+  "/field/oil/o2-process.png": {
+    "sha256": "f112d8d77c7e7553e0a330a0a4ecfc8dfbdc3c63fc232bfbe0fb7625316fa1a0"
+  },
+  "/field/oil/O2-plant.png": {
+    "sha256": "80e5a42b97302a42f32e5b9d22b5909b356c77f2a222e1ad62ba5e9acee4685b"
+  },
+  "/field/oil/o2-frame.png": {
+    "sha256": "b8bb91b4d46f5aa06eb2aad511b7d3559a582eaf5f324ba0a4aa8c64b98fada8"
+  },
+  "/field/oil/o2-source.png": {
+    "sha256": "5b85483e952afc223e2e492523874ecbea0e246f859f773334828acd63333461"
+  },
+  "/field/oil/O2.png": {
+    "sha256": "3837735ea0c7cb4b790b0fb204e69ed7a048275de9c327a59a894bb5672c2e8c"
+  },
+  "/field/oil/O2-survey.png": {
+    "sha256": "4f8da0c6547676ddb37f42ccc5262d927d82d676b2908772ddd9c39c6f0ca262"
+  },
+  "/field/e1/exterior.png": {
+    "sha256": "44a5650eacab22d0552a5e0b1f8f2d417e817775a5e5bca797da64faec50c769"
+  },
+  "/field/e1/E1-survey.png": {
+    "sha256": "7f5980219b5e19f7c82d38e3dfddc0f082f4a9d2489730852dc22218d6fcec9a"
+  },
+  "/field/e1/magnet-line.png": {
+    "sha256": "884684fb33ba807385c009bcecf7aff8f6570b031238d154a16d63d205e0cff9"
+  },
+  "/field/e1/north-inlet.png": {
+    "sha256": "9ba1cb1dee37c761da7525743553fdfd8523c8435b94a7372734f7040879892e"
+  },
+  "/field/p1/site-plan.png": {
+    "sha256": "673e6f607601660e28d4740a711bfaa82b3da2eda8ffa707e3fe193b988ce47e"
+  },
+  "/field/p1/P1-feeder.png": {
+    "sha256": "3444138216bc4522241171ccb5bde8dfc9d3081b1bee9391483c0b0b96a3f89d"
+  },
+  "/field/p1/P1-water.png": {
+    "sha256": "23779c74e78442c36dc09086719cf6a80fc993ce03d400a86fe7f46fa9d77816"
+  },
+  "/field/p1/P1-freight.png": {
+    "sha256": "05291c6b3b5b16088504f85b4e2244f2025798b85cc56240d741348378dfed4d"
+  },
+  "/field/p1/P1-bauxite.png": {
+    "sha256": "1ee1f2c81e7971f7b4647820b578344dabe09d73f9401bf8099cfc000c95d45e"
+  },
+  "/field/l1/site-plan.png": {
+    "sha256": "4c60e8842829afaf6165063f9e59392027d9f8564cdf399167a84eaa5216bb94"
+  },
+  "/field/l1/site-plan-detail-a.png": {
+    "sha256": "81a3ed06201909fb48c80fcb3db67544263ecec5440a2cdeb79ec24df27a65a0"
+  },
+  "/field/c8/C8-supplied.png": {
+    "sha256": "4dda3aa97fe0b6a8127dd4c49f212a56b2f6f0f89923f0a77632f4a24ee36e4a"
+  },
+  "/field/c8/C8-field.png": {
+    "sha256": "44ffb695639a724a48aa29526424a7fb1069c589eb19e9972c3e138bcbb0e957"
+  },
+  "/field/c8/C8-ring.png": {
+    "sha256": "22c560c31063d2a39743e0276c457119ab22531dddb249e8d68ad814847cde8b"
+  },
+  "/field/c8/C8-curve.png": {
+    "sha256": "dbf4304389e875bbe9cb3997b3dd69411f100be8ca9e6c50ab623f38d611e474"
+  },
+  "/archive/l2/Hamburg-station.png": {
+    "sha256": "62ab02b6f44616fa894f9f3218c3571b71b61e7064fbbc253f636be9e937834b"
+  },
+  "/archive/l2/South-viaduct.png": {
+    "sha256": "65bdd7e0d43f8e5ad59430f62efce5da6f1c1a6d6cc3f683848cc692e84c503e"
+  },
+  "/archive/l2/Arrival-at-P1.png": {
+    "sha256": "cfd3ac2a51e10a9d7f9ca02e9a619700e620ef71fd917b9f93d116fdb291094c"
+  },
+  "/archive/l2/Works-freight-lifts.png": {
+    "sha256": "fb499a022d9ef1c1090a2f08f2e6c98bbed5d6bba872b27b583509014b74430c"
+  },
+  "/field/g6/G6-station.png": {
+    "sha256": "f0aa94157c334e28caebcd834720d04a6d42d39384e6fa6dc278b4269c30896d"
+  },
+  "/field/g6/G6.png": {
+    "sha256": "f033ca5a6d8a93100338e6d4339a0257dcf326f0e52b0ece6e23d03484447acf"
+  },
+  "/field/e1/E1-deliveries.png": {
+    "sha256": "acb84ace7d6418ae7137d4a57a9968ad5420ebeb44e1635f200c8766597d5c8f"
+  },
+  "/field/g5/Main-reserve.png": {
+    "sha256": "d95239b934080c8438959e28fd3fec839db769fa3ce72d27e98038dae06c3ba5"
+  },
+  "/field/c7/Shared-dispatch.png": {
+    "sha256": "d12881099b0c1b939b71752c836475beaff5182a8a2d1a7e3c0b5a0b30f5bac3"
+  },
+  "/field/n3/N3-dispatch.png": {
+    "sha256": "4edf0099a39698fda477e05fe4e92d1c1fe64719ae52461460d2f9d29bb0915a"
+  },
+  "/field/n3/N3-shift.png": {
+    "sha256": "2daef7af22e2d6d95b64e21ffcf3683a0e416aa10ab355d9384b5b6b74502a83"
+  },
+  "/archive/history/handoff.png": {
+    "sha256": "64f64edebe7eaff4a738aa2f42dcd0359958b52aeb4af00c452c553527c67519"
+  },
+  "/archive/history/survey.png": {
+    "sha256": "3a40aebd6a475f36019bcf399064aeef4c01ab37d5e92fe83460c99a95e5233c"
+  },
+  "/archive/history/early.png": {
+    "sha256": "7d52554a8e544f59191f449bab6145bf9c8d33820d8c87ce581868b9abe2c355"
+  },
+  "/archive/history/products.png": {
+    "sha256": "2bc4576ecac60c6eb0ffc7a6c569dff33a19a3cc5289574a94ab98882f5f18d0"
+  },
+  "/archive/history/quartz.png": {
+    "sha256": "d101f22e0f887b1246b0b4b73cd7bb6e4334e426b8d8778b2c4d918f173906aa"
+  },
+  "/archive/history/rail.png": {
+    "sha256": "cfac1c07ab8bd3b850398ee18b3ead45565014ddb23aa5e56f58eda9983b950d"
+  },
+  "/archive/history/aluminum.png": {
+    "sha256": "19604a2097c7b1ed779ed74fe84109ab7c43cfbbf1b7e3ffd4eed03744a28853"
+  },
+  "/archive/history/controls.png": {
+    "sha256": "209570f2c419a325fef5d838a478e4d28714122a13918fc6b7bd74e30914d964"
+  },
+  "/archive/history/tier8.png": {
+    "sha256": "305a72b03b3c098adee9c0a87573a87818d27e55dfafac389be45eecc169358a"
+  },
+  "/archive/history/advanced.png": {
+    "sha256": "bae7fa2315877d1e2cbc3ee49d199b1fd34f53fb281f745d5ce57ce64086aab5"
+  },
+  "/archive/history/g3.png": {
+    "sha256": "7da83081b988f5f02dab3eea156cccb68591a813f27d8c29e4fee319dd64c833"
+  },
+  "/archive/history/radio.png": {
+    "sha256": "052c1d66c3c762932841b86b696504ac7847ad020e41680142f12a90edce6efe"
+  },
+  "/archive/history/startup.png": {
+    "sha256": "9c069f7a072722f7c3a6464cf791bbc476ef92781bec9ff10376fbca71fc3b3d"
+  },
+  "/archive/history/iron.png": {
+    "sha256": "5a4fde8ff96ad0233ddf1754a3c457904118b0aba564d255df2559ec0ce6154f"
+  },
+  "/archive/history/elevator.png": {
+    "sha256": "76a1ecacda219ae3fb648f3457e290c11da911ae76a0486eff3f3e8a3f78a132"
+  },
+  "/archive/history/crude.png": {
+    "sha256": "2fe9466c6e44ad6d42300ea392d7aebec0e8c772d848ff42078e92b5f0caed9f"
+  },
+  "/archive/history/sink.png": {
+    "sha256": "4662ea030194b9de4d5f9fb13c0c71b2c1e335b79233dc47cf72759d444ee0e5"
+  },
+  "/archive/history/oil.png": {
+    "sha256": "9040e7e82a455200e70510852c27633850d2999fbfecc17dc7207817022a95ad"
+  },
+  "/archive/history/nitrogen.png": {
+    "sha256": "ad0edfd4770c78ceb2c1b27d58ffab3d8995bb23968501497e14f3863935d9e9"
+  },
+  "/archive/history/rockets.png": {
+    "sha256": "e5fa539882ca6fa81363a5da28171ca18da0b828e07f31ea364af67532e86848"
+  },
+  "/archive/l1/Warehouse.png": {
+    "sha256": "b769e07315278184afb267cdf2bbde35cdc2430d9cf1ab54277b28ced33eb863"
+  },
+  "/archive/l1/First-floor.png": {
+    "sha256": "48caddc25e2f75692e401a09c58256b4367d6af6bc4921ad255961d7cbf54ff4"
+  },
+  "/archive/l1/Second-floor.png": {
+    "sha256": "c4c4be86784dc6adc954da0b3a3c4f2874e96656e0f0e1af838e06e8d8dffc62"
+  },
+  "/archive/l1/Freight-board.png": {
+    "sha256": "7d2df3bc91ac5d13efc2cd815f20c5d2db5ac6f98f5d793ee4931e13d650ca72"
+  },
+  "/archive/l1/ga-L1.png": {
+    "sha256": "dd9e183158e26277dcf73f1b7a1f19a2d943091db18ae944406eaefe0d1a64e5"
+  },
+  "/archive/l1/ga-L2.png": {
+    "sha256": "a6705f9794fd5ef54f1cdf61d738265befff644e3c105af2d664dabfad84e7f9"
+  },
+  "/archive/l1/model-3d.png": {
+    "sha256": "62156354f85eaece09515a39f353c07fe02d292258ec5ad3eece267f0e3d04d3"
+  },
+  "/archive/history/before.png": {
+    "sha256": "7ba62532893115d1fb28939abf417bf416eef60c2674dc3605cd1a45d3feb620"
+  },
+  "/archive/history/after.png": {
+    "sha256": "ef9f4257a62881121742f255c32ed577680e0802e20dc6f80e3c9f7bc187e84b"
+  }
+}

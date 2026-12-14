@@ -1,0 +1,28 @@
+name: satisfactory-partner-waypoint
+services:
+  waypoint:
+    image: node:22-alpine
+    restart: unless-stopped
+    network_mode: host
+    user: node
+    read_only: true
+    command: ["node", "/app/navigation.mjs"]
+    environment:
+      FRM_HOST: ${FRM_HOST:?Set the monitoring source}
+      FRM_PORT: ${FRM_PORT:-8080}
+      AGENT_MAILBOX: /run/game-mailbox
+      FRM_CONFIG: /run/frm/game.env
+    volumes:
+      - ./locator-marker.mjs:/app/locator-marker.mjs:ro
+      - type: bind
+        source: ${SATISFACTORY_AGENT_MAILBOX:-/mnt/c/Program Files (x86)/Steam/steamapps/common/Satisfactory/Engine/Binaries/Win64/ue4ss/Mods/SatisfactoryAgent/mailbox}
+        target: /run/game-mailbox
+        bind:
+          create_host_path: false
+      - ./navigation.mjs:/app/navigation.mjs:ro
+      - type: bind
+        source: ./.env.game
+        target: /run/frm/game.env
+        read_only: true
+        bind:
+          create_host_path: false

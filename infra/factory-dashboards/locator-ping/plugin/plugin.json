@@ -1,0 +1,27 @@
+{
+  "type": "panel",
+  "id": "satisfactory-locatorping-panel",
+  "name": "Pioneer locator ping",
+  "info": {
+    "description": "Pioneer position and destination pings on the Item locator dashboard.",
+    "author": {
+      "name": "Satisfactory AI Partner"
+    },
+    "keywords": [
+      "satisfactory",
+      "locator"
+    ],
+    "logos": {
+      "small": "img/pin.svg",
+      "large": "img/pin.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "1.1.0",
+    "updated": "2026-12-10"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.0.0",
+    "plugins": []
+  }
+}

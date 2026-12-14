@@ -1,0 +1,41 @@
+// Keep the existing paid steel and footer. Route the ore line to their surveyed centre.
+import * as K from '../planner/bp-kit.mjs';
+import {loadGameData} from '../planner/savelib.mjs';
+import {stampCost} from '../planner/blueprint-cost.mjs';
+import {conveyorKit} from './conveyor-kit.mjs';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../planner/runs/c3/',import.meta.url));
+const read=k=>JSON.parse(fs.readFileSync(root+'commission/'+k+'.json'));
+const old=read('feed'),r=read('returned-feed'),q=read('preview-feed').bounds.Build_PillarBase_C;
+assert.deepEqual(old.cost,r.old.charged);
+assert.deepEqual(r.refund,{Desc_SteelPlate_C:55});
+const {start,end}=old,X=q.x1/100,Y=q.y1/100;
+const origin=[1304,4,152],name='HUB-P1-C3-Ore';
+const kit=conveyorKit(root,origin,start,-90,1984500000);
+const {base,lib,objects,run,lift,poly,line,runs,checked,finish}=kit;
+const tan=[0,(Y-start[1])*100,0];
+run({points:[[0,0,0],[(X-start[0])*100,tan[1],170]].map(loc=>({loc,arrive:tan,leave:tan}))});
+lift(end[2],0);
+poly([[end[0],Y,end[2]],end]);
+const {length,maxGrade,tip}=finish();
+assert(maxGrade<.5&&K.len(K.sub(tip,end))<.001);
+const bp=K.makeBlueprint(base,name,objects,[6,2,10],'C3 / ore conveyor on existing west rack. Verify lift and belt roots before placing.');
+bp.header.itemCosts=stampCost(objects,loadGameData().gameData.buildings,lib);
+K.fixStructSizes(objects,bp.header.saveVersion);
+const dir='production/F-C3/issue/',w=K.writeBlueprint(bp,root+dir,name),copy=K.loadBlueprint(w.sbp,w.cfg,name);
+const check=K.checkReferences(copy.objects);
+assert.deepEqual(check.errors,[]);
+assert.equal(check.stats.conveyorLinks,4);
+assert.deepEqual(copy.header.itemCosts,bp.header.itemCosts);
+const cost=Object.fromEntries(copy.header.itemCosts.map(([o,n])=>[K.short(o.pathName),n]));
+const entities=copy.objects.filter(o=>o.transform).length;
+const anchors=Object.fromEntries(['ConveyorBeltMk3','ConveyorLiftMk3'].map(type=>{
+ const xyz=copy.objects.filter(o=>K.short(o.typePath)==='Build_'+type+'_C').map(o=>K.add(origin,K.mul(K.tr(o),.01)));
+ return [type,xyz];
+}));
+// Preview readback adds +1 m to Y relative to this design datum.
+const data={name,origin:[1304,3,152],designOrigin:origin,bp:dir+name,entities,cost,anchors,start,end,line,checked,runs,length,maxGrade};
+fs.writeFileSync(root+'commission/ore.json',JSON.stringify(data,null,1)+'\n');
+console.log(cost,length,anchors);

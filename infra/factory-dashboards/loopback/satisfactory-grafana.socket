@@ -1,0 +1,11 @@
+[Unit]
+Description=Local Grafana dashboard endpoint
+
+[Socket]
+ListenStream=127.0.0.1:3030
+ListenStream=[::1]:3030
+BindIPv6Only=ipv6-only
+Accept=yes
+
+[Install]
+WantedBy=sockets.target

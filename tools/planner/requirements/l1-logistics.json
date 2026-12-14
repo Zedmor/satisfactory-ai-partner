@@ -1,0 +1,621 @@
+{
+ "name": "L1 logistics backbone: the hub module HM-1 on the plateau east of TRS3, its spur, yards, truck last mile (save test, tier 7)",
+ "note": "docs/13 principle 5: rail first. The hub is the standard hub module HM-1 (docs/18) on the plateau east of TRS3 (1020,-1030, floor z 138), with its own siding on a spur from the TRS3-TRS4 line. F1's output docks (P0) and the F1 extension (F1X: building-materials blocks on the free nodes beside F1) deliver into it by belt. Trains take each site's building materials to its yard and bring the site's output back; trucks do the last mile. The whole network is planned (future stations reserve the corridors); only today's legs are built.",
+ "tier": 7,
+ "unlocks": "save",
+ "plannedUnlocks": [
+  "Railway Signalling",
+  "Conveyor Lift Floor Hole"
+ ],
+ "mam": "none",
+ "alternates": "none",
+ "region": {
+  "center": [
+   800,
+   -300
+  ],
+  "radiusM": 2000
+ },
+ "hub": [
+  1020,
+  -1030,
+  138
+ ],
+ "topology": "hub",
+ "targets": [
+  {
+   "item": "Computer",
+   "rate": 1,
+   "note": "hub stock for building parts (Freight Platform, Truck Station, Designer Mk2): F1's MFR4 makes 2.5/min"
+  }
+ ],
+ "factories": [],
+ "sources": [
+  {
+   "id": "F1",
+   "at": [
+    674,
+    -876,
+    95
+   ],
+   "collectorAt": [
+    740,
+    -940,
+    95
+   ],
+   "collectorNote": "the collector belt starts at F1's north-east edge, where the docks' belts (P0) merge: from the middle of F1 no route gets out past F1's buildings",
+   "plan": "save (P0 output docks and storage)",
+   "note": "F1's output docks (P0) and storage containers: each dock's belt runs 100-300 m to the HUB's two truck stations (674,-876 and 570,-880, in the middle of F1), its loading point. Rates are caps (spare output plus stock over the window); the save's stock decides what is short",
+   "items": {
+    "Concrete": 25,
+    "Steel Beam": 40,
+    "Steel Pipe": 20,
+    "Iron Plate": 40,
+    "Reinforced Iron Plate": 5,
+    "Iron Rod": 5,
+    "Wire": 5,
+    "Cable": 5,
+    "Copper Sheet": 60,
+    "Encased Industrial Beam": 20,
+    "Modular Frame": 1,
+    "Rotor": 2,
+    "Motor": 10,
+    "Rubber": 40,
+    "Quickwire": 60,
+    "Plastic": 5,
+    "Copper Ingot": 20,
+    "Coal": 60,
+    "Computer": 2.5
+   },
+   "collector": {
+    "docks": [
+     {
+      "at": [
+       608,
+       -1062,
+       118
+      ],
+      "tag": "CON4, CON3, CON2, CON1",
+      "items": [
+       "Concrete"
+      ],
+      "kind": "place a dock (P0) at these machines"
+     },
+     {
+      "at": [
+       630,
+       -750,
+       104
+      ],
+      "tag": "STO10",
+      "items": [
+       "Steel Beam"
+      ],
+      "kind": "container"
+     },
+     {
+      "at": [
+       693,
+       -741,
+       107
+      ],
+      "tag": "STO12",
+      "items": [
+       "Steel Pipe"
+      ],
+      "kind": "container"
+     },
+     {
+      "at": [
+       598,
+       -817,
+       93
+      ],
+      "tag": "STO9",
+      "items": [
+       "Iron Plate",
+       "Wire"
+      ],
+      "kind": "container"
+     },
+     {
+      "at": [
+       735,
+       -827,
+       101
+      ],
+      "tag": "ASM17",
+      "items": [
+       "Reinforced Iron Plate"
+      ],
+      "kind": "place a dock (P0) at these machines"
+     },
+     {
+      "at": [
+       682,
+       -839,
+       101
+      ],
+      "tag": "CON28, CON53, CON27, CON41, CON42, CON37",
+      "items": [
+       "Iron Rod"
+      ],
+      "kind": "place a dock (P0) at these machines"
+     },
+     {
+      "at": [
+       603,
+       -987,
+       110
+      ],
+      "tag": "CON14, CON13, CON10, CON15",
+      "items": [
+       "Cable"
+      ],
+      "kind": "place a dock (P0) at these machines"
+     },
+     {
+      "at": [
+       631,
+       -700,
+       107
+      ],
+      "tag": "STO15",
+      "items": [
+       "Copper Sheet"
+      ],
+      "kind": "container"
+     },
+     {
+      "at": [
+       678,
+       -944,
+       111
+      ],
+      "tag": "STO3",
+      "items": [
+       "Encased Industrial Beam"
+      ],
+      "kind": "container"
+     },
+     {
+      "at": [
+       660,
+       -875,
+       111
+      ],
+      "tag": "ASM10, ASM7",
+      "items": [
+       "Modular Frame"
+      ],
+      "kind": "place a dock (P0) at these machines"
+     },
+     {
+      "at": [
+       722,
+       -813,
+       101
+      ],
+      "tag": "ASM18",
+      "items": [
+       "Rotor"
+      ],
+      "kind": "place a dock (P0) at these machines"
+     },
+     {
+      "at": [
+       694,
+       -919,
+       94
+      ],
+      "tag": "STO4",
+      "items": [
+       "Motor",
+       "Copper Ingot"
+      ],
+      "kind": "container"
+     },
+     {
+      "at": [
+       628,
+       -704,
+       111
+      ],
+      "tag": "STO13",
+      "items": [
+       "Rubber"
+      ],
+      "kind": "container"
+     },
+     {
+      "at": [
+       544,
+       -987,
+       109
+      ],
+      "tag": "STO2",
+      "items": [
+       "Quickwire"
+      ],
+      "kind": "container"
+     },
+     {
+      "at": [
+       638,
+       -694,
+       123
+      ],
+      "tag": "REF7, REF8",
+      "items": [
+       "Plastic"
+      ],
+      "kind": "place a dock (P0) at these machines"
+     },
+     {
+      "at": [
+       762,
+       -906,
+       93
+      ],
+      "tag": "IST2",
+      "items": [
+       "Coal"
+      ],
+      "kind": "container"
+     },
+     {
+      "at": [
+       678,
+       -908,
+       111
+      ],
+      "tag": "MFR4",
+      "items": [
+       "Computer"
+      ],
+      "kind": "place a dock (P0) at these machines"
+     }
+    ],
+    "joins": [
+     "F1X"
+    ],
+    "note": "one belt from F1 to the hub (docs/18 collector line): it passes every dock of F1 (studies/source-docks.mjs on the save), a merger at each, then F1X's output dock, to the head at F1's north-east edge (collectorAt)"
+   }
+  },
+  {
+   "id": "F1X",
+   "at": [
+    696,
+    -1004,
+    94
+   ],
+   "plan": "f1x (to plan: a standard concrete block on the pure limestone node)",
+   "note": "F1 extension, first block: 80 Concrete/min from the pure limestone node 696,-1004 (miner Mk2, 240/min), 50 m from the hub warehouse",
+   "items": {
+    "Concrete": 80
+   }
+  }
+ ],
+ "yards": [
+  {
+   "id": "Y-P1",
+   "for": "P1 aluminium works, block 1",
+   "at": [
+    942,
+    432,
+    99
+   ],
+   "via": [
+    "train"
+   ],
+   "windowMin": 120,
+   "plan": "p1-alu",
+   "note": "the station at P1's dock: P1's building materials first, then copper in and aluminium out on the same train; moved 82 m west of P1's block onto flat free ground (find-site 80 x 24, floor z 99: the old spot was P1's own pad)",
+   "build": {
+    "Concrete": 2129,
+    "Steel Beam": 1134,
+    "Iron Plate": 473,
+    "Steel Pipe": 200,
+    "Reinforced Iron Plate": 196,
+    "Cable": 140,
+    "Iron Rod": 125,
+    "Wire": 108,
+    "Copper Sheet": 105,
+    "Encased Industrial Beam": 50,
+    "Modular Frame": 50,
+    "Rotor": 34,
+    "Motor": 20
+   },
+   "inputs": {
+    "Copper Ingot": 20
+   },
+   "ships": {
+    "Alclad Aluminum Sheet": 30,
+    "Aluminum Casing": 60
+   }
+  },
+  {
+   "id": "Y-P3",
+   "for": "P3 power station 2",
+   "at": [
+    365,
+    -265,
+    131
+   ],
+   "via": [
+    "truck"
+   ],
+   "windowMin": 120,
+   "plan": "p3-power",
+   "note": "off the trunk: a truck from the hub's truck court (last mile). At 365,-265 (z 131), west of the save's hypertube, pipeline and belt by P3, so the road from the hub crosses none of them: the design agent's choice (docs/22, sessions hub-a v12 and hub-b v03). About 315 m from P3's refinery (it was 140 m at 534,-188)",
+   "build": {
+    "Concrete": 2432,
+    "Copper Sheet": 888,
+    "Rubber": 400,
+    "Quickwire": 400,
+    "Plastic": 241,
+    "Encased Industrial Beam": 200,
+    "Motor": 175,
+    "Steel Pipe": 140,
+    "Cable": 122,
+    "Reinforced Iron Plate": 64,
+    "Iron Plate": 49,
+    "Wire": 45,
+    "Iron Rod": 21,
+    "Steel Beam": 20
+   }
+  }
+ ],
+ "rail": {
+  "network": "trunk",
+  "double": true,
+  "blockM": 400,
+  "reservePlatforms": 4,
+  "existingSites": [],
+  "stations": [
+   {
+    "id": "TRS3",
+    "at": [
+     784,
+     -932,
+     95
+    ],
+    "existing": true,
+    "note": "existing station by F1 (the old hub): west end of the TRS3-TRS4 line"
+   },
+   {
+    "id": "J-T3",
+    "at": [
+     892,
+     -791,
+     108
+    ],
+    "existing": true,
+    "junction": true,
+    "note": "turnout on the TRS3-TRS4 line (its summit), where the hub's spur leaves"
+   },
+   {
+    "id": "TRS1",
+    "at": [
+     -116,
+     -1138,
+     99
+    ],
+    "future": true,
+    "note": "existing station, west"
+   },
+   {
+    "id": "TRS2",
+    "at": [
+     543,
+     -1056,
+     110
+    ],
+    "future": true,
+    "note": "existing station by F1's concrete line"
+   },
+   {
+    "id": "TRS4",
+    "at": [
+     1330,
+     -345,
+     83
+    ],
+    "note": "existing station, east end of the TRS3-TRS4 line",
+    "existing": true
+   },
+   {
+    "id": "S-QW5",
+    "at": [
+     1080,
+     -175,
+     140
+    ],
+    "existing": false,
+    "future": true,
+    "note": "P5 quickwire site"
+   },
+   {
+    "id": "S-CN5",
+    "at": [
+     1201,
+     -70,
+     105
+    ],
+    "existing": false,
+    "future": true,
+    "note": "P5 concrete site"
+   },
+   {
+    "id": "S-FE5",
+    "at": [
+     1249,
+     85,
+     156
+    ],
+    "existing": false,
+    "future": true,
+    "note": "P5 iron site"
+   },
+   {
+    "id": "S-CU5",
+    "at": [
+     1499,
+     80,
+     155
+    ],
+    "existing": false,
+    "future": true,
+    "note": "P5 copper site"
+   },
+   {
+    "id": "S-SI5",
+    "at": [
+     1901,
+     -140,
+     95
+    ],
+    "existing": false,
+    "future": true,
+    "note": "P5 silica site"
+   },
+   {
+    "id": "S-P4",
+    "at": [
+     1169,
+     560,
+     174
+    ],
+    "existing": false,
+    "future": true,
+    "note": "P4 aluminium blocks 2-3"
+   }
+  ],
+  "existingLinks": [
+   {
+    "from": "TRS3",
+    "to": "J-T3",
+    "lengthM": 178,
+    "tracks": 1,
+    "note": "the save's line TRS3-TRS4 (single track)",
+    "points": [
+     [
+      784,
+      -932,
+      95
+     ],
+     [
+      842,
+      -868,
+      96
+     ],
+     [
+      880,
+      -808,
+      104
+     ],
+     [
+      892,
+      -791,
+      108
+     ]
+    ]
+   },
+   {
+    "from": "J-T3",
+    "to": "TRS4",
+    "lengthM": 683,
+    "tracks": 1,
+    "note": "the save's line TRS3-TRS4 (single track)",
+    "points": [
+     [
+      892,
+      -791,
+      108
+     ],
+     [
+      901,
+      -772,
+      108
+     ],
+     [
+      958,
+      -697,
+      94
+     ],
+     [
+      1012,
+      -566,
+      90
+     ],
+     [
+      1160,
+      -460,
+      82
+     ],
+     [
+      1330,
+      -345,
+      83
+     ]
+    ]
+   }
+  ],
+  "forcedLinks": [
+   {
+    "from": "J-T3",
+    "to": "HUB",
+    "fromDir": [
+     -0.58,
+     -0.82
+    ],
+    "toAt": "module",
+    "leadM": 48,
+    "note": "the hub's spur: a turnout at J-T3 facing TRS3 (trains from TRS4 run straight in), north-west round the via point, then east into the open (west) end of the hub module's siding (toAt module: from the module's geometry, yaw and railEntry; the last 48 m straight). It climbs 30 m from J-T3 to the plateau at 10 %, on pillars most of the way",
+    "via": [
+     [
+      795,
+      -920
+     ]
+    ]
+   }
+  ],
+  "maxGrade": 0.1,
+  "minRadiusM": 40
+ },
+ "power": {
+  "source": "grid",
+  "tieIn": [
+   640,
+   -850,
+   100
+  ],
+  "spareMW": 300,
+  "marginPct": 15,
+  "note": "after P0: about 1,900 MW drawn of 2,200 MW installed; an input, not read from the save"
+ },
+ "modes": [
+  "belt",
+  "truck",
+  "train"
+ ],
+ "minLinkM": {
+  "train": 300,
+  "truck": 300
+ },
+ "truckMaxM": 1500,
+ "maxBeltM": 400,
+ "hubModule": {
+  "standard": "HM-1",
+  "size": "auto",
+  "note": "docs/18: the plateau east of TRS3 (find-site: 176 x 132 m at 1020,-1036, floor z 138); rail on the south side as built, trucks on the north; intake and sort lines sized for the top belt (intakeTier top); overflow to an AWESOME Sink on a Power Switch (sink); a second module reserved on the rail side (expansion rail); the siding entered from the west end (railEntry west): the spur from J-T3 arrives from the south-west, and the east side falls away",
+  "intakeTier": "top",
+  "sink": true,
+  "expansion": "rail",
+  "railEntry": "west"
+ },
+ "roads": {
+  "gorgeCost": 3,
+  "note": "gorgeCost 3: the road goes round the gorge south of F1 instead of over it (docs/22)"
+ }
+}

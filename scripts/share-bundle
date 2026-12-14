@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Export the reviewed tree without copying any development history or remotes.
+set -euo pipefail
+umask 077
+cd "$(git rev-parse --show-toplevel)"
+dest=$(realpath -m -- "${1:?Pass an unused bundle path outside the checkout}")
+if [[ -e "$dest" || "$dest" == "$PWD/"* || -n "$(git status --porcelain)" ]]; then
+  echo 'Use a clean checkout and a new path outside the repository.' >&2
+  exit 1
+fi
+temp=$(mktemp -d)
+trap 'rm -rf -- "$temp"' EXIT
+tree=$(git rev-parse HEAD^{tree})
+# Use an empty, isolated object store so no local branches or Git hooks are carried over.
+git init -q --bare --initial-branch=main "$temp/project.git"
+git ls-tree -r --name-only HEAD | grep -Ei '(^|/)(\.env($|\.[^/]+$)|\.report-state/|credentials$)|\.(pem|pfx|key|sav|sqlite3?|db|har)$' | grep -vE '(^|/)\.env\.example$' >"$temp/deny" || true
+if [[ -s "$temp/deny" ]]; then echo 'Unexpected private file in tree' >&2; exit 1; fi
+printf '%s\n' "$tree" | git pack-objects --revs --stdout | git -C "$temp/project.git" unpack-objects -q
+export GIT_AUTHOR_NAME='Factory Dispatch' GIT_COMMITTER_NAME='Factory Dispatch'
+export GIT_AUTHOR_EMAIL='factory@users.noreply.github.com' GIT_COMMITTER_EMAIL='factory@users.noreply.github.com'
+gitdir="$temp/project.git"
+root=$(git -C "$gitdir" commit-tree "$tree" -m "Satisfactory AI Partner — factory planning, operations and publishing")
+git -C "$gitdir" update-ref refs/heads/main "$root"
+git -C "$gitdir" bundle create "$temp/public.bundle" HEAD refs/heads/main
+git clone -q "$temp/public.bundle" "$temp/proof"
+test "$(git -C "$temp/proof" rev-list --all --count)" = 1
+test "$(git -C "$temp/proof" rev-parse HEAD^{tree})" = "$tree"
+gitleaks git --redact --no-banner "$temp/proof"
+install -m 600 "$temp/public.bundle" "$dest"
+echo "Verified single-root tree $tree"

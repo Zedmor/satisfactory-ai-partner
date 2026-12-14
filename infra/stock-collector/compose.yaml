@@ -1,0 +1,29 @@
+name: satisfactory-partner-stock
+services:
+  collector:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    environment:
+      <<: &database
+        PGHOST: postgres
+        PGPORT: ${PG_PORT:-5432}
+        PGUSER: ${PG_USER:-postgres}
+        PGDATABASE: ${PG_DB:-postgres}
+        PGPASSWORD: ${STOCK_DB_PASSWORD:?run deploy.sh}
+      FRM_HOST: ${FRM_HOST:?monitoring FRM_HOST required}
+      FRM_PORT: ${FRM_PORT:?monitoring FRM_PORT required}
+    networks: [monitoring]
+  grafana-alerts:
+    build: .
+    command: ["python", "-I", "-u", "grafana_alerts.py"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    environment: *database
+    networks: [monitoring]
+networks:
+  monitoring:
+    external: true
+    name: ${MONITORING_NETWORK:-satisfactory-monitoring_default}

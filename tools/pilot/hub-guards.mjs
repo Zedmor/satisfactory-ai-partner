@@ -1,0 +1,30 @@
+// In-place HM-1 retrofit only. New HM-1 decks carry outward-facing T guards.
+import * as K from '../planner/bp-kit.mjs';
+import {loadGameData,ROOT} from '../planner/savelib.mjs';
+import {stampCost} from '../planner/blueprint-cost.mjs';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const root=fileURLToPath(new URL('../planner/runs/hm1-live/',import.meta.url));
+const base=K.loadBlueprint(root+'HUB-Mk2-ASSEMBLED.sbp',root+'HUB-Mk2-ASSEMBLED.sbpcfg');
+const lib=new K.TemplateLib(ROOT+'/downloads',['11103','4047','10013','10327']);
+const fac=new K.Factory(1917208800),name='HUB-TowerGuards';
+const origin=[1006,-764,136],guards=[];
+for(const z of [136,144,152,160,168])guards.push([1000,-762,z]);
+for(const z of [140,156,164])guards.push([1012,-766,z]);
+const objects=guards.flatMap(p=>{
+ const a=fac.clone(lib.get('Build_Railing_01_C',['4047']),p.map((v,i)=>100*(v-origin[i])),K.quatYaw(0));
+ delete a.e.properties.mBuildTimeStamp;
+ return a.all;
+});
+const bp=K.makeBlueprint(base,name,objects,[2,1,5],'HM-1 original tower only / eight side guards after opening all turns');
+bp.header.itemCosts=stampCost(objects,loadGameData().gameData.buildings,lib);
+K.fixStructSizes(objects,bp.header.saveVersion);
+const w=K.writeBlueprint(bp,root+'issued',name),copy=K.loadBlueprint(w.sbp,w.cfg,name);
+assert.deepEqual(K.checkReferences(copy.objects).errors,[]);
+assert.deepEqual(copy.header.itemCosts,bp.header.itemCosts);
+assert.equal(copy.objects.length,objects.length);
+const cost=Object.fromEntries(copy.header.itemCosts.map(([ref,n])=>[K.short(ref.pathName),n]));
+assert.deepEqual(cost,{Desc_IronRod_C:16});
+fs.writeFileSync(root+'issued/guards.json',JSON.stringify({name,origin,guards,cost},null,2));
+console.log(name,cost);

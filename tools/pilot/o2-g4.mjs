@@ -1,0 +1,74 @@
+// G4 fuel set, offline design. Existing west-facing tank stub to east-facing generator.
+// The last straight 8 m is a field joint. The equipment stamp leaves it open.
+import * as K from '../planner/bp-kit.mjs';
+import {loadGameData} from '../planner/savelib.mjs';
+import {stampCost} from '../planner/blueprint-cost.mjs';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+const root=fileURLToPath(new URL('../planner/runs/o2/',import.meta.url));
+const read=k=>JSON.parse(fs.readFileSync(root+k+'.json'));
+const frame=read('commission/frame'),process=read('commission/process');
+assert.equal(read('commission/verified-plant').checks.reduce((n,t)=>n+t.count,0),266);
+const sample=read('../r1/south-survey').Build_GeneratorFuel_C_2147149145;
+const port=read('commission/process-ports').find(x=>x.name==='Build_PipeStorageTank_C_2147191894').ports.ConnectionAny0;
+const coord=p=>[p.x,p.y,p.z].map(x=>x/100);
+const tie=coord(port);
+assert(!port.linked && port.net===read('commission/verified-plant').networksAtTest.fuel);
+assert.deepEqual(tie,[534,-173,137.75]);
+const inlet=K.sub(tie,[8,0,0]),yaw=90;
+const offset=p=>K.qrot(K.quatYaw(yaw),K.sub(coord(p),coord(sample.loc)));
+const gen=K.sub(inlet,offset(sample.ports.FGPipeConnectionFactory));
+assert(Math.abs(gen[2]-136)<.0001);
+const origin=[516.5,-173,136],pole=[506,-173,136];
+const power=[K.add(pole,[0,0,7]),K.add(gen,offset(sample.electric.PowerConnection))];
+const footprint=[gen[0]-10,gen[1]-10,gen[0]+10,gen[1]+10];
+for (const x of [footprint[0],footprint[2],pole[0]])for(const y of [footprint[1],footprint[3]])
+ assert(frame.slab.some(([a,b,z])=>Math.abs(a-x)<=4 && Math.abs(b-y)<=4 && z===135.5));
+assert(footprint[0]-pole[0]>1 && 534-footprint[2]>6);
+assert(process.tanks.every(([x,y])=>x>=534||y<footprint[1]-4));
+assert(process.machines.every(({at})=>at[1]<footprint[1]-20));
+const path=root+'../l2-live/HUB-Power-South';
+const base=K.loadBlueprint(path+'.sbp',path+'.sbpcfg');
+const name='HUB-O2-G4',objects=[],factory=new K.Factory(1947600000);
+const local=p=>K.mul(K.sub(p,origin),100);
+function add(cls,p,angle=0){
+ const entity=base.objects.find(o=>K.short(o.typePath)===cls);
+ const comps=base.objects.filter(o=>o.parentEntityName===entity.instanceName);
+ const h=factory.clone({entity,cls,comps},local(p),K.quatYaw(angle));
+ K.emptyInventories(h);
+ for(const k of ['mBuildTimeStamp','mCurrentPotential','mPendingPotential','mCurrentFuelClass','mCurrentFuelAmount'])delete h.e.properties[k];
+ objects.push(...h.all);return h;
+}
+const mast=add('Build_PowerPoleMk1_C',pole),unit=add('Build_GeneratorFuel_C',gen,yaw);
+const a=mast.c[K.powerComp(mast)],b=unit.c[K.powerComp(unit)];
+const {e}=add('Build_PowerLine_C',power[1]);
+const vector=([x,y,z])=>({x,y,z});
+const [from,to]=power.map(local);
+e.specialProperties.source=K.objRef(a.instanceName);e.specialProperties.target=K.objRef(b.instanceName);
+const wire=e.properties.mWireInstances.values[0].properties;
+wire.Locations[0].value=vector(from);wire.Locations[1].value=vector(to);
+wire.CachedRelativeLocations[0].value=vector(K.sub(from,to));wire.CachedRelativeLocations[1].value=vector([0,0,0]);
+e.properties.mCachedLength.value=K.len(K.sub(to,from));
+K.addWire(a,e.instanceName);K.addWire(b,e.instanceName);
+const buildings=loadGameData().gameData.buildings;
+const spec=buildings.Build_GeneratorFuel_C;
+assert.equal(spec.powerProduction,250);
+assert.equal(spec.fuels.find(x=>x.fuel.itemClassName==='Desc_LiquidFuel_C').fuel.perMinute,20);
+const bp=K.makeBlueprint(base,name,objects,[3,3,4],'O2-G4 / 250 MW. Check tank 1894 and 8 m fuel joint before startup. Do not connect to a live grid.');
+bp.header.itemCosts=stampCost(objects,buildings,{loaded:['south'],bps:{south:base}});
+K.fixStructSizes(objects,bp.header.saveVersion);
+const dir=root+'commission/design/';
+fs.mkdirSync(dir,{recursive:true});
+const w=K.writeBlueprint(bp,dir,name),copy=K.loadBlueprint(w.sbp,w.cfg,name);
+const check=K.checkReferences(copy.objects);
+assert.deepEqual(check.errors,[]);
+assert.equal(copy.objects.filter(x=>x.transform).length,3);
+assert.deepEqual(copy.header.itemCosts,bp.header.itemCosts);
+assert.equal(check.stats.wires,2);
+const cost=Object.fromEntries(copy.header.itemCosts.map(([o,n])=>[K.short(o.pathName),n]));
+for(const part of spec.buildCost)assert(cost[part.itemClassName]>=part.amount);
+const design={name,origin,yaw:0,gen,pole,inlet,tie,power,footprint,cost,links:check.stats,
+ field:'8 m fuel joint, feeder, starter supply and disconnect excluded',status:'Offline only'};
+fs.writeFileSync(dir+'layout.json',JSON.stringify(design,null,2)+'\n');
+console.log(design);

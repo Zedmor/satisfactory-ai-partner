@@ -1,0 +1,398 @@
+{
+  "uid": "partner-machines",
+  "title": "Spatial machine diagnostics",
+  "description": "Locate production exceptions and compare installed material supply with factory demand in the current FRM cache.",
+  "tags": [
+    "factory-operations"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "links": [
+    {
+      "type": "dashboards",
+      "title": "Factory dashboards",
+      "asDropdown": true,
+      "tags": [
+        "factory-operations"
+      ],
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "type": "query",
+        "name": "server",
+        "label": "FRM server",
+        "query": "SELECT DISTINCT url FROM public.cache WHERE metric IN ('factory', 'extractor') AND session_name IS NOT NULL AND url NOT ILIKE '%fakeserver%' ORDER BY url",
+        "definition": "SELECT DISTINCT url FROM public.cache WHERE metric IN ('factory', 'extractor') AND session_name IS NOT NULL AND url NOT ILIKE '%fakeserver%' ORDER BY url",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {},
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false
+      },
+      {
+        "type": "query",
+        "name": "session",
+        "label": "Save session",
+        "query": "SELECT DISTINCT session_name FROM public.cache WHERE metric IN ('factory', 'extractor') AND session_name IS NOT NULL AND url NOT ILIKE '%fakeserver%' AND url = ${server:sqlstring} ORDER BY session_name",
+        "definition": "SELECT DISTINCT session_name FROM public.cache WHERE metric IN ('factory', 'extractor') AND session_name IS NOT NULL AND url NOT ILIKE '%fakeserver%' AND url = ${server:sqlstring} ORDER BY session_name",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {},
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Machine locations · north up, east right",
+      "description": "World X increases east. FRM world Y increases south, so northing is −Y. Both axes use metres. Hover for signed world coordinates and machine ID. Green marks ≥90% output, amber marks lower output, red marks a stopped or zero-output machine, and grey marks missing rate data.",
+      "type": "xychart",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 14
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH machines AS (\n  SELECT data, metric, data->>'ID' AS machine_id, data->>'Name' AS machine,\n         data->>'Recipe' AS recipe,\n         (data #>> '{location,x}')::double precision / 100 AS x,\n         (data #>> '{location,y}')::double precision / 100 AS y,\n         (data #>> '{location,z}')::double precision / 100 AS z\n  FROM public.cache\n  WHERE url = ${server:sqlstring} AND session_name = ${session:sqlstring}\n    AND url NOT ILIKE '%fakeserver%' AND metric IN ('factory', 'extractor')\n), diagnosed AS (\n  SELECT m.*, CASE\n    WHEN (data #>> '{PowerInfo,FuseTriggered}')::boolean THEN 'Tripped circuit'\n    WHEN (data->>'IsPaused')::boolean THEN 'Paused'\n    WHEN (data->>'IsConfigured')::boolean IS FALSE THEN 'Unconfigured'\n    WHEN (data->>'IsProducing')::boolean IS FALSE THEN 'Idle'\n    WHEN rate.lowest = 0 THEN 'Zero output'\n    WHEN rate.lowest < 0.90 THEN 'Below 90% capacity'\n    WHEN rate.lowest IS NULL OR rate.incomplete THEN 'Rate unavailable'\n    ELSE 'At least 90% capacity' END AS state\n  FROM machines m\n  CROSS JOIN LATERAL (\n    SELECT min((p->>'CurrentProd')::numeric / nullif((p->>'MaxProd')::numeric, 0)) AS lowest,\n           bool_or(p->>'CurrentProd' IS NULL OR coalesce((p->>'MaxProd')::numeric, 0) <= 0) AS incomplete\n    FROM jsonb_array_elements(data->'production') p\n  ) rate\n)\nSELECT x AS \"World X (m)\", -y AS \"Northing (m)\", machine AS \"Machine\", recipe AS \"Recipe\",\n       machine_id AS \"Machine ID\", y AS \"World Y (m)\", z AS \"World Z (m)\", state AS \"Status\",\n       CASE state WHEN 'At least 90% capacity' THEN 0 WHEN 'Rate unavailable' THEN 1\n                  WHEN 'Below 90% capacity' THEN 2 ELSE 3 END AS \"Status colour\"\nFROM diagnosed\nWHERE x IS NOT NULL AND y IS NOT NULL\nORDER BY \"Status colour\", machine_id"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "custom": {
+            "show": "points",
+            "pointSize": {
+              "fixed": 8
+            },
+            "fillOpacity": 90
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "World X (m)"
+            },
+            "properties": [
+              {
+                "id": "custom.axisLabel",
+                "value": "World X (m) · east →"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Northing (m)"
+            },
+            "properties": [
+              {
+                "id": "custom.axisLabel",
+                "value": "Northing (m) · north ↑"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status colour"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "green"
+                    },
+                    {
+                      "value": 1,
+                      "color": "gray"
+                    },
+                    {
+                      "value": 2,
+                      "color": "orange"
+                    },
+                    {
+                      "value": 3,
+                      "color": "red"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "tooltip": true,
+                  "legend": false,
+                  "viz": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "mapping": "manual",
+        "series": [
+          {
+            "name": {
+              "fixed": "Machine"
+            },
+            "frame": {
+              "matcher": {
+                "id": "byIndex",
+                "options": 0
+              }
+            },
+            "x": {
+              "matcher": {
+                "id": "byName",
+                "options": "World X (m)"
+              }
+            },
+            "y": {
+              "matcher": {
+                "id": "byName",
+                "options": "Northing (m)"
+              }
+            },
+            "color": {
+              "matcher": {
+                "id": "byName",
+                "options": "Status colour"
+              }
+            }
+          }
+        ],
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        }
+      },
+      "pluginVersion": "13.0.2"
+    },
+    {
+      "id": 2,
+      "title": "Machine exceptions",
+      "description": "One row per output of a flagged machine. Idle is the instantaneous FRM state. A running machine appears if any output is below 90% of its configured rate. Full buffers and inputs short of one recipe cycle guide the next check. Signed world X, Y and elevation are in metres. Rates are items/min for solids or m³/min for fluids.",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 11
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH machines AS (\n  SELECT data, metric, data->>'ID' AS machine_id, data->>'Name' AS machine,\n         data->>'Recipe' AS recipe,\n         (data #>> '{location,x}')::double precision / 100 AS x,\n         (data #>> '{location,y}')::double precision / 100 AS y,\n         (data #>> '{location,z}')::double precision / 100 AS z\n  FROM public.cache\n  WHERE url = ${server:sqlstring} AND session_name = ${session:sqlstring}\n    AND url NOT ILIKE '%fakeserver%' AND metric IN ('factory', 'extractor')\n), diagnosed AS (\n  SELECT m.*, CASE\n    WHEN (data #>> '{PowerInfo,FuseTriggered}')::boolean THEN 'Tripped circuit'\n    WHEN (data->>'IsPaused')::boolean THEN 'Paused'\n    WHEN (data->>'IsConfigured')::boolean IS FALSE THEN 'Unconfigured'\n    WHEN (data->>'IsProducing')::boolean IS FALSE THEN 'Idle'\n    WHEN rate.lowest = 0 THEN 'Zero output'\n    WHEN rate.lowest < 0.90 THEN 'Below 90% capacity'\n    WHEN rate.lowest IS NULL OR rate.incomplete THEN 'Rate unavailable'\n    ELSE 'At least 90% capacity' END AS state\n  FROM machines m\n  CROSS JOIN LATERAL (\n    SELECT min((p->>'CurrentProd')::numeric / nullif((p->>'MaxProd')::numeric, 0)) AS lowest,\n           bool_or(p->>'CurrentProd' IS NULL OR coalesce((p->>'MaxProd')::numeric, 0) <= 0) AS incomplete\n    FROM jsonb_array_elements(data->'production') p\n  ) rate\n)\nSELECT state AS \"Status\", machine AS \"Machine\", recipe AS \"Recipe\", p->>'Name' AS \"Output\",\n       (p->>'CurrentProd')::double precision AS \"Current/min\",\n       (p->>'MaxProd')::double precision AS \"Capacity/min\",\n       x AS \"World X (m)\", y AS \"World Y (m)\", z AS \"World Z (m)\",\n       CASE\n         WHEN state = 'Tripped circuit' THEN 'Inspect circuit ' || coalesce(data #>> '{PowerInfo,CircuitID}', 'at machine') || ' and restore power'\n         WHEN state = 'Paused' THEN 'Confirm standby is intentional'\n         WHEN state = 'Unconfigured' THEN 'Assign a recipe or confirm spare capacity'\n         WHEN buffers.full_outputs IS NOT NULL THEN 'Clear output path for ' || buffers.full_outputs\n         WHEN inputs.short_inputs IS NOT NULL THEN 'Check incoming supply of ' || inputs.short_inputs\n         WHEN state = 'Rate unavailable' THEN 'Inspect FRM output telemetry'\n         WHEN metric = 'extractor' THEN 'Check power and outbound belt or pipe'\n         ELSE 'Check power, incoming supply and output clearance'\n       END AS \"Next check\", machine_id AS \"Machine ID\"\nFROM diagnosed\nLEFT JOIN LATERAL jsonb_array_elements(data->'production') p ON true\nCROSS JOIN LATERAL (\n  SELECT string_agg(b->>'Name', ', ' ORDER BY b->>'Name') AS full_outputs\n  FROM jsonb_array_elements(data->'OutputInventory') b\n  WHERE (b->>'MaxAmount')::numeric > 0 AND (b->>'Amount')::numeric >= (b->>'MaxAmount')::numeric\n) buffers\nCROSS JOIN LATERAL (\n  SELECT string_agg(i->>'Name', ', ' ORDER BY i->>'Name') AS short_inputs\n  FROM jsonb_array_elements(data->'ingredients') i\n  WHERE jsonb_typeof(data->'InputInventory') = 'array'\n    AND (i->>'Amount')::numeric > coalesce((\n      SELECT sum((b->>'Amount')::numeric) FROM jsonb_array_elements(data->'InputInventory') b\n      WHERE b->>'ClassName' = i->>'ClassName'\n    ), 0)\n) inputs\nWHERE state <> 'At least 90% capacity'\nORDER BY CASE state WHEN 'Tripped circuit' THEN 1 WHEN 'Unconfigured' THEN 2 WHEN 'Zero output' THEN 3\n                    WHEN 'Idle' THEN 4 WHEN 'Below 90% capacity' THEN 5 ELSE 6 END,\n         (p->>'CurrentProd')::numeric / nullif((p->>'MaxProd')::numeric, 0) NULLS LAST,\n         machine_id, p->>'Name'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "custom": {
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Next check"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 330
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Machine ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 310
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Factory material supply and constraints",
+      "description": "Factory machines and extractors in the selected cache. Negative capacity balance means installed supply falls short of configured recipe demand, including standby machines. Current net is reported production minus recipe consumption. Storage, trade and generator fuel use are outside this balance. Rates are items/min or m³/min.",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH machines AS (\n  SELECT data\n  FROM public.cache\n  WHERE url = ${server:sqlstring} AND session_name = ${session:sqlstring}\n    AND url NOT ILIKE '%fakeserver%' AND metric IN ('factory', 'extractor')\n), flows AS (\n  SELECT p->>'ClassName' AS class, p->>'Name' AS item, (p->>'CurrentProd')::numeric AS supply,\n         (p->>'MaxProd')::numeric AS capacity, 0::numeric AS draw, 0::numeric AS demand\n  FROM machines CROSS JOIN LATERAL jsonb_array_elements(data->'production') p\n  UNION ALL\n  SELECT i->>'ClassName', i->>'Name', 0, 0, (i->>'CurrentConsumed')::numeric, (i->>'MaxConsumed')::numeric\n  FROM machines CROSS JOIN LATERAL jsonb_array_elements(data->'ingredients') i\n), totals AS (\n  SELECT min(item) AS item,\n         CASE WHEN count(supply) = count(*) THEN sum(supply) END AS supply,\n         CASE WHEN count(capacity) = count(*) THEN sum(capacity) END AS capacity,\n         CASE WHEN count(draw) = count(*) THEN sum(draw) END AS draw,\n         CASE WHEN count(demand) = count(*) THEN sum(demand) END AS demand\n  FROM flows WHERE class <> 'Unassigned' GROUP BY class\n)\nSELECT item AS \"Material\", supply AS \"Current supply/min\", draw AS \"Current draw/min\",\n       supply - draw AS \"Current net/min\", capacity AS \"Supply capacity/min\",\n       demand AS \"Configured demand/min\", capacity - demand AS \"Capacity balance/min\"\nFROM totals ORDER BY capacity - demand, item"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "custom": {
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Capacity balance/min"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "red"
+                    },
+                    {
+                      "value": 0,
+                      "color": "text"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Current net/min"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "red"
+                    },
+                    {
+                      "value": 0,
+                      "color": "text"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    }
+  ]
+}

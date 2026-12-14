@@ -1,0 +1,9 @@
+[Unit]
+Description=Game telemetry endpoint on the monitoring bridge
+
+[Socket]
+ListenStream=192.0.2.1:18080
+FreeBind=yes
+
+[Install]
+WantedBy=sockets.target

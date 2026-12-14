@@ -1,0 +1,2134 @@
+{
+  "uid": "partner-sites",
+  "title": "Project performance",
+  "description": "Measured performance of installed production lines. Includes the upstream control unit line, the north works, nitrogen and south power.",
+  "tags": [
+    "factory-operations",
+    "hamburg"
+  ],
+  "schemaVersion": 40,
+  "version": 1,
+  "editable": true,
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "graphTooltip": 1,
+  "links": [
+    {
+      "type": "link",
+      "title": "Factory supply chain",
+      "url": "/d/partner-chain/factory-supply-chain",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": false,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Home",
+      "url": "/d/partner-overview/fleet-overview",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Central warehouse",
+      "url": "/d/partner-hamburg/central-warehouse",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Warehouse network",
+      "url": "/d/partner-warehouses/warehouse-network",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Item locator",
+      "url": "/d/partner-locator/item-locator",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Jobs",
+      "url": "http://localhost:8650/?v=2#queue",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": false,
+      "targetBlank": false
+    },
+    {
+      "type": "dashboards",
+      "title": "Factory dashboards",
+      "asDropdown": true,
+      "tags": [
+        "factory-operations"
+      ],
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "source",
+        "label": "Live source",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "query_result(sort_desc(max by (url) (timestamp(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\"}))))",
+        "query": {
+          "query": "query_result(sort_desc(max by (url) (timestamp(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\"}))))",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "regex": "/url=\"([^\"]+)\"/",
+        "refresh": 1,
+        "sort": 0,
+        "multi": false,
+        "includeAll": false,
+        "hide": 0,
+        "current": {},
+        "options": [],
+        "skipUrlSync": false
+      },
+      {
+        "name": "session",
+        "label": "Session",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "query_result(sort_desc(max by (session_name) (timestamp(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}) or (0 * present_over_time(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}[$__range])))))",
+        "query": {
+          "query": "query_result(sort_desc(max by (session_name) (timestamp(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}) or (0 * present_over_time(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}[$__range])))))",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "regex": "/session_name=\"([^\"]+)\"/",
+        "refresh": 2,
+        "sort": 0,
+        "multi": false,
+        "includeAll": false,
+        "hide": 0,
+        "current": {},
+        "options": [],
+        "skipUrlSync": false
+      },
+      {
+        "type": "custom",
+        "name": "line",
+        "label": "Inspect project",
+        "query": "ACU,C1,C2,E1,G3,G4,N1,O2,P1,R1,R2,W1",
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "options": [
+          {
+            "text": "ACU",
+            "value": "ACU",
+            "selected": false
+          },
+          {
+            "text": "C1",
+            "value": "C1",
+            "selected": false
+          },
+          {
+            "text": "C2",
+            "value": "C2",
+            "selected": false
+          },
+          {
+            "text": "E1",
+            "value": "E1",
+            "selected": true
+          },
+          {
+            "text": "G3",
+            "value": "G3",
+            "selected": false
+          },
+          {
+            "text": "G4",
+            "value": "G4",
+            "selected": false
+          },
+          {
+            "text": "N1",
+            "value": "N1",
+            "selected": false
+          },
+          {
+            "text": "O2",
+            "value": "O2",
+            "selected": false
+          },
+          {
+            "text": "P1",
+            "value": "P1",
+            "selected": false
+          },
+          {
+            "text": "R1",
+            "value": "R1",
+            "selected": false
+          },
+          {
+            "text": "R2",
+            "value": "R2",
+            "selected": false
+          },
+          {
+            "text": "W1",
+            "value": "W1",
+            "selected": false
+          }
+        ],
+        "current": {
+          "text": "E1",
+          "value": "E1"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Feed",
+      "description": "Live counts expire after 100 seconds. Charts use the selected wall-clock window.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT CASE WHEN sampled_at IS NULL THEN 0 WHEN (report->>'paused')::boolean THEN 2 ELSE 1 END FROM (SELECT 1) k LEFT JOIN public.partner_operations_current ON session_name=${session:sqlstring}"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 30
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No sample",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none",
+          "decimals": 0,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                },
+                "1": {
+                  "text": "Live",
+                  "color": "green",
+                  "index": 1
+                },
+                "2": {
+                  "text": "Paused",
+                  "color": "orange",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "links": []
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Running",
+      "description": "Number of machines across all registered projects including resource extraction and south power.",
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(*) filter(where state='Running') FROM public.partner_operations_current s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'units') r(site text,item text,actor text,state text,actual numeric,capacity numeric,reason text,buffer text,xyz text,mw numeric,circuit int)\n WHERE session_name=${session:sqlstring} HAVING count(*)>0"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 30
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No sample",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "unit": "locale",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "links": []
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Need inputs",
+      "description": "Number of machines across all registered projects including resource extraction and south power.",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(*) filter(where state='Needs input') FROM public.partner_operations_current s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'units') r(site text,item text,actor text,state text,actual numeric,capacity numeric,reason text,buffer text,xyz text,mw numeric,circuit int)\n WHERE session_name=${session:sqlstring} HAVING count(*)>0"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 30
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No sample",
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "locale",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 4
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "links": []
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Output full",
+      "description": "Number of machines across all registered projects including resource extraction and south power.",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(*) filter(where state='Output full') FROM public.partner_operations_current s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'units') r(site text,item text,actor text,state text,actual numeric,capacity numeric,reason text,buffer text,xyz text,mw numeric,circuit int)\n WHERE session_name=${session:sqlstring} HAVING count(*)>0"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 30
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No sample",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "locale",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "links": []
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Isolated",
+      "description": "Number of machines across all registered projects including resource extraction and south power.",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(*) filter(where state='Isolated') FROM public.partner_operations_current s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'units') r(site text,item text,actor text,state text,actual numeric,capacity numeric,reason text,buffer text,xyz text,mw numeric,circuit int)\n WHERE session_name=${session:sqlstring} HAVING count(*)>0"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 30
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No sample",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          },
+          "unit": "locale",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "links": []
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Faults",
+      "description": "Number of machines across all registered projects including resource extraction and south power.",
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(*) filter(where state IN ('Missing','Tripped','Recipe changed')) FROM public.partner_operations_current s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'units') r(site text,item text,actor text,state text,actual numeric,capacity numeric,reason text,buffer text,xyz text,mw numeric,circuit int)\n WHERE session_name=${session:sqlstring} HAVING count(*)>0"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 30
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No sample",
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "locale",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 4
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "links": []
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Production by project  ·  click a site to inspect",
+      "description": "Output per factory minute except G3 and G4 (MW), gas and fuel (m³/min). Attainment compares the reported rate with design. The hourly average uses available rate samples over the last hour. State shows the first exception across the output machines. Click a project ID for machine inputs.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 17
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH recent AS (SELECT site,item,round(avg(actual)*100/nullif(max(goal),0)) AS mean FROM public.partner_operations s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'outputs') r(site text,item text,actual numeric,goal numeric,unit text,state text,reason text,active int,units int)\n WHERE session_name=${session:sqlstring} AND sampled_at>now()-interval '1 hour' GROUP BY site,item) SELECT site AS \"Site\",item AS \"Output\",round(actual,2) AS \"Rate\",round(goal,2) AS \"Design\",unit AS \"Unit\",active||'/'||units AS \"On\",\n  round(100*actual/nullif(goal,0)) AS \"Attainment\",(SELECT mean FROM recent WHERE recent.site=r.site AND recent.item=r.item) AS \"1h avg\",state AS \"State\",nullif(reason,'') AS \"Waiting for\"\n  FROM public.partner_operations_current s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'outputs') r(site text,item text,actual numeric,goal numeric,unit text,state text,reason text,active int,units int)\n WHERE session_name=${session:sqlstring} ORDER BY CASE WHEN state IN ('Missing','Tripped','Recipe changed') THEN 0 WHEN state='Needs input' THEN 1 WHEN state='Isolated' THEN 3 ELSE 2 END, site,item"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": []
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 2,
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false,
+            "filterable": false,
+            "minWidth": 54
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 56
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Rate"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 78
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Attainment"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 122
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 114
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "1h avg"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Design"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 89
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unit"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 86
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "On"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 68
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Running": {
+                        "color": "green",
+                        "index": 0
+                      },
+                      "At target": {
+                        "color": "green",
+                        "index": 1
+                      },
+                      "In use": {
+                        "color": "blue",
+                        "index": 2
+                      },
+                      "Needs input": {
+                        "color": "orange",
+                        "index": 3
+                      },
+                      "Low": {
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "Idle": {
+                        "color": "yellow",
+                        "index": 5
+                      },
+                      "Isolated": {
+                        "color": "purple",
+                        "index": 6
+                      },
+                      "Output full": {
+                        "color": "blue",
+                        "index": 7
+                      },
+                      "Full": {
+                        "color": "orange",
+                        "index": 8
+                      },
+                      "Standby": {
+                        "color": "purple",
+                        "index": 9
+                      },
+                      "Mixed": {
+                        "color": "red",
+                        "index": 10
+                      },
+                      "Empty": {
+                        "color": "red",
+                        "index": 11
+                      },
+                      "Missing": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "Recipe changed": {
+                        "color": "red",
+                        "index": 13
+                      },
+                      "Tripped": {
+                        "color": "red",
+                        "index": 14
+                      },
+                      "Derailed": {
+                        "color": "red",
+                        "index": 15
+                      },
+                      "Self-Driving": {
+                        "color": "green",
+                        "index": 16
+                      },
+                      "Offline": {
+                        "color": "red",
+                        "index": 17
+                      },
+                      "Live": {
+                        "color": "green",
+                        "index": 18
+                      },
+                      "Paused": {
+                        "color": "orange",
+                        "index": 19
+                      },
+                      "Check": {
+                        "color": "orange",
+                        "index": 20
+                      },
+                      "Ready": {
+                        "color": "green",
+                        "index": 21
+                      },
+                      "No bay": {
+                        "color": "yellow",
+                        "index": 22
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Attainment"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 50
+                    },
+                    {
+                      "color": "green",
+                      "value": 95
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "gauge",
+                  "mode": "basic",
+                  "valueDisplayMode": "text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "1h avg"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 50
+                    },
+                    {
+                      "color": "green",
+                      "value": 95
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "gauge",
+                  "mode": "basic",
+                  "valueDisplayMode": "text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Inspect project",
+                    "url": "/d/partner-sites/project-performance?var-line=${__value.raw}&from=${__from}&to=${__to}",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Project performance",
+          "url": "/d/partner-sites/project-performance",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "$line  ·  output as a share of design",
+      "description": "Production rates are per factory minute. G3 and G4 use MW. N1 measures well production, not gas delivered to the works.",
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 13,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT sampled_at AS \"time\", item AS metric, (actual*100/nullif(goal,0))::float8 AS value\n FROM public.partner_operations s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'outputs') r(site text,item text,actual numeric,goal numeric,unit text,state text,reason text,active int,units int)\n WHERE session_name=${session:sqlstring} AND $__timeFilter(sampled_at) AND site=${line:sqlstring} ORDER BY 1,2"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "percent",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "spanNulls": false,
+            "insertNulls": 150000,
+            "fillOpacity": 9,
+            "lineWidth": 2,
+            "showPoints": "never",
+            "axisPlacement": "auto",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "links": []
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "$line  ·  missing ingredients at idle machines",
+      "description": "An ingredient is listed if the idle machine has less than one recipe cycle on hand. Does not diagnose a lack of supply across the whole factory.",
+      "gridPos": {
+        "x": 13,
+        "y": 21,
+        "w": 11,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH shortage AS (SELECT unnest(string_to_array(reason,', ')) AS part, item FROM public.partner_operations_current s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'units') r(site text,item text,actor text,state text,actual numeric,capacity numeric,reason text,buffer text,xyz text,mw numeric,circuit int)\n WHERE session_name=${session:sqlstring}\n AND site=${line:sqlstring} AND state='Needs input')\n SELECT part AS \"Input\",count(*) AS \"Machines\",string_agg(distinct item,', ') AS \"Waiting output\" FROM shortage GROUP BY 1\n UNION ALL SELECT 'No shortages reported',0,'—' FROM public.partner_operations_current WHERE session_name=${session:sqlstring} AND NOT EXISTS (SELECT 1 FROM shortage)\n ORDER BY 2 DESC,1"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": []
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 0,
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false,
+            "filterable": false,
+            "minWidth": 54
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Machines"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 96
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Running": {
+                        "color": "green",
+                        "index": 0
+                      },
+                      "At target": {
+                        "color": "green",
+                        "index": 1
+                      },
+                      "In use": {
+                        "color": "blue",
+                        "index": 2
+                      },
+                      "Needs input": {
+                        "color": "orange",
+                        "index": 3
+                      },
+                      "Low": {
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "Idle": {
+                        "color": "yellow",
+                        "index": 5
+                      },
+                      "Isolated": {
+                        "color": "purple",
+                        "index": 6
+                      },
+                      "Output full": {
+                        "color": "blue",
+                        "index": 7
+                      },
+                      "Full": {
+                        "color": "orange",
+                        "index": 8
+                      },
+                      "Standby": {
+                        "color": "purple",
+                        "index": 9
+                      },
+                      "Mixed": {
+                        "color": "red",
+                        "index": 10
+                      },
+                      "Empty": {
+                        "color": "red",
+                        "index": 11
+                      },
+                      "Missing": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "Recipe changed": {
+                        "color": "red",
+                        "index": 13
+                      },
+                      "Tripped": {
+                        "color": "red",
+                        "index": 14
+                      },
+                      "Derailed": {
+                        "color": "red",
+                        "index": 15
+                      },
+                      "Self-Driving": {
+                        "color": "green",
+                        "index": 16
+                      },
+                      "Offline": {
+                        "color": "red",
+                        "index": 17
+                      },
+                      "Live": {
+                        "color": "green",
+                        "index": 18
+                      },
+                      "Paused": {
+                        "color": "orange",
+                        "index": 19
+                      },
+                      "Check": {
+                        "color": "orange",
+                        "index": 20
+                      },
+                      "Ready": {
+                        "color": "green",
+                        "index": 21
+                      },
+                      "No bay": {
+                        "color": "yellow",
+                        "index": 22
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "links": []
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "$line  ·  equipment and buffers",
+      "description": "Equipment-level FRM readings. G3 and G4 rates show generated MW. MW is power drawn. N1 heads use a separate pressurizer. Open the linked 3D viewer on the game PC.",
+      "gridPos": {
+        "x": 0,
+        "y": 30,
+        "w": 24,
+        "h": 14
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT item AS \"Output\",state AS \"State\",actual AS \"Rate\",capacity AS \"Max\",mw AS \"MW\",circuit AS \"Grid\",coalesce(reason,nullif(buffer,'')) AS \"Short input or buffer\",xyz AS \"X, Y, Z (m)\",right(actor,10) AS \"Actor ID\" FROM public.partner_operations_current s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'units') r(site text,item text,actor text,state text,actual numeric,capacity numeric,reason text,buffer text,xyz text,mw numeric,circuit int)\n WHERE session_name=${session:sqlstring} AND site=${line:sqlstring} ORDER BY state='Running',item,actor"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": []
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 2,
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false,
+            "filterable": false,
+            "minWidth": 54
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Rate"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MW"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 71
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Grid"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 60
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 118
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "X, Y, Z (m)"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 147
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Actor ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Running": {
+                        "color": "green",
+                        "index": 0
+                      },
+                      "At target": {
+                        "color": "green",
+                        "index": 1
+                      },
+                      "In use": {
+                        "color": "blue",
+                        "index": 2
+                      },
+                      "Needs input": {
+                        "color": "orange",
+                        "index": 3
+                      },
+                      "Low": {
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "Idle": {
+                        "color": "yellow",
+                        "index": 5
+                      },
+                      "Isolated": {
+                        "color": "purple",
+                        "index": 6
+                      },
+                      "Output full": {
+                        "color": "blue",
+                        "index": 7
+                      },
+                      "Full": {
+                        "color": "orange",
+                        "index": 8
+                      },
+                      "Standby": {
+                        "color": "purple",
+                        "index": 9
+                      },
+                      "Mixed": {
+                        "color": "red",
+                        "index": 10
+                      },
+                      "Empty": {
+                        "color": "red",
+                        "index": 11
+                      },
+                      "Missing": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "Recipe changed": {
+                        "color": "red",
+                        "index": 13
+                      },
+                      "Tripped": {
+                        "color": "red",
+                        "index": 14
+                      },
+                      "Derailed": {
+                        "color": "red",
+                        "index": 15
+                      },
+                      "Self-Driving": {
+                        "color": "green",
+                        "index": 16
+                      },
+                      "Offline": {
+                        "color": "red",
+                        "index": 17
+                      },
+                      "Live": {
+                        "color": "green",
+                        "index": 18
+                      },
+                      "Paused": {
+                        "color": "orange",
+                        "index": 19
+                      },
+                      "Check": {
+                        "color": "orange",
+                        "index": 20
+                      },
+                      "Ready": {
+                        "color": "green",
+                        "index": 21
+                      },
+                      "No bay": {
+                        "color": "yellow",
+                        "index": 22
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Grid"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Project plans",
+          "url": "http://localhost:8649/?tab=plans",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Phase 4  ·  accepted at the Space Elevator",
+      "description": "Only accepted deliveries count. Parts in storage and freight remain outside these numbers.",
+      "gridPos": {
+        "x": 0,
+        "y": 44,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT item AS \"Part\",delivered AS \"In\",goal AS \"Goal\",remaining AS \"Left\",\n round(delivered*100.0/nullif(goal,0)) AS \"Delivered\" FROM public.partner_operations_current s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'elevator') r(item text,delivered int,remaining int,goal int)\n WHERE session_name=${session:sqlstring} ORDER BY goal DESC,item"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": []
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 0,
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false,
+            "filterable": false,
+            "minWidth": 54
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "In"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Goal"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 60
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Left"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 61
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Delivered"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Running": {
+                        "color": "green",
+                        "index": 0
+                      },
+                      "At target": {
+                        "color": "green",
+                        "index": 1
+                      },
+                      "In use": {
+                        "color": "blue",
+                        "index": 2
+                      },
+                      "Needs input": {
+                        "color": "orange",
+                        "index": 3
+                      },
+                      "Low": {
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "Idle": {
+                        "color": "yellow",
+                        "index": 5
+                      },
+                      "Isolated": {
+                        "color": "purple",
+                        "index": 6
+                      },
+                      "Output full": {
+                        "color": "blue",
+                        "index": 7
+                      },
+                      "Full": {
+                        "color": "orange",
+                        "index": 8
+                      },
+                      "Standby": {
+                        "color": "purple",
+                        "index": 9
+                      },
+                      "Mixed": {
+                        "color": "red",
+                        "index": 10
+                      },
+                      "Empty": {
+                        "color": "red",
+                        "index": 11
+                      },
+                      "Missing": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "Recipe changed": {
+                        "color": "red",
+                        "index": 13
+                      },
+                      "Tripped": {
+                        "color": "red",
+                        "index": 14
+                      },
+                      "Derailed": {
+                        "color": "red",
+                        "index": 15
+                      },
+                      "Self-Driving": {
+                        "color": "green",
+                        "index": 16
+                      },
+                      "Offline": {
+                        "color": "red",
+                        "index": 17
+                      },
+                      "Live": {
+                        "color": "green",
+                        "index": 18
+                      },
+                      "Paused": {
+                        "color": "orange",
+                        "index": 19
+                      },
+                      "Check": {
+                        "color": "orange",
+                        "index": 20
+                      },
+                      "Ready": {
+                        "color": "green",
+                        "index": 21
+                      },
+                      "No bay": {
+                        "color": "yellow",
+                        "index": 22
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Delivered"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "blue",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 100
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "gauge",
+                  "mode": "basic",
+                  "valueDisplayMode": "text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Expansion planning",
+          "url": "/d/partner-expansion",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Phase 4  ·  cumulative accepted deliveries",
+      "description": "",
+      "gridPos": {
+        "x": 12,
+        "y": 44,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT sampled_at AS \"time\",item AS metric,delivered::float8 AS value FROM public.partner_operations s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'elevator') r(item text,delivered int,remaining int,goal int)\n WHERE session_name=${session:sqlstring} AND $__timeFilter(sampled_at) ORDER BY 1,2"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "spanNulls": false,
+            "insertNulls": 150000,
+            "fillOpacity": 9,
+            "lineWidth": 2,
+            "showPoints": "never",
+            "axisPlacement": "auto",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "links": []
+    },
+    {
+      "id": 13,
+      "type": "table",
+      "title": "$line  ·  project storage",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 52,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT tag AS \"Tag\",state AS \"State\",nullif(contents,'') AS \"Contents\",used AS \"Slots used\",slots-used AS \"Free slots\",xyz AS \"X, Y, Z (m)\" FROM public.partner_operations_current s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'stores') r(site text,actor text,tag text,used int,slots int,state text,contents text,xyz text)\n WHERE session_name=${session:sqlstring} AND site=${line:sqlstring}\n UNION ALL SELECT '—','—','No dedicated storage registered',NULL,NULL,NULL FROM public.partner_operations_current\n WHERE session_name=${session:sqlstring} AND NOT EXISTS(SELECT 1 FROM public.partner_operations_current s\n CROSS JOIN LATERAL jsonb_to_recordset(report->'stores') r(site text,actor text,tag text,used int,slots int,state text,contents text,xyz text)\n WHERE session_name=${session:sqlstring} AND site=${line:sqlstring}) ORDER BY 1"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": []
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 0,
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false,
+            "filterable": false,
+            "minWidth": 54
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 98
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Slots used"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 108
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Free slots"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 108
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "X, Y, Z (m)"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 172
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Running": {
+                        "color": "green",
+                        "index": 0
+                      },
+                      "At target": {
+                        "color": "green",
+                        "index": 1
+                      },
+                      "In use": {
+                        "color": "blue",
+                        "index": 2
+                      },
+                      "Needs input": {
+                        "color": "orange",
+                        "index": 3
+                      },
+                      "Low": {
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "Idle": {
+                        "color": "yellow",
+                        "index": 5
+                      },
+                      "Isolated": {
+                        "color": "purple",
+                        "index": 6
+                      },
+                      "Output full": {
+                        "color": "blue",
+                        "index": 7
+                      },
+                      "Full": {
+                        "color": "orange",
+                        "index": 8
+                      },
+                      "Standby": {
+                        "color": "purple",
+                        "index": 9
+                      },
+                      "Mixed": {
+                        "color": "red",
+                        "index": 10
+                      },
+                      "Empty": {
+                        "color": "red",
+                        "index": 11
+                      },
+                      "Missing": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "Recipe changed": {
+                        "color": "red",
+                        "index": 13
+                      },
+                      "Tripped": {
+                        "color": "red",
+                        "index": 14
+                      },
+                      "Derailed": {
+                        "color": "red",
+                        "index": 15
+                      },
+                      "Self-Driving": {
+                        "color": "green",
+                        "index": 16
+                      },
+                      "Offline": {
+                        "color": "red",
+                        "index": 17
+                      },
+                      "Live": {
+                        "color": "green",
+                        "index": 18
+                      },
+                      "Paused": {
+                        "color": "orange",
+                        "index": 19
+                      },
+                      "Check": {
+                        "color": "orange",
+                        "index": 20
+                      },
+                      "Ready": {
+                        "color": "green",
+                        "index": 21
+                      },
+                      "No bay": {
+                        "color": "yellow",
+                        "index": 22
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Warehouse network",
+          "url": "/d/partner-warehouses/warehouse-network",
+          "targetBlank": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=Windows LAN listener for Satisfactory Foreman
+PartOf=satisfactory-factory.target
+After=satisfactory-job-viewer.service
+[Service]
+User=factory
+WorkingDirectory=/home/factory/satisfactory-assist/satisfactory-ai-partner
+Environment=WSL_INTEROP=/run/WSL/1_interop
+ExecStart=/mnt/c/Users/Factory/AppData/Local/Programs/Python/Python312/python.exe -IB "//wsl.localhost/Ubuntu/home/factory/satisfactory-assist/satisfactory-ai-partner/tools/job-viewer/windows.py" 192.0.2.13 192.0.2.0/24
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=satisfactory-factory.target

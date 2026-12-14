@@ -1,0 +1,209 @@
+{
+ "name": "P2 rail trunk and hub station (save test, tier 7)",
+ "tier": 7,
+ "unlocks": "save",
+ "plannedUnlocks": [
+  "Railway Signalling"
+ ],
+ "mam": "none",
+ "alternates": "none",
+ "region": {
+  "center": [
+   800,
+   -300
+  ],
+  "radiusM": 2000
+ },
+ "hub": [
+  800,
+  -600,
+  100
+ ],
+ "topology": "hub",
+ "targets": [
+  {
+   "item": "Alclad Aluminum Sheet",
+   "rate": 90
+  },
+  {
+   "item": "Aluminum Casing",
+   "rate": 180
+  },
+  {
+   "item": "Copper Ingot",
+   "rate": 240
+  },
+  {
+   "item": "Iron Ingot",
+   "rate": 240
+  },
+  {
+   "item": "Concrete",
+   "rate": 80
+  },
+  {
+   "item": "Quickwire",
+   "rate": 200
+  },
+  {
+   "item": "Silica",
+   "rate": 200
+  }
+ ],
+ "factories": [],
+ "sources": [
+  {
+   "id": "F-P1",
+   "at": [
+    1000,
+    490,
+    98
+   ],
+   "items": {
+    "Alclad Aluminum Sheet": 30,
+    "Aluminum Casing": 60
+   },
+   "plan": "p1-alu",
+   "note": "P1 output dock"
+  },
+  {
+   "id": "F-P4",
+   "at": [
+    1169,
+    560,
+    174
+   ],
+   "items": {
+    "Alclad Aluminum Sheet": 60,
+    "Aluminum Casing": 120
+   },
+   "plan": "p4-alu",
+   "note": "P4 output dock"
+  },
+  {
+   "id": "F-CU5",
+   "at": [
+    1499,
+    80,
+    155
+   ],
+   "items": {
+    "Copper Ingot": 240
+   },
+   "plan": "p5-east"
+  },
+  {
+   "id": "F-FE5",
+   "at": [
+    1249,
+    85,
+    156
+   ],
+   "items": {
+    "Iron Ingot": 240
+   },
+   "plan": "p5-east"
+  },
+  {
+   "id": "F-CN5",
+   "at": [
+    1201,
+    -70,
+    105
+   ],
+   "items": {
+    "Concrete": 80
+   },
+   "plan": "p5-east"
+  },
+  {
+   "id": "F-QW5",
+   "at": [
+    1080,
+    -175,
+    140
+   ],
+   "items": {
+    "Quickwire": 200
+   },
+   "plan": "p5-east"
+  },
+  {
+   "id": "F-SI5",
+   "at": [
+    1901,
+    -140,
+    95
+   ],
+   "items": {
+    "Silica": 200
+   },
+   "plan": "p5-east"
+  }
+ ],
+ "rail": {
+  "network": "trunk",
+  "double": true,
+  "blockM": 400,
+  "stations": [
+   {
+    "id": "TRS1",
+    "at": [
+     -116,
+     -1138,
+     99
+    ]
+   },
+   {
+    "id": "TRS2",
+    "at": [
+     543,
+     -1056,
+     110
+    ]
+   },
+   {
+    "id": "TRS3",
+    "at": [
+     784,
+     -932,
+     94
+    ]
+   },
+   {
+    "id": "TRS4",
+    "at": [
+     1330,
+     -345,
+     83
+    ]
+   }
+  ]
+ },
+ "power": {
+  "source": "grid",
+  "tieIn": [
+   640,
+   -850,
+   100
+  ],
+  "spareMW": 1500,
+  "marginPct": 15,
+  "note": "after P3 (1,700 MW to the grid); an input, not read from the save"
+ },
+ "modes": [
+  "belt",
+  "train"
+ ],
+ "minLinkM": {
+  "train": 300
+ },
+ "existing": {
+  "usedNodes": "exclude"
+ },
+ "notes": [
+  "the trunk joins the save's stations TRS1-TRS4 and a station at every source's dock",
+  "the hub station is central storage near the HUB; segments are straight lines between stations, the route is laid by hand"
+ ],
+ "maxBeltM": 500
+}

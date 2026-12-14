@@ -1,0 +1,16 @@
+{
+  "module": "SFS Foundry x3: steel ingot production (iron ore + coal in, steel ingots out)",
+  "context": "Will be repeated 6x along a main road; the player wants the factory district to look like a real, modern industrial park.",
+  "must": [
+    "front lower tier stays passable for belts (open or Gate)",
+    "a title sign that says what the module makes, readable from the road",
+    "label where inputs and outputs are",
+    "FICSIT orange used as an accent, not everywhere"
+  ],
+  "prefer": [
+    "visual rhythm on the long faces (alternate solid and glazed bays, pilasters)",
+    "glazing so the machines are visible from the road",
+    "restraint: no unnecessary pieces (material cost)"
+  ],
+  "avoid": ["blank monotonous walls", "clashing colours", "signs that cover ports"]
+}

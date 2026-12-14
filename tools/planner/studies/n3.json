@@ -1,0 +1,77 @@
+{
+  "name": "N3 \u00b7 North cooling hall \u00b7 First line",
+  "mam": "none",
+  "alternates": "none",
+  "hub": "none",
+  "unlocks": "save",
+  "region": {
+    "center": [
+      888,
+      884
+    ],
+    "radiusM": 260
+  },
+  "power": {
+    "source": "grid",
+    "tieIn": [
+      1004,
+      888.03,
+      118.79
+    ],
+    "spareMW": 100,
+    "marginPct": 25,
+    "note": "Circuit 3 via tower 4. Pressurizer in service upstream. Check peak loads and field pole locations before energizing."
+  },
+  "targets": [
+    {
+      "item": "Cooling System",
+      "rate": 2.4
+    }
+  ],
+  "factories": [
+    {
+      "id": "F-N3",
+      "layout": "block",
+      "item": "Cooling System",
+      "at": [
+        888,
+        884,
+        136
+      ],
+      "inputs": {
+        "Nitrogen Gas": {
+          "supply": "external",
+          "rate": 60,
+          "stock": 2400,
+          "note": "N1 outlet 42 northbound. Outlet 40 supplies N2."
+        },
+        "Water": {
+          "supply": "external",
+          "rate": 12,
+          "stock": 720,
+          "note": "Water well 13 via outlet 81 at 25% clock. Reserve head lift."
+        },
+        "Alclad Aluminum Sheet": {
+          "supply": "external",
+          "rate": 24,
+          "stock": 1440,
+          "note": "P1 via freight. Allocate 1440 sheets for one hour."
+        },
+        "Copper Sheet": {
+          "supply": "external",
+          "rate": 14.4,
+          "stock": 864,
+          "note": "Hamburg via freight. Protect circuit board demand first."
+        },
+        "Rubber": {
+          "supply": "external",
+          "rate": 4.8,
+          "stock": 288,
+          "note": "Hamburg via freight. Protect the propulsion stage."
+        }
+      },
+      "machineAisleM": 4,
+      "fieldYaw": 0
+    }
+  ]
+}

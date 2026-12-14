@@ -1,0 +1,59 @@
+{
+  "name": "W1 · Eastern copper and wiring",
+  "mam": "none",
+  "alternates": "none",
+  "hub": "none",
+  "unlocks": "save",
+  "region": {
+    "center": [
+      1564,
+      16
+    ],
+    "radiusM": 460
+  },
+  "power": {
+    "source": "grid",
+    "tieIn": [
+      1488,
+      299,
+      156
+    ],
+    "spareMW": 180,
+    "marginPct": 25,
+    "note": "P1 quartz feeder pole 2147133822 on circuit 3. Feeder installed. The Mk.2 miner draws an additional 15 MW."
+  },
+  "targets": [
+    {
+      "item": "Automated Wiring",
+      "rate": 5
+    }
+  ],
+  "factories": [
+    {
+      "id": "F-W1",
+      "beltUpgrades": {"Mk2": "Mk4"},
+      "item": "Automated Wiring",
+      "layout": "block",
+      "at": [
+        1564,
+        16,
+        168
+      ],
+      "fieldYaw": 90,
+      "inputs": {
+        "Steel Pipe": {
+          "supply": "external",
+          "rate": 15,
+          "stock": 0,
+          "note": "Take surplus from Hamburg. Preserve motor and frame feeds."
+        },
+        "Copper Ore": {
+          "supply": "external",
+          "rate": 120,
+          "stock": 0,
+          "note": "Dedicated Mk.2 miner at eastern pure node 513. Protect the existing western copper supply."
+        }
+      }
+    }
+  ]
+}

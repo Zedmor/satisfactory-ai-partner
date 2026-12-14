@@ -1,0 +1,18 @@
+work_center,item,unit,rate,equipment,per_machine,dedicated,clock_pct,live_capacity,extra,inputs,coproducts
+Extraction,Bauxite,items,120,Miner Mk.2 · normal,120,1,100,0,1,,
+Extraction,Coal,items,60,Miner Mk.2 · impure,60,1,100,0,1,,
+Extraction,Raw Quartz,items,60,Miner Mk.2 · normal,120,1,50,0,1,,
+Extraction,Copper Ore,items,10,Miner Mk.2 · pure,240,1,4.167,0,1,,
+Extraction,Fresh Water,m³,120,Water Extractor,120,1,100,0,1,,
+Receiving,Copper Ingot,items,10,Smelter,30,1,33.333,0,1,10 Copper Ore,
+Wet hall,Alumina Solution · fresh,m³,80,Refinery,120,1,66.667,0,1,80 Bauxite + 120 m³ fresh Water,33⅓ Silica
+Wet hall,Alumina Solution · reclaim,m³,40,Refinery,120,1,33.333,0,1,40 Bauxite + 60 m³ return Water,16⅔ Silica
+Wet hall,Aluminum Scrap,items,180,Refinery,360,1,50,0,1,120 m³ Alumina Solution + 60 Coal,60 m³ Water
+Dry hall,Silica,items,100,Constructor,37.5,3,88.889,0,3,60 Raw Quartz,Average clock; build 100/100/66⅔%
+Dry hall,Aluminum Ingot,items,120,Foundry,60,2,100,0,2,180 Aluminum Scrap + 150 Silica,
+Finishing,Aluminum Casing,items,60,Constructor,60,1,100,0,1,90 Aluminum Ingot,
+Finishing,Alclad Aluminum Sheet,items,30,Assembler,30,1,100,0,1,30 Aluminum Ingot + 10 Copper Ingot,
+Utility extraction,Crude Oil,m³,120,Oil Extractor · normal,120,1,100,0,1,Dedicated normal oil node,
+Power house,Fuel,m³,80,Refinery,40,2,100,0,2,120 m³ Crude Oil,60 Polymer Resin
+Power house,Gross electrical supply,MW,1000,Fuel-Powered Generator,250,4,100,0,4,80 m³ Fuel,
+Utility yard,Resin disposal,items,60,AWESOME Sink · dedicated Mk.2 belt,120,1,100,0,1,60 Polymer Resin,Belt has 120/min capacity

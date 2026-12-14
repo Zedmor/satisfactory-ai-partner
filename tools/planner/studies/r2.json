@@ -1,0 +1,63 @@
+{
+  "name": "R2 · Hamburg electronics annex",
+  "mam": "none",
+  "alternates": "none",
+  "hub": "none",
+  "unlocks": "save",
+  "region": {
+    "center": [
+      740,
+      -684
+    ],
+    "radiusM": 510
+  },
+  "power": {
+    "source": "grid",
+    "tieIn": [
+      637.3935,
+      -715.3354,
+      130.405
+    ],
+    "spareMW": 140,
+    "marginPct": 25,
+    "note": "West feed from pole 2147434451. Check the free socket and circuit 3 under load. Admission allowance 140 MW. Existing E1 roof doubles as floor."
+  },
+  "targets": [
+    {
+      "item": "Computer",
+      "rate": 3.5
+    }
+  ],
+  "factories": [
+    {
+      "id": "F-R2",
+      "item": "Computer",
+      "layout": "block",
+      "at": [
+        740,
+        -684,
+        158
+      ],
+      "inputs": {
+        "Circuit Board": {
+          "supply": "external",
+          "rate": 14,
+          "stock": 3660,
+          "note": "Pilot issue from the board buffer with separate production reserve. Additional capacity required for continuous use."
+        },
+        "Cable": {
+          "supply": "external",
+          "rate": 28,
+          "stock": 0,
+          "note": "C2 dispatch. Protect the milestone and R1 inventory floors."
+        },
+        "Plastic": {
+          "supply": "external",
+          "rate": 56,
+          "stock": 0,
+          "note": "Expansion supply target. Commission on measured surplus only. No sustained feed claimed."
+        }
+      }
+    }
+  ]
+}

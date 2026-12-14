@@ -1,0 +1,34 @@
+{
+  "type": "object", "additionalProperties": false,
+  "required": ["name", "rationale", "floor", "band", "pilasters", "faces", "signs"],
+  "properties": {
+    "name": { "type": "string" },
+    "rationale": { "type": "string", "description": "1-3 sentences: design intent and what changed vs the previous round" },
+    "floor": { "enum": ["Concrete", "Asphalt", "none"] },
+    "band": { "enum": ["Orange", "Concrete", "Steel", "none"] },
+    "pilasters": { "type": "boolean" },
+    "faces": {
+      "type": "object", "additionalProperties": false, "required": ["front", "back", "sides"],
+      "properties": {
+        "front": { "$ref": "#/$defs/face" }, "back": { "$ref": "#/$defs/face" }, "sides": { "$ref": "#/$defs/face" }
+      }
+    },
+    "signs": {
+      "type": "object", "additionalProperties": false,
+      "required": ["title", "subtitle", "titlePosition", "titleHeight", "foreground", "background", "portTags"],
+      "properties": {
+        "title": { "type": "string", "maxLength": 24 }, "subtitle": { "type": "string", "maxLength": 24 },
+        "titlePosition": { "enum": ["left", "center", "right"] }, "titleHeight": { "enum": ["top", "mid"] },
+        "foreground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }, "background": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "portTags": { "type": "array", "maxItems": 3, "items": { "type": "object", "additionalProperties": false, "required": ["text", "label", "position"],
+          "properties": { "text": { "type": "string", "maxLength": 16 }, "label": { "type": "string", "maxLength": 16 }, "position": { "enum": ["left", "center", "right"] } } } }
+      }
+    }
+  },
+  "$defs": {
+    "piece": { "enum": ["Concrete", "Window_01", "Window_04", "Gate", "Ficsit", "open"] },
+    "tier": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/$defs/piece" }, "description": "pattern repeated across the 8 m bays of the face" },
+    "face": { "type": "object", "additionalProperties": false, "required": ["lower", "upper"],
+      "properties": { "lower": { "$ref": "#/$defs/tier" }, "upper": { "$ref": "#/$defs/tier" } } }
+  }
+}

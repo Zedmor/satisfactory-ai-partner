@@ -1,0 +1,364 @@
+"""Build a closed, static publication from approved factory data. No direct directory uploads."""
+
+import concurrent.futures
+import hashlib
+import io
+import json
+import math
+import re
+import subprocess
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from PIL import Image
+
+from cloud import STATE
+from news import attach_covers, illustrate, rss
+from scene import scene
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+BANNED = re.compile(
+    r"(?:https?://|localhost|[a-z]:[\\/]|/home/|/mnt/|/Users/|\.sav\b|@|(?:\d{1,3}\.){3}\d{1,3}\b|(?<![\d.])\d{17,20}\b|discord\.gg|AKIA[A-Z0-9]{16}|-----BEGIN )",
+    re.IGNORECASE,
+)
+
+
+def read(name):
+    return json.loads((HERE / name).read_text())
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def encode(obj):
+    text = json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    if BANNED.search(text):
+        raise ValueError("Private data pattern detected, publication stopped")
+    return text.replace("<", r"\u003c").encode()
+
+
+def local(url):
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            raise ValueError("Local inputs cannot redirect")
+
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect)
+    with opener.open("http://127.0.0.1:" + url, timeout=15) as response:
+        return response.read(32 * 1024 * 1024)
+
+
+def warehouse():
+    """Read the same two tables as Grafana, discarding labels and hidden fields."""
+    panels = json.loads(
+        (ROOT / "infra/factory-dashboards/partner-warehouses.json").read_text()
+    )["panels"]
+    tables = {}
+    for name, title, columns in [
+        ("stores", "All storage", "Location Bins Empty Full Used Missing"),
+        ("bays", "Central stock", "Material Bay State Target Overflow Outside Blocked"),
+    ]:
+        query = next(p for p in panels if p["title"].startswith(title))["targets"][0]
+        query["rawSql"] = (
+            query["rawSql"]
+            .replace("${session:sqlstring}", "'test'")
+            .replace("${product:sqlstring}", "''")
+        )
+        payload = json.dumps(
+            {"queries": [query], "from": "now-30m", "to": "now"}
+        ).encode()
+        request = urllib.request.Request(
+            "http://127.0.0.1:3030/api/ds/query",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(request, timeout=10) as response:
+            frame = json.load(response)["results"]["A"]["frames"][0]
+        names = [f["name"] for f in frame["schema"]["fields"]]
+        keep = columns.split() + (["In bay"] if name == "bays" else [])
+        tables[name] = [
+            {k: row[names.index(k)] for k in keep}
+            for row in zip(*frame["data"]["values"], strict=True)
+        ]
+    return tables
+
+
+def telemetry():
+    raw = json.loads(
+        subprocess.check_output([ROOT / "scripts/factory-flow", "--json"], timeout=20)
+    )
+    fields = [
+        "site",
+        "item",
+        "stage",
+        "unit",
+        "units",
+        "active",
+        "actual",
+        "mean",
+        "capacity",
+        "storage",
+        "inputs",
+        "blocked",
+        "trend",
+    ]
+    lines = [{k: l[k] for k in fields} for l in raw["lines"]]
+    power = {}
+    for metric in ("power_capacity", "power_consumed"):
+        params = {
+            "query": "sum(" + metric + '{session_name="test"})',
+            "start": int(raw["at"]) - 3600,
+            "end": int(raw["at"]),
+            "step": 60,
+        }
+        rows = json.loads(
+            local("19090/api/v1/query_range?" + urllib.parse.urlencode(params))
+        )["data"]["result"]
+        points = [
+            (int(t), round(float(n), 1))
+            for t, n in rows[0]["values"]
+            if math.isfinite(float(n))
+        ]
+        if raw["at"] - points[-1][0] > 100:
+            raise ValueError("No current power reading")
+        power[metric] = points
+    return {
+        "at": raw["at"],
+        "paused": raw["paused"],
+        "lines": lines,
+        "power": power,
+        "elevator": raw["elevator"],
+    }
+
+
+def queue(board, catalog):
+    jobs = []
+    for entry in board["jobs"]:
+        key = entry["id"]
+        if key not in catalog:
+            # User-defined job titles, notes and IDs need separate review.
+            continue
+        title, area = catalog[key]
+        if entry["state"] not in (
+            "waiting",
+            "running",
+            "done",
+            "failed",
+            "cancelled",
+            "blocked",
+            "ready",
+            "paused",
+            "queued",
+            "review",
+            "active",
+            "pending",
+        ):
+            raise ValueError("Unknown work order state")
+        jobs.append(
+            {
+                "id": key,
+                "title": title,
+                "area": area,
+                "at": int(entry.get("completed") or entry["changed"]),
+                "rank": int(entry["rank"]),
+                "state": entry["state"],
+                "deps": [v for v in entry["deps"] if v in catalog],
+            }
+        )
+    if not jobs:
+        raise ValueError("No recognized work orders")
+    return jobs
+
+
+def approved_reports():
+    catalog = read("reports.json")
+    jobs = read("jobs.json")
+    for receipt in (ROOT / "bridge/.report-state").glob("*.json"):
+        if not re.fullmatch("[a-z0-9-]{3,54}", receipt.stem):
+            continue
+        try:
+            opt = json.loads(receipt.read_text()).get("showcase")
+        except (AttributeError, ValueError, OSError):
+            continue
+        if (
+            isinstance(opt, list)
+            and len(opt) == 2
+            and opt[0] in jobs
+            and re.fullmatch("[a-f0-9]{64}", str(opt[1]))
+        ):
+            catalog[receipt.stem] = opt
+    return catalog
+
+
+def reports(catalog):
+    cache = STATE / "reports.json"
+    cards = json.loads(cache.read_text()) if cache.exists() else {}
+    # Fetch only site-report messages with an explicit local receipt. No channel history read.
+    pending = [
+        k for k, (_, sha) in catalog.items() if cards.get(k, {}).get("digest") != sha
+    ]
+    if pending:
+        result = subprocess.check_output(
+            ["node", "--env-file=bridge/.env", HERE / "reports.mjs", *pending],
+            cwd=ROOT,
+            timeout=120,
+        )
+        for card in map(json.loads, result.splitlines()):
+            if card["digest"] != catalog[card["key"]][1]:
+                raise ValueError("Discord post changed since review")
+            cards[card["key"]] = card
+        cache.write_bytes(encode(cards))
+    rows = []
+    for key, (job, expected) in catalog.items():
+        card = cards[key]
+        pair = [card["title"], card["text"]]
+        if digest(encode(pair)) != expected:
+            raise ValueError("Unapproved Discord report")
+        rows.append(
+            {
+                "job": job,
+                "at": card["at"],
+                "title": pair[0],
+                "text": pair[1].split("\n\nDiscord control")[0],
+            }
+        )
+    return rows
+
+
+def photo(pair):
+    uri, sha = pair
+    if not re.fullmatch("[a-f0-9]{64}", sha) or not re.fullmatch(
+        "/(?:field|archive)/[a-z0-9-]+/[A-Za-z0-9._-]+\\.png", uri
+    ):
+        raise ValueError("Unexpected image path")
+    folder = STATE / "images"
+    folder.mkdir(exist_ok=True)
+    output = folder / (sha + ".webp")
+    if not output.exists():
+        raw = (
+            (STATE / "reviewed" / (sha + ".png")).read_bytes()
+            if uri.startswith("/archive/")
+            else local("8652" + uri)
+        )
+        if digest(raw) != sha:
+            raise ValueError(f"Review updated image before approval {uri}")
+        with Image.open(io.BytesIO(raw), formats=["PNG"]) as img:
+            img.thumbnail((1920, 1440))
+            clean = img.convert("RGB")
+            clean.info.clear()
+            encoded = io.BytesIO()
+            clean.save(encoded, format="WEBP", quality=87, method=4)
+            cache = encoded.getvalue()
+            output.write_bytes(cache)
+            output.with_suffix(".sha256").write_text(digest(cache))
+    blob = output.read_bytes()
+    if output.with_suffix(".sha256").read_text() != digest(blob):
+        raise ValueError("Corrupt image cache")
+    return uri, "images/" + digest(blob)[:24] + ".webp", blob
+
+
+def releases(files, catalog, images, folder):
+    """Only exact reviewed artifacts may leave the machine. Paths come from IDs."""
+    seen = set()
+    items = []
+    for entry in catalog:
+        key, sha = entry["id"], entry["sha"]
+        if (
+            not re.fullmatch("[a-z][a-z0-9-]{1,42}", key)
+            or key in seen
+            or not re.fullmatch("[a-f0-9]{64}", sha)
+        ):
+            raise ValueError("Invalid save catalog")
+        seen.add(key)
+        src = folder / (key + ".sav")
+        if src.is_symlink() or not 500_000 < src.stat().st_size < 64_000_000:
+            raise ValueError("Invalid checkpoint")
+        data = src.read_bytes()
+        if digest(data) != sha:
+            raise ValueError("Unreviewed checkpoint")
+        files[f"saves/{key}-{sha[:12]}.sav"] = data
+        items.append(dict(entry, size=len(data), cover=images["history"][key]))
+    return sorted(items, key=lambda s: -s["at"])
+
+
+def build(domain="example.org", *, feed_identity=None):
+    STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
+    board = json.loads(local("8652/api/board"))
+    jobs = queue(board, read("jobs.json"))
+    catalog = approved_reports()
+    stories = reports(catalog)
+    files = {}
+    images = {}
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        for uri, path, data in pool.map(
+            photo,
+            ((uri, approval["sha256"]) for uri, approval in read("media.json").items()),
+        ):
+            files[path] = data
+            images.setdefault(uri.split("/")[2], {})[Path(uri).stem] = path
+    plans, saved = scene(files, images, read("plans.json"), encode)
+    report = telemetry()
+    if abs(board["time"] - time.time()) > 180:
+        raise ValueError("Stale job board")
+    sites = read("sites.json")
+    attach_covers(jobs, images, sites)
+    panels = read("illustrations.json")
+    for key, story in zip(catalog, stories, strict=True):
+        illustrate(story, panels.get(key, []), images, sites)
+    model = dict(
+        sites=sites,
+        saves=releases(files, read("saves.json"), images, STATE / "checkpoints"),
+        **report,
+        **warehouse(),
+        jobs=jobs,
+        reports=stories,
+        media=images,
+        plans=plans,
+        saved=saved,
+    )
+    for name in (
+        "app.js",
+        "style.css",
+        "feature.js",
+        "feature.css",
+        "operations.js",
+        "operations.css",
+    ):
+        files[name] = (HERE / "web" / name).read_bytes()
+    html = (HERE / "web/index.html").read_bytes()
+    if html.count(b"__FACTORY__") != 1:
+        raise ValueError("Missing snapshot")
+    files["feed.xml"] = rss(model, domain, identity=feed_identity)
+    if domain != "example.org":
+        url = f"https://{domain}/"
+        tags = (
+            f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:url" content="{url}">\n'
+            '<meta property="og:title" content="The AI Foreman · Satisfactory Factory Dispatch">\n'
+            '<meta property="og:description" content="How an AI took over a Satisfactory factory. Follow the build from the first save to the Space Elevator, inspect the evidence and run the tools.">\n'
+        )
+        hero = images.get("oil", {}).get("o2-main")
+        if hero:
+            tags += f'<meta property="og:image" content="{url}{hero}">\n'
+        html = html.replace(b"</head>", tags.encode() + b"</head>")
+    files["index.html"] = html.replace(b"__FACTORY__", encode(model))
+    if (
+        len(files) > 700
+        or sum(len(v) for k, v in files.items() if not k.startswith("saves/"))
+        > 100 * 1024**2
+        or sum(map(len, files.values())) > 400 * 1024**2
+    ):
+        raise ValueError("Unexpected site size")
+    return files
+
+
+if __name__ == "__main__":
+    files = build()
+    for key, data in files.items():
+        path = STATE / "preview" / key
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    print(len(files), "objects", sum(map(len, files.values())) // 1024, "KiB")

@@ -1,0 +1,83 @@
+{
+ "target": "Circuit Board",
+ "ratePerMin": 15.0,
+ "solver": {
+  "engine": "HiGHS via scipy.optimize.milp",
+  "alternates": "none",
+  "tier": null,
+  "buy": [
+   "Copper Sheet",
+   "Plastic"
+  ],
+  "moduleSize": 0,
+  "limits": {},
+  "stage1": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "stage2": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "maximized": null,
+  "rawCostWeighted": 90.0,
+  "recipesConsidered": 99
+ },
+ "steps": [
+  {
+   "item": "Circuit Board",
+   "itemClass": "Desc_CircuitBoard_C",
+   "recipe": "Circuit Board",
+   "recipeClass": "Recipe_CircuitBoard_C",
+   "alternate": false,
+   "machine": "Assembler",
+   "machineClass": "Build_AssemblerMk1_C",
+   "tag": "AS",
+   "footprint": [
+    10,
+    15,
+    11
+   ],
+   "level": 1,
+   "machinesExact": 2.0,
+   "machines": 2,
+   "clock": 1.0,
+   "ratePerMin": 15.0,
+   "stage": 1,
+   "depth": 0,
+   "modules": null,
+   "perModule": null,
+   "moduleCells": 1,
+   "powerMW": 30.0,
+   "inputs": [
+    {
+     "item": "Copper Sheet",
+     "itemClass": "Desc_CopperSheet_C",
+     "raw": true,
+     "perMin": 30.0,
+     "belt": "Mk1"
+    },
+    {
+     "item": "Plastic",
+     "itemClass": "Desc_Plastic_C",
+     "raw": true,
+     "perMin": 60.0,
+     "belt": "Mk1"
+    }
+   ],
+   "outBelt": "Mk1"
+  }
+ ],
+ "raw": [
+  {
+   "item": "Copper Sheet",
+   "perMin": 30.0,
+   "minersMk2Normal": 1
+  },
+  {
+   "item": "Plastic",
+   "perMin": 60.0,
+   "minersMk2Normal": 1
+  }
+ ],
+ "surplus": [],
+ "totals": {
+  "machines": 2,
+  "modules": null,
+  "powerMW": 30.0
+ }
+}

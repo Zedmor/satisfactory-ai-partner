@@ -1,0 +1,1136 @@
+{
+  "uid": "partner-stock",
+  "title": "Inventory & stock",
+  "description": "Pooled container stock, remaining slots and storage locations for the selected factory.",
+  "tags": [
+    "factory-operations"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "30s",
+  "time": {
+    "from": "now-48h",
+    "to": "now"
+  },
+  "links": [
+    {
+      "type": "link",
+      "title": "Central warehouse",
+      "url": "/d/partner-hamburg/central-warehouse",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Warehouse network",
+      "url": "/d/partner-warehouses/warehouse-network",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "dashboards",
+      "title": "Factory dashboards",
+      "asDropdown": true,
+      "tags": [
+        "factory-operations"
+      ],
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Locate selected item",
+      "url": "/d/partner-locator/item-locator?var-session=${session:percentencode}&var-item=${stock_item:percentencode}&var-pioneer=${pioneer:percentencode}",
+      "icon": "external link",
+      "targetBlank": false
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "type": "query",
+        "name": "server",
+        "label": "FRM server",
+        "query": "SELECT DISTINCT url FROM public.cache WHERE url NOT ILIKE '%fakeserver%' ORDER BY url",
+        "definition": "SELECT DISTINCT url FROM public.cache WHERE url NOT ILIKE '%fakeserver%' ORDER BY url",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {},
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false
+      },
+      {
+        "type": "query",
+        "name": "session",
+        "label": "Save session",
+        "query": "SELECT DISTINCT session_name FROM public.cache WHERE url NOT ILIKE '%fakeserver%' AND url = ${server:sqlstring} ORDER BY session_name",
+        "definition": "SELECT DISTINCT session_name FROM public.cache WHERE url NOT ILIKE '%fakeserver%' AND url = ${server:sqlstring} ORDER BY session_name",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {},
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false
+      },
+      {
+        "type": "query",
+        "name": "stock_item",
+        "label": "Stock detail",
+        "query": "WITH balances AS (\n  SELECT max(i->>'Name') AS __text, i->>'ClassName' AS __value, sum((i->>'Amount')::numeric) AS quantity\nFROM public.cache\nCROSS JOIN LATERAL jsonb_array_elements(data->'Inventory') AS i\nWHERE metric = 'storageInv' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}\nGROUP BY i->>'ClassName'\n  UNION ALL\n  SELECT max(item_name), item_class, 0::numeric\n  FROM public.partner_stock_snapshot\n  WHERE session_name = ${session:sqlstring} AND scope = 'storage' AND (SELECT count(DISTINCT url) = 1 AND min(url) = ${server:sqlstring}\n       FROM public.cache WHERE url NOT ILIKE '%fakeserver%' AND session_name = ${session:sqlstring})\n    AND $__timeFilter(sampled_at)\n  GROUP BY item_class\n)\nSELECT __text, __value FROM (\n  SELECT max(__text) AS __text, __value, max(quantity) AS total FROM balances GROUP BY __value\n  UNION ALL SELECT 'All storage', '__all_stock__', NULL\n) choices ORDER BY total DESC NULLS LAST, __text",
+        "definition": "WITH balances AS (\n  SELECT max(i->>'Name') AS __text, i->>'ClassName' AS __value, sum((i->>'Amount')::numeric) AS quantity\nFROM public.cache\nCROSS JOIN LATERAL jsonb_array_elements(data->'Inventory') AS i\nWHERE metric = 'storageInv' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}\nGROUP BY i->>'ClassName'\n  UNION ALL\n  SELECT max(item_name), item_class, 0::numeric\n  FROM public.partner_stock_snapshot\n  WHERE session_name = ${session:sqlstring} AND scope = 'storage' AND (SELECT count(DISTINCT url) = 1 AND min(url) = ${server:sqlstring}\n       FROM public.cache WHERE url NOT ILIKE '%fakeserver%' AND session_name = ${session:sqlstring})\n    AND $__timeFilter(sampled_at)\n  GROUP BY item_class\n)\nSELECT __text, __value FROM (\n  SELECT max(__text) AS __text, __value, max(quantity) AS total FROM balances GROUP BY __value\n  UNION ALL SELECT 'All storage', '__all_stock__', NULL\n) choices ORDER BY total DESC NULLS LAST, __text",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {},
+        "options": [],
+        "refresh": 2,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false
+      },
+      {
+        "type": "query",
+        "name": "pioneer",
+        "label": "Pioneer",
+        "query": "WITH choices AS (\nSELECT player_name AS __text, player_id AS __value FROM public.partner_map_players WHERE url=${server:sqlstring} AND session_name=${session:sqlstring}\n)\nSELECT __text, __value FROM choices\nUNION ALL SELECT 'No active pioneer', '__none__' WHERE NOT EXISTS (SELECT FROM choices)\nORDER BY 1",
+        "definition": "WITH choices AS (\nSELECT player_name AS __text, player_id AS __value FROM public.partner_map_players WHERE url=${server:sqlstring} AND session_name=${session:sqlstring}\n)\nSELECT __text, __value FROM choices\nUNION ALL SELECT 'No active pioneer', '__none__' WHERE NOT EXISTS (SELECT FROM choices)\nORDER BY 1",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {},
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false,
+        "sort": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Storage at a glance",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 2,
+      "title": "Stored items",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 5,
+        "h": 4
+      },
+      "description": "Sum of quantities inside storage containers and personal storage boxes.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT sum((i->>'Amount')::numeric) AS items\nFROM public.cache\nCROSS JOIN LATERAL jsonb_array_elements(data->'Inventory') AS i\nWHERE metric = 'storageInv' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "locale",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Item types in stock",
+      "type": "stat",
+      "gridPos": {
+        "x": 5,
+        "y": 1,
+        "w": 5,
+        "h": 4
+      },
+      "description": "Distinct item classes with a positive balance.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(DISTINCT i->>'ClassName') FILTER (WHERE (i->>'Amount')::numeric > 0) AS types\nFROM public.cache\nCROSS JOIN LATERAL jsonb_array_elements(data->'Inventory') AS i\nWHERE metric = 'storageInv' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "locale",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Slot occupancy",
+      "type": "stat",
+      "gridPos": {
+        "x": 10,
+        "y": 1,
+        "w": 5,
+        "h": 4
+      },
+      "description": "Used slots divided by all reported slots. Amber starts at 80% and red at 100%.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT 100.0 * sum((data->>'SlotsUsed')::int) / nullif(sum((data->>'Slots')::int), 0) AS occupancy\nFROM public.cache\nWHERE metric = 'storageInv' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "percent",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "blue"
+              },
+              {
+                "value": 80,
+                "color": "orange"
+              },
+              {
+                "value": 100,
+                "color": "red"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Containers at slot limit",
+      "type": "stat",
+      "gridPos": {
+        "x": 15,
+        "y": 1,
+        "w": 5,
+        "h": 4
+      },
+      "description": "Every slot is occupied. A partial stack can still accept more of its item.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(*) FILTER (WHERE (data->>'Slots')::int > 0 AND (data->>'SlotsUsed')::int >= (data->>'Slots')::int) AS containers\nFROM public.cache\nWHERE metric = 'storageInv' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "locale",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 1,
+                "color": "orange"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 12,
+      "title": "Stock sample age",
+      "type": "stat",
+      "gridPos": {
+        "x": 20,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "description": "Seconds since the latest storage collector heartbeat. Amber after three missed 30-second intervals.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT extract(epoch FROM now() - max(sampled_at)) AS age\nFROM public.partner_stock_heartbeat\nWHERE session_name = ${session:sqlstring} AND scope = 'storage' AND (SELECT count(DISTINCT url) = 1 AND min(url) = ${server:sqlstring}\n       FROM public.cache WHERE url NOT ILIKE '%fakeserver%' AND session_name = ${session:sqlstring})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "s",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "blue"
+              },
+              {
+                "value": 90,
+                "color": "orange"
+              }
+            ]
+          },
+          "noValue": "No sample"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "Stock on hand",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 7,
+      "title": "Material balances",
+      "type": "satisfactory-locatorping-panel",
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 11,
+        "h": 9
+      },
+      "description": "Click a material to show its stock history and the containers holding it. Balances are pooled across the selected session.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT max(i->>'Name') AS \"Material\", i->>'ClassName' AS item, url AS server, session_name AS session, sum((i->>'Amount')::numeric) AS \"Quantity\"\nFROM public.cache\nCROSS JOIN LATERAL jsonb_array_elements(data->'Inventory') AS i\nWHERE metric = 'storageInv' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}\nGROUP BY url, session_name, i->>'ClassName'\nORDER BY \"Quantity\" DESC, \"Material\""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Quantity"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "locale"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "gauge",
+                  "mode": "basic",
+                  "valueDisplayMode": "text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "stockView": "materials"
+      }
+    },
+    {
+      "id": 8,
+      "title": "Stock history · ${stock_item:text}",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 11,
+        "y": 6,
+        "w": 13,
+        "h": 9
+      },
+      "description": "Pooled quantity at each completed collection. Gaps indicate missing item or collector samples. Sessions must identify a single live server for collector history.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT h.sampled_at AS \"time\", sum(s.quantity) AS \"Stored items\"\nFROM public.partner_stock_heartbeat AS h\nLEFT JOIN public.partner_stock_snapshot AS s\n  ON (s.session_name, s.scope, s.sampled_at) = (h.session_name, h.scope, h.sampled_at)\n AND (${stock_item:sqlstring} = '__all_stock__' OR s.item_class = ${stock_item:sqlstring})\nWHERE h.session_name = ${session:sqlstring} AND h.scope = 'storage'\n  AND (SELECT count(DISTINCT url) = 1 AND min(url) = ${server:sqlstring}\n       FROM public.cache WHERE url NOT ILIKE '%fakeserver%' AND session_name = ${session:sqlstring})\n  AND $__timeFilter(h.sampled_at)\nGROUP BY h.sampled_at\nORDER BY h.sampled_at"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: items",
+          "decimals": 1,
+          "min": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "showPoints": "auto",
+            "pointSize": 4,
+            "insertNulls": 90000,
+            "spanNulls": false,
+            "axisCenteredZero": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "type": "table",
+      "title": "${stock_item:text}  ·  where the stock sits",
+      "description": "Select a material here to inspect its producers, containers and Sink routes. Outside includes reserved stock. In machines counts outputs only. These readings use the most recent live survey sample and can differ from the storage table by one poll.",
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 24,
+        "h": 5
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT item AS \"Material\",bay AS \"Bay\",state AS \"State\",ready AS \"In bay\",goal AS \"Target\",overflow AS \"Overflow\",other_hub AS \"Other HM-1\",outside AS \"Outside\",buffer AS \"In machines\",code FROM public.partner_routing s CROSS JOIN LATERAL jsonb_to_recordset(report->'coverage') r(item text,code text,bay text,goal int,ready int,state text,outside int,overflow int,other_hub int,machines int,\"full\" int,buffer numeric)\n WHERE session_name=${session:sqlstring} AND sampled_at BETWEEN now()-interval '100 seconds' AND now() AND (code=${stock_item:sqlstring} OR ${stock_item:sqlstring}='__all_stock__') ORDER BY outside DESC,item"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": []
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 0,
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false,
+            "filterable": false,
+            "minWidth": 54
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Bay"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 116
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "In bay"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 97
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Target"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 98
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Overflow"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 102
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Other HM-1"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 112
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Outside"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "In machines"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 124
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Running": {
+                        "color": "green",
+                        "index": 0
+                      },
+                      "At target": {
+                        "color": "green",
+                        "index": 1
+                      },
+                      "In use": {
+                        "color": "blue",
+                        "index": 2
+                      },
+                      "Needs input": {
+                        "color": "orange",
+                        "index": 3
+                      },
+                      "Low": {
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "Idle": {
+                        "color": "yellow",
+                        "index": 5
+                      },
+                      "Isolated": {
+                        "color": "purple",
+                        "index": 6
+                      },
+                      "Output full": {
+                        "color": "blue",
+                        "index": 7
+                      },
+                      "Full": {
+                        "color": "orange",
+                        "index": 8
+                      },
+                      "Standby": {
+                        "color": "purple",
+                        "index": 9
+                      },
+                      "Mixed": {
+                        "color": "red",
+                        "index": 10
+                      },
+                      "Empty": {
+                        "color": "red",
+                        "index": 11
+                      },
+                      "Missing": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "Recipe changed": {
+                        "color": "red",
+                        "index": 13
+                      },
+                      "Tripped": {
+                        "color": "red",
+                        "index": 14
+                      },
+                      "Derailed": {
+                        "color": "red",
+                        "index": 15
+                      },
+                      "Self-Driving": {
+                        "color": "green",
+                        "index": 16
+                      },
+                      "Offline": {
+                        "color": "red",
+                        "index": 17
+                      },
+                      "Live": {
+                        "color": "green",
+                        "index": 18
+                      },
+                      "Paused": {
+                        "color": "orange",
+                        "index": 19
+                      },
+                      "Check": {
+                        "color": "orange",
+                        "index": 20
+                      },
+                      "Ready": {
+                        "color": "green",
+                        "index": 21
+                      },
+                      "No bay": {
+                        "color": "yellow",
+                        "index": 22
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Material"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Inspect production routes",
+                    "url": "/d/partner-warehouses/warehouse-network?var-product=${__data.fields.code}",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Bay"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Inspect this bay",
+                    "url": "/d/partner-hamburg/central-warehouse?var-bay=${__value.raw}&from=${__from}&to=${__to}",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "code"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "links": []
+    },
+    {
+      "id": 9,
+      "type": "row",
+      "title": "Find stock and free slots",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 10,
+      "title": "Where to pick up · ${stock_item:text}",
+      "type": "satisfactory-locatorping-panel",
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 6
+      },
+      "description": "Click a Container ID to send its live location to the selected pioneer. Map coordinates are in metres.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT url AS server, session_name AS session, ${pioneer:sqlstring}::text AS pioneer, ${stock_item:sqlstring}::text AS item,\n       data->>'ID' AS \"Container ID\", data->>'Name' AS \"Container\",\n       sum((i->>'Amount')::numeric) AS \"Quantity\", round((data#>>'{location,x}')::numeric / 100) AS \"Map X\",\n       round((data#>>'{location,y}')::numeric / 100) AS \"Map Y\"\nFROM public.cache\nCROSS JOIN LATERAL jsonb_array_elements(data->'Inventory') AS i\nWHERE metric = 'storageInv' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring} AND (${stock_item:sqlstring} = '__all_stock__' OR i->>'ClassName' = ${stock_item:sqlstring}) AND (i->>'Amount')::numeric > 0\nGROUP BY url, session_name, data\nORDER BY \"Quantity\" DESC, \"Container ID\""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Quantity"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "locale"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Map X"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: m"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Map Y"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: m"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "stockView": "containers"
+      }
+    },
+    {
+      "id": 11,
+      "title": "Container pressure and contents · ${stock_item:text}",
+      "type": "satisfactory-locatorping-panel",
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 24,
+        "h": 11
+      },
+      "description": "Container pressure and all contents for containers holding the selected material. Select All storage to include empty containers. Click a Container ID for a Foreman ping.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT url AS server, session_name AS session, ${pioneer:sqlstring}::text AS pioneer, ${stock_item:sqlstring}::text AS item,\n       data->>'ID' AS \"Container ID\", data->>'Name' AS \"Container\",\n       (data->>'Slots')::int - (data->>'SlotsUsed')::int AS \"Free slots\", 100.0 * (data->>'SlotsUsed')::int / nullif((data->>'Slots')::int, 0) AS \"Occupied\",\n       coalesce((SELECT string_agg(format('%s × %s', i->>'Name', i->>'Amount'), ', ' ORDER BY (i->>'Amount')::numeric DESC, i->>'Name')\n                 FROM jsonb_array_elements(data->'Inventory') i), 'Empty') AS \"Contents\"\nFROM public.cache\nWHERE metric = 'storageInv' AND url NOT ILIKE '%fakeserver%'\n  AND url = ${server:sqlstring} AND session_name = ${session:sqlstring}\n  AND (${stock_item:sqlstring} = '__all_stock__' OR EXISTS (\n    SELECT FROM jsonb_array_elements(data->'Inventory') i\n    WHERE i->>'ClassName' = ${stock_item:sqlstring} AND (i->>'Amount')::numeric > 0))\nORDER BY \"Occupied\" DESC NULLS LAST, \"Container ID\""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Occupied"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "blue"
+                    },
+                    {
+                      "value": 80,
+                      "color": "orange"
+                    },
+                    {
+                      "value": 100,
+                      "color": "red"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "gauge",
+                  "mode": "basic",
+                  "valueDisplayMode": "text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Container ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 330
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Free slots"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "stockView": "containers"
+      }
+    }
+  ]
+}

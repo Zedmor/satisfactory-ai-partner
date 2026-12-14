@@ -1,0 +1,18 @@
+[Unit]
+Description=Satisfactory Foreman home job viewer
+After=network.target
+PartOf=satisfactory-factory.target
+[Service]
+User=factory
+WorkingDirectory=/home/factory/satisfactory-assist/satisfactory-ai-partner
+ExecStart=/usr/bin/python3 -IB tools/job-viewer/server.py --home /home/factory/.config/satisfactory-pilot/viewer-home.json
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+MemoryMax=256M
+[Install]
+WantedBy=satisfactory-factory.target

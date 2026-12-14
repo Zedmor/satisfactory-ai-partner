@@ -1,0 +1,955 @@
+{
+  "id": null,
+  "uid": "partner-power",
+  "title": "Power operations",
+  "description": "Inspect load, fuse state and battery reserve for the selected live session. Use the circuit selector to investigate one or more independent grids.",
+  "tags": [
+    "factory-operations"
+  ],
+  "schemaVersion": 40,
+  "version": 1,
+  "editable": true,
+  "timezone": "browser",
+  "graphTooltip": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-48h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "15s",
+      "30s",
+      "1m",
+      "5m"
+    ]
+  },
+  "links": [
+    {
+      "type": "dashboards",
+      "title": "Factory dashboards",
+      "asDropdown": true,
+      "tags": [
+        "factory-operations"
+      ],
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    },
+    {
+      "type": "link",
+      "title": "Fleet overview",
+      "url": "/d/partner-overview/fleet-overview?var-source=${source:percentencode}&var-session=${session:percentencode}",
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "source",
+        "label": "Live source",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "query_result(sort_desc(max by (url) (timestamp(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\"}))))",
+        "query": {
+          "query": "query_result(sort_desc(max by (url) (timestamp(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\"}))))",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "regex": "/url=\"([^\"]+)\"/",
+        "refresh": 1,
+        "sort": 0,
+        "multi": false,
+        "includeAll": false,
+        "hide": 0,
+        "current": {},
+        "options": [],
+        "skipUrlSync": false
+      },
+      {
+        "name": "session",
+        "label": "Session",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "query_result(sort_desc(max by (session_name) (timestamp(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}) or (0 * present_over_time(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}[$__range])))))",
+        "query": {
+          "query": "query_result(sort_desc(max by (session_name) (timestamp(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}) or (0 * present_over_time(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\"}[$__range])))))",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "regex": "/session_name=\"([^\"]+)\"/",
+        "refresh": 2,
+        "sort": 0,
+        "multi": false,
+        "includeAll": false,
+        "hide": 0,
+        "current": {},
+        "options": [],
+        "skipUrlSync": false
+      },
+      {
+        "type": "query",
+        "name": "circuit",
+        "label": "Circuit",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "description": "Independent electrical grids for the live session.",
+        "definition": "label_values(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\"}, circuit_id)",
+        "query": {
+          "query": "label_values(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\"}, circuit_id)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "sort": 3,
+        "hide": 0,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".+",
+        "current": {
+          "selected": false,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": [],
+        "regex": "",
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Selected circuits",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Current draw",
+      "description": "Combined draw across the selected circuits.",
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "sum(power_consumed{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"})",
+          "legendFormat": "Current draw",
+          "format": "time_series",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "megwatt",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Installed capacity",
+      "description": "Combined generation capacity across the selected circuits.",
+      "gridPos": {
+        "x": 6,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "sum(power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"})",
+          "legendFormat": "Installed capacity",
+          "format": "time_series",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "megwatt",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Grids at peak risk",
+      "description": "Count of selected circuits where maximum connected demand exceeds local capacity.",
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "sum(power_max_consumed{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} > bool power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"})",
+          "legendFormat": "Grids at peak risk",
+          "format": "time_series",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 1,
+                "color": "orange"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Tripped fuses",
+      "description": "Count of selected grids reporting a tripped fuse. Check individual fuse states below.",
+      "gridPos": {
+        "x": 18,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "sum(fuse_triggered{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} > bool 0)",
+          "legendFormat": "Tripped fuses",
+          "format": "time_series",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 1,
+                "color": "red"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "Grid loading",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Load as a share of capacity",
+      "description": "Actual draw divided by local generation capacity. The dashed line marks full capacity. Grids with zero capacity have no ratio.",
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 16,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "100 * power_consumed{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} / (power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} > 0)",
+          "legendFormat": "Grid {{circuit_id}}",
+          "format": "time_series",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "transparent"
+              },
+              {
+                "value": 100,
+                "color": "red"
+              }
+            ]
+          },
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 5,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisCenteredZero": false,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "stat",
+      "title": "Fuse state by grid",
+      "description": "A tripped grid needs local power restored. Check its demand margin before resetting the fuse.",
+      "gridPos": {
+        "x": 16,
+        "y": 6,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "fuse_triggered{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"}",
+          "legendFormat": "Grid {{circuit_id}}",
+          "format": "time_series",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 1,
+                "color": "red"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Closed",
+                  "color": "green",
+                  "index": 0
+                },
+                "1": {
+                  "text": "Tripped",
+                  "color": "red",
+                  "index": 1
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "orientation": "horizontal",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 9,
+      "type": "bargauge",
+      "title": "Reserve at current load",
+      "description": "Capacity minus current consumption. Negative values indicate an immediate generation shortfall.",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} - power_consumed{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"}",
+          "legendFormat": "Grid {{circuit_id}}",
+          "format": "time_series",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "megwatt",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "red"
+              },
+              {
+                "value": 0,
+                "color": "green"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "namePlacement": "left",
+        "sizing": "auto",
+        "minVizHeight": 18,
+        "minVizWidth": 8
+      }
+    },
+    {
+      "id": 10,
+      "type": "bargauge",
+      "title": "Reserve at maximum demand",
+      "description": "Capacity minus maximum connected demand. Negative values show where simultaneous startup could overload a grid.",
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "power_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} - power_max_consumed{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"}",
+          "legendFormat": "Grid {{circuit_id}}",
+          "format": "time_series",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "megwatt",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "red"
+              },
+              {
+                "value": 0,
+                "color": "green"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "namePlacement": "left",
+        "sizing": "auto",
+        "minVizHeight": 18,
+        "minVizWidth": 8
+      }
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Battery backup",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 12,
+      "type": "bargauge",
+      "title": "Stored charge",
+      "description": "State of charge for grids with installed storage. Check the flow trend before relying on a low bank.",
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 7,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "battery_percent{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} and (battery_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} > 0)",
+          "legendFormat": "Grid {{circuit_id}}",
+          "format": "time_series",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "red"
+              },
+              {
+                "value": 20,
+                "color": "orange"
+              },
+              {
+                "value": 50,
+                "color": "green"
+              }
+            ]
+          },
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "namePlacement": "left",
+        "sizing": "auto",
+        "minVizHeight": 18,
+        "minVizWidth": 8
+      }
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Battery flow",
+      "description": "Positive power charges a bank. Negative power supplies a grid from storage.",
+      "gridPos": {
+        "x": 7,
+        "y": 22,
+        "w": 10,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "battery_differential{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} and (battery_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} > 0)",
+          "legendFormat": "Grid {{circuit_id}}",
+          "format": "time_series",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "megwatt",
+          "decimals": 1,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 5,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisCenteredZero": true,
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "type": "stat",
+      "title": "Time to empty",
+      "description": "Exporter estimate at the current discharge rate. Banks that are idle or charging show No discharge.",
+      "gridPos": {
+        "x": 17,
+        "y": 22,
+        "w": 7,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "((battery_seconds_empty{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} and (battery_differential{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} < 0)) or ((battery_differential{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} >= bool 0) == 1) * -1) and (battery_capacity{url!=\"\",url!~\"(?i).*fakeserver.*\",session_name!=\"\",url=\"$source\",session_name=\"$session\",circuit_id=~\"${circuit:regex}\"} > 0)",
+          "legendFormat": "Grid {{circuit_id}}",
+          "format": "time_series",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "red"
+              },
+              {
+                "value": 300,
+                "color": "orange"
+              },
+              {
+                "value": 1800,
+                "color": "green"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "No discharge",
+                  "color": "blue",
+                  "index": 0
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "orientation": "horizontal",
+        "wideLayout": true
+      }
+    }
+  ]
+}

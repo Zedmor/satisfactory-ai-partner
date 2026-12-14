@@ -1,0 +1,9 @@
+# Factory dashboard sidebar
+
+The native Grafana menu places Planning directly below Home. Click a section name to open its live folder, or expand its chevron for direct dashboard links. Planning lists Expansion projects and Expansion project plan first. Anonymous Viewers and signed-in users see the sections. Grafana enforces the usual permissions at each dashboard.
+
+From the repository root, run `python3 infra/factory-dashboards/sidebar/sidebar.py --install` after folder and dashboard provisioning. This recreates only Grafana. Run it again after changing dashboard names, URLs, or folder membership. For an isolated preview, pass `--stage DIRECTORY`. Staging writes plugin files and a navigation INI there without changing the running stack.
+
+The installer reads the live Factory operations catalog through Grafana's anonymous search API. It generates a local app per populated folder, with Viewer-accessible page links and the real folder as the app's default destination. The `[navigation.app_sections]` entries place the apps at the root. The monitoring stack's `grafana/factory-sidebar/` directory holds the generated plugins and Compose fragment. The normal Compose override extends that fragment, which inherits the previous Grafana service extension. Existing volumes and unrelated configuration are checked before recreation. The unsigned-plugin allowlist includes the navigation apps alongside the existing plugins.
+
+The installer uses Python 3, PyYAML, and Docker Compose. The source stack lives under `references/satisfactory-monitoring`. It reads no Grafana API credentials. Grafana documents both mechanisms in its [plugin metadata reference](https://grafana.com/developers/plugin-tools/reference/plugin-json/) and [navigation configuration guide](https://grafana.com/docs/grafana/latest/administration/plugin-management/customize-nav-bar/).

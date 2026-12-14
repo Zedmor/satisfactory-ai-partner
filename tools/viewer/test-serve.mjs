@@ -1,0 +1,56 @@
+// Run with node --test tools/viewer/test-serve.mjs. No game or save required.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { mkdtemp, writeFile, rename, rm, utimes } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+test('cached assets revalidate and follow atomic save replacement', {timeout:10000}, async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'viewer-test-'));
+  const doc = JSON.stringify({title:'A', sample:'x'.repeat(5000)});
+  await writeFile(join(dir,'world.json'),doc);
+  await writeFile(join(dir,'test.svg'),'<svg/>');
+  const child = spawn(process.execPath,[fileURLToPath(new URL('./serve.mjs',import.meta.url)),dir,'--port','0']);
+  t.after(async () => {
+    child.kill();
+    await rm(dir,{recursive:true,force:true});
+  });
+  const [line] = await once(child.stdout,'data');
+  const base = String(line).match(/http:\/\/127\.0\.0\.1:\d+/)[0];
+  const url = base+'/data/world.json';
+  const first = await fetch(url,{headers:{'Accept-Encoding':'gzip'}});
+  assert.equal(first.headers.get('Content-Encoding'),'gzip');
+  assert.equal(await first.text(),doc);
+  const etag = first.headers.get('etag');
+  assert.ok(etag);
+  const headers = {'If-None-Match':etag};
+  const repeat = await fetch(url,{headers});
+  assert.equal(repeat.status,304);
+  assert.equal(await repeat.text(),'');
+  const head = await fetch(url,{method:'HEAD',headers:{'Accept-Encoding':'gzip;q=0'}});
+  assert.equal(head.headers.get('content-length'),String(doc.length));
+  assert.equal(head.headers.get('content-encoding'),null);
+  const replacement = doc.replace('"A"','"B"');
+  await writeFile(join(dir,'new.json'),replacement);
+  await rename(join(dir,'new.json'),join(dir,'world.json'));
+  const changed = await fetch(url,{headers});
+  assert.equal(changed.status,200);
+  assert.notEqual(changed.headers.get('etag'),etag);
+  assert.equal(await changed.text(),replacement);
+  const texture = base+'/data/tex-world.jpg';
+  const compact = join(dir,'tex-world-2048.jpg');
+  await writeFile(join(dir,'tex-world.jpg'),'original');
+  assert.equal(await (await fetch(texture+'?max=2048')).text(),'original');
+  await writeFile(compact,'compact');
+  assert.equal(await (await fetch(texture+'?max=2048')).text(),'compact');
+  assert.equal(await (await fetch(texture)).text(),'original');
+  await utimes(compact,1,1);
+  assert.equal(await (await fetch(texture+'?max=2048')).text(),'original');
+  const svg = await fetch(base+'/data/test.svg');
+  assert.match(svg.headers.get('content-security-policy'),/^sandbox/);
+  assert.equal((await fetch(base+'/data/missing.json')).status,404);
+  assert.equal((await fetch(url,{method:'POST'})).status,405);
+});

@@ -1,0 +1,19 @@
+{
+  "phase4-n3-shift-01": [["n3", "N3-dispatch", "Cooling receipts and rocket schedule estimates"], ["n3", "N3-shift", "Temporary 55% setting and return conditions"], ["n3", "N3-blender", "Blender inside the cooling hall"]],
+  "phase4-c8-supplied-01": [["c8", "C8-supplied", "Half-speed accelerator power test"], ["c6", "C6-supply", "Copper supply through Hamburg"]],
+  "phase4-shared-dispatch-01": [["c7", "Shared-dispatch", "Radio and cooling shipments"], ["t2", "T2-docks", "Rocket hall receiving docks"]],
+  "phase4-n3-operating-03": [["n3", "N3-operating", "Cooling flow and operating settings"], ["o2b", "O2B-operating", "Plastic shipments and generator output"]],
+  "phase4-c6-workshop-survey-01": [["c6", "C6-survey", "Workshop site survey"]],
+  "phase4-c6-installed-02": [["c6", "C6-hall", "Copper production hall"], ["c6", "C6-mine", "Copper supply"]],
+  "phase4-c8-receipt-01": [["c8", "C8-ring", "Particle accelerator"], ["t2", "T2-exterior", "Rocket assembly hall"]],
+  "phase4-c8-test-40": [["c8", "C8-curve", "Power during the accelerator trial"]],
+  "phase4-main-grid-duty-01": [["g5", "Main-reserve", "Circuit 3 capacity and demand"], ["g6", "G6-station", "East basin geothermal station"]],
+  "phase4-t2-install-01": [["t2", "T2-exterior", "Rocket assembly hall"], ["t2", "T2-docks", "Receiving docks"]],
+  "phase4-t1-first-dispatch": [["t1", "T1-docks", "Motor dispatch"], ["t1", "T1-belts", "Material handling"]],
+  "phase4-c7-start-01": [["c7", "C7-dock", "Cube dispatch"]],
+  "phase4-e1-complete-01": [["e1", "E1-deliveries", "Two completed delivery orders"]],
+  "o2-34": [["oil", "o2-source", "Crude intake"]],
+  "o2-36": [["oil", "o2-process", "Polymer production"]],
+  "l2-loaded-08": [["l2", "Arrival-at-P1", "Arrival at the works"], ["l2", "Hamburg-station", "Hamburg station"]],
+  "p1-commission-16": [["p1", "P1-freight", "Aluminum works freight connection"], ["l2", "Works-freight-lifts", "Freight lifts"]]
+}

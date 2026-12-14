@@ -1,0 +1,71 @@
+{
+  "name": "C1 · Construction materials · Capacity study",
+  "mam": "none",
+  "alternates": "none",
+  "hub": "none",
+  "unlocks": "save",
+  "region": {
+    "center": [
+      844,
+      -700
+    ],
+    "radiusM": 360
+  },
+  "power": {
+    "source": "grid",
+    "tieIn": [
+      734,
+      -665,
+      147
+    ],
+    "spareMW": 55,
+    "marginPct": 15,
+    "note": "E1 pole 2146587511 has one free connection on circuit 3. Include 12 MW for the external Mk.2 miner and check the feeder route."
+  },
+  "targets": [
+    {
+      "item": "Concrete",
+      "rate": 40
+    },
+    {
+      "item": "Reinforced Iron Plate",
+      "rate": 3
+    }
+  ],
+  "factories": [
+    {
+      "id": "F-C1",
+      "item": "Concrete",
+      "outputs": {
+        "Reinforced Iron Plate": 3
+      },
+      "layout": "block",
+      "at": [
+        844,
+        -700,
+        144
+      ],
+      "inputs": {
+        "Limestone": {
+          "supply": "external",
+          "rate": 120,
+          "stock": 0,
+          "note": "Direct belt from node 439_1. Allow a Mk.2 miner, minimum Mk.2 conveyor and 12 MW outside the hall."
+        },
+        "Iron Plate": {
+          "supply": "external",
+          "rate": 18,
+          "stock": 600,
+          "note": "Dedicated constructor at 613, -818 produces 20 per factory minute. Validate shared demand."
+        },
+        "Screws": {
+          "supply": "external",
+          "rate": 36,
+          "stock": 1500,
+          "note": "Surplus in two storage bins. Replenishment needs verification."
+        }
+      },
+      "fieldYaw": -90
+    }
+  ]
+}

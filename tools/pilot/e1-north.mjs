@@ -1,0 +1,54 @@
+// E1 North. All vectors in game metres, X east, Y south.
+import * as K from '../planner/bp-kit.mjs';
+import {loadGameData,ROOT} from '../planner/savelib.mjs';
+import {stampCost} from '../planner/blueprint-cost.mjs';
+import {conveyorKit} from './conveyor-kit.mjs';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+const folder=fileURLToPath(new URL('../planner/runs/e1/',import.meta.url));
+const read=n=>JSON.parse(fs.readFileSync(folder+'commission/dock-'+n+'.json'));
+const survey=read('survey'),port=survey.ports.Input5;
+assert(!port.connected&&port.direction===0&&Math.abs(port.yaw+89)<.001);
+assert(survey.ports.Input4.connected&&survey.ports.Input6.connected);
+const origin=[706,-932,92],name='HUB-E1-North';
+const end=[port.x/100,port.y/100,port.z/100];
+const [X,Y]=K.add(end,K.mul(K.rot2(-89,[1,0,0]).concat([0]).slice(0,3),2.08));
+const deck=[X,-934,104],start=[X,-930,105];
+const {base,lib,objects,pads,members,runs,small,add,steel,poly,lift,line,checked,finish}=
+ conveyorKit(folder,origin,start,90,1979200000,1);
+const storeLib=new K.TemplateLib(ROOT+'/downloads',['11709']);
+const hold=add(storeLib.get('Build_StorageContainerMk1_C',['11709']),deck);
+K.emptyInventories(hold);
+const slab=lib.get('Build_Foundation_Concrete_8x1_C',['10412','11103','10013','10327','2654','2475']);
+add(slab,[X,-934,103.5]);
+poly([[X,Y,105]]);
+K.connect(hold,'Output1',finish().last,'ConveyorAny0');
+lift(end[2],91);
+poly([end]);
+const {tip,length}=finish();
+assert(K.len(K.sub(tip,end))<.0005);
+const ground=read('ground');
+assert(ground.length===9&&ground.every(o=>o.resolved&&o.z>9300&&o.z<9400));
+const center=[706.25,-933,92.5];
+add(small,center);pads.push({center,small:true,ground:ground[4].z/100});
+steel([706.25,-933,94.25],[706.25,-933,102.45],'mast');
+for(const a of [-1,1]){
+ steel([706.25,-933,99.5],[X+2.6*a,-933,102.45],'knee');
+ steel([X+2.6*a,-937.75,102.73],[X+2.6*a,-930.25,102.73],'stringer');
+}
+steel([X-2.94,-933,102.35],[X+2.94,-933,102.35],'head');
+const bp=K.makeBlueprint(base,name,objects,[2,3,5],'E1 north buffer. Dedicated Phase 4 dispatch to Input 5.');
+bp.header.itemCosts=stampCost(objects,loadGameData().gameData.buildings,lib);
+K.fixStructSizes(objects,bp.header.saveVersion);
+const path='production/F-E1/issue/';
+const w=K.writeBlueprint(bp,folder+path,name),copy=K.loadBlueprint(w.sbp,w.cfg,name);
+const check=K.checkReferences(copy.objects);
+assert.deepEqual(check.errors,[]);
+assert.equal(check.stats.conveyorLinks,6);
+assert.deepEqual(copy.header.itemCosts,bp.header.itemCosts);
+assert.equal(K.emptyInventories({all:copy.objects}),0);
+const cost=Object.fromEntries(copy.header.itemCosts.map(([o,n])=>[K.short(o.pathName),n]));
+const entities=copy.objects.filter(o=>o.transform).length;
+console.log(name,entities,length,cost,deck,Y);
+fs.writeFileSync(folder+'commission/dock.json',JSON.stringify({name,bp:path+name,origin,anchor:[706,-931,92],entities,start,end,deck,pads,members,line,runs,checked,length,cost},null,1)+'\n');

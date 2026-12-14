@@ -1,0 +1,59 @@
+{
+ "project": "L2",
+ "title": "Regional network: hub boxes, district stations and the rail lines that join them to L1's trunk",
+ "note": "High level (docs/23). Hubs are boxes: reserved plots with a rail side, not a design. What stands in a box (HM-1 today, or what follows it) is chosen when its region is built.",
+ "trunkFrom": "runs/l1/masterplan.json",
+ "region": {
+  "center": [800, -300],
+  "radiusM": 2300
+ },
+ "districts": {
+  "spanM": 700,
+  "minWeight": 12,
+  "note": "a district is a group of resource nodes no wider than spanM; weight: impure 1, normal 2, pure 4. Lighter groups are outposts, served by truck"
+ },
+ "regions": {
+  "count": 6,
+  "note": "districts grouped by distance; the group nearest the central hub is the centre, which L1's hub serves"
+ },
+ "network": {
+  "trunkAlpha": 0.5,
+  "branchAlpha": 0.4,
+  "note": "each hub box, then each station box, joins the network where its link costs least plus alpha x the way from there back to the central hub (0: the cheapest tree, 1: the shortest ways). Costs: length, climb past 6 % and water, from the terrain"
+ },
+ "hubBox": {
+  "size": [240, 160],
+  "maxRangeM": 24,
+  "searchM": 450,
+  "note": "a regional hub's plot: room for a hub of two storage floors, its truck court and a second module. The rail side is a long side: a dead-end siding of up to 220 m"
+ },
+ "doorBox": {
+  "size": [160, 60],
+  "maxRangeM": 24,
+  "searchM": 350,
+  "note": "a district's station: a dead-end siding with a station, 2 to 4 freight platforms and the district's output and input docks"
+ },
+ "standard": {
+  "longestTrainM": 160,
+  "blockM": 400,
+  "loopEveryM": 1800,
+  "loopM": 300,
+  "speedMps": 25,
+  "maxGrade": 0.08,
+  "milkRunTrainsPerHour": 4,
+  "doorTrainsPerHour": 2,
+  "sidingTrainsPerHour": 15,
+  "junctionReserveM": [250, 150],
+  "note": "trains an hour each way: a milk run between the central hub and each regional hub every 15 min; a train between a district station and its regional hub every 30 min. A dead-end siding takes one train at a time, about 4 min in, dock and out"
+ },
+ "stages": [
+  {"id": "L1", "title": "L1's trunk and the central hub (planned in L1)", "source": "L1", "why": "the core: TRS3-J-T3-TRS4, the P5 stations and Y-P1, and the spur into the central hub; Railway Signalling bought"},
+  {"id": "S1", "title": "South-east: the P5 east town and its quartz", "regions": ["South-east"], "boxes": ["ST-D03", "ST-D15"], "why": "P5 first: its stations off L1's S-CN5 and S-CU5, the hub box at S-SI5; double the save's TRS3-TRS4 track here"},
+  {"id": "S2", "title": "South: P1, P4 and P9's nitrogen", "regions": ["South"], "why": "the aluminium works at Y-P1 and S-P4, then the trunk to the south hub box and the nitrogen stations"},
+  {"id": "S3", "title": "Centre and P3's oil", "regions": ["Centre"], "boxes": ["ST-D12"], "why": "the branch TRS2-ST-D12 for P3, and the centre's other stations"},
+  {"id": "S4", "title": "West", "regions": ["West"], "why": "the west hub box beside TRS1, its coal and copper"},
+  {"id": "S5", "title": "South-west and East", "regions": ["South-west", "East"], "why": "the long trunk lines, once their resources are needed"},
+  {"id": "S6", "title": "The second ways round (reserved corridors)", "role": "ring", "why": "built when a line they bypass passes 60 % of its capacity"}
+ ],
+ "stagesNote": "stages name the regions of this run (region-plan.md); a box goes to the first stage that lists it, else to its region's stage"
+}

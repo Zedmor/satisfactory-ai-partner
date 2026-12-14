@@ -1,0 +1,37 @@
+Buildable,Count,Ingredient,Total
+Miner Mk.2,4,Portable Miner,8
+Miner Mk.2,4,Encased Industrial Beam,40
+Miner Mk.2,4,Steel Pipe,80
+Miner Mk.2,4,Modular Frame,40
+Water Extractor,1,Copper Sheet,20
+Water Extractor,1,Reinforced Iron Plate,10
+Water Extractor,1,Rotor,10
+Storage Container,6,Iron Plate,60
+Storage Container,6,Iron Rod,60
+Smelter,1,Iron Rod,5
+Smelter,1,Wire,8
+Refinery,3,Motor,30
+Refinery,3,Encased Industrial Beam,30
+Refinery,3,Steel Pipe,90
+Refinery,3,Copper Sheet,60
+Constructor,4,Reinforced Iron Plate,8
+Constructor,4,Cable,32
+Foundry,2,Modular Frame,20
+Foundry,2,Rotor,20
+Foundry,2,Concrete,40
+Assembler,1,Reinforced Iron Plate,8
+Assembler,1,Rotor,4
+Assembler,1,Cable,10
+Core equipment total,,Cable,42
+Core equipment total,,Concrete,40
+Core equipment total,,Copper Sheet,80
+Core equipment total,,Encased Industrial Beam,70
+Core equipment total,,Iron Plate,60
+Core equipment total,,Iron Rod,65
+Core equipment total,,Modular Frame,60
+Core equipment total,,Motor,30
+Core equipment total,,Portable Miner,8
+Core equipment total,,Reinforced Iron Plate,26
+Core equipment total,,Rotor,34
+Core equipment total,,Steel Pipe,170
+Core equipment total,,Wire,8

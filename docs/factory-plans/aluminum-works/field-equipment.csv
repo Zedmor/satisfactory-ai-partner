@@ -1,0 +1,29 @@
+Field buildable,Planned quantity,Item,Quantity
+Miner Mk.2,4,Portable Miner,8
+Miner Mk.2,4,Encased Industrial Beam,40
+Miner Mk.2,4,Steel Pipe,80
+Miner Mk.2,4,Modular Frame,40
+Water Extractor,1,Copper Sheet,20
+Water Extractor,1,Reinforced Iron Plate,10
+Water Extractor,1,Rotor,10
+Oil Extractor,1,Motor,15
+Oil Extractor,1,Encased Industrial Beam,20
+Oil Extractor,1,Cable,60
+Biomass Burner,4,Iron Plate,60
+Biomass Burner,4,Iron Rod,60
+Biomass Burner,4,Wire,100
+Power Switch,3,Quickwire,60
+Power Switch,3,Steel Beam,12
+Power Switch,3,AI Limiter,3
+Fluid Buffer,1,Copper Sheet,10
+Fluid Buffer,1,Modular Frame,5
+AWESOME Sink,1,Reinforced Iron Plate,15
+AWESOME Sink,1,Cable,30
+AWESOME Sink,1,Concrete,45
+Pipeline Pump Mk.1,4,Copper Sheet,8
+Pipeline Pump Mk.1,4,Rotor,8
+Conveyor Splitter,7,Iron Plate,14
+Conveyor Splitter,7,Cable,14
+Conveyor Merger,7,Iron Plate,14
+Conveyor Merger,7,Iron Rod,14
+Pipeline Junction,2,Copper Sheet,10

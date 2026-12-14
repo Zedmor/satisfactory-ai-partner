@@ -1,0 +1,78 @@
+{
+  "phase4-c8-receipt-01": [
+    "p4-pasta",
+    "8bcdfccaf4ee5be49dab2d061f10b98264752353aae48ec5cb3c7c43417ef901"
+  ],
+  "phase4-c7-start-01": [
+    "p4-cubes",
+    "3fceff474b2fc3e0335a2ea3e7cea2aabaa63100574dab0678897aedfb7fc12d"
+  ],
+  "phase4-particle-paid-01": [
+    "p4-particle",
+    "c23ec584d1758a63f636861fa6e12266fa02f9b04884456e79aaba0b2a559299"
+  ],
+  "phase4-t2-install-01": [
+    "p4-rockets",
+    "f721625ccf899c3ef9e2ff2776e014c6065f80151fc16fbb2b44ec603e51b081"
+  ],
+  "phase4-c6-installed-02": [
+    "p4-powder",
+    "5d0ea561ba25d8263b28e508d4774f37e0f866535c5fb42ed5c82aec01f585ce"
+  ],
+  "phase4-c6-workshop-survey-01": [
+    "p4-powder",
+    "fd7f47ecada91edd8d72b017354794b5fa490ac1306fcdb92b357fb527a10222"
+  ],
+  "phase4-c5-first-shipment": [
+    "c5-sheets",
+    "35ac796795e81c712660bb620e13946f8fd9de73d741d106ce470e931bf6173e"
+  ],
+  "phase4-t1-first-dispatch": [
+    "p4-turbo",
+    "77329f84462485fa57896b736367f89e6c3de0a32fe201233c3d39de90786b14"
+  ],
+  "o2-36": [
+    "o2-process",
+    "e17b2137d229fb86a6c9ca18a4a1e9482a509ab63eb0ed603a6e4331f09e0ab8"
+  ],
+  "n1-35": [
+    "p4-nitrogen",
+    "fec2811030a07efc3bc18432cabc327ee74c2443af4fb34971cf1062d0f71d9f"
+  ],
+  "o2-34": [
+    "p4-oil",
+    "b7bae25b4ead7650b880fd884e000b08a85681142c2b8127b428802de2ba71c8"
+  ],
+  "w1-33": [
+    "p4-wiring",
+    "75d32098b652334168105391f04ba2b030b7c7c21cad0edfd99d571f69706baf"
+  ],
+  "e1-32": [
+    "p4-mfg",
+    "30b8fd57af1439cc7fd829f44f12d8304982dcef5876182c9bc95d653406a323"
+  ],
+  "l2-south-01": [
+    "l2-south",
+    "f7650a86f10c2f11ffebdff32f2481d2e8a73fc1a56f5fb22e56dfa5b43061ca"
+  ],
+  "l2-loaded-08": [
+    "l2-trial",
+    "a73d7d5def5915cbde08c1cad26b711e7188f7844cfbc9e83879de5ebfd0a858"
+  ],
+  "p1-hall-09": [
+    "p1-core",
+    "2cd5bcbe23c0669390e64bb05741abdcc130f23857069a11735747c5b2392f9b"
+  ],
+  "p1-water-11": [
+    "p1-water",
+    "fc05c35a62bd88d5523428876175f58f21b3c0a8d73a4c2b0163e68c83193c93"
+  ],
+  "p1-bauxite-12": [
+    "p1-bauxite",
+    "56718c73535f1e1f7378bd0c3d86bd6bb1649366cbaeab6014cf985663c4818e"
+  ],
+  "p1-commission-16": [
+    "p1-live",
+    "122667f9237a6d86c3c81061709e4c0a6c42e3891e17a0cf839ad9178e49c2b7"
+  ]
+}

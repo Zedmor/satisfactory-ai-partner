@@ -1,0 +1,233 @@
+'use strict';
+const $=s=>document.querySelector(s);
+const D=JSON.parse($('#snapshot').textContent);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const time=t=>new Date(t*1000).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const sum=k=>D.lines.reduce((n,l)=>n+l[k],0);
+const active=sum('active'),units=sum('units'), done=D.jobs.filter(j=>j.state==='done').sort((a,b)=>b.at-a.at);
+const open=D.jobs.filter(j=>!['done','cancelled'].includes(j.state)).sort((a,b)=>a.rank-b.rank);
+const job=k=>D.jobs.find(j=>j.id===k);
+const areas=D.sites?.labels||{}, keys=D.sites?.plans||{};
+const plan=a=>D.plans.find(p=>p.name===(keys[a]||a));
+const label=a=>areas[a]||'Factory operations';
+function place(area){
+ const a=area||'factory',p=plan(a),v=D.sites.views?.[a];
+ const target=p?'plan='+encodeURIComponent(p.name):v?'view='+encodeURIComponent(v):'';
+ return target?'<a class="location" href="map.html?'+target+'">'+esc(label(a))+' ↗</a>':'<span class="location">'+esc(label(a))+'</span>';
+}
+const media=a=>{
+ if(a==='l2')return [...Object.entries(D.media.l2||{}),['Hamburg-to-Works-drawing',D.media.p1?.['P1-freight']]].filter(([,src])=>src);
+ if(!a)return [['Factory-telemetry-example',D.media.c8?.['C8-curve']]].filter(([,src])=>src);
+ return Object.entries(D.media[a]||{});
+};
+const image=(path,title)=>'<button class="picture" data-image="'+esc(path)+'" aria-label="Enlarge '+esc(title)+'"><img loading="lazy" decoding="async" src="'+esc(path)+'" alt="'+esc(title)+'"></button>';
+function bar(current,total){return '<div class="progress"><i style="width:'+Math.min(100,100*current/Math.max(total,1))+'%"></i></div>'}
+function goals(){
+ return '<div class="wrap goals">'+D.elevator.map((r,i)=>'<div class="goal '+(r.delivered>=r.goal?'success':'')+'"><small>0'+(i+1)+' &nbsp; / &nbsp; '+(r.delivered>=r.goal?'✓ DELIVERED':Math.floor(100*r.delivered/r.goal)+'%')+'</small><strong>'+esc(r.item)+'</strong><div><b>'+fmt(r.delivered)+'</b> / '+fmt(r.goal)+'</div>'+bar(r.delivered,r.goal)+'</div>').join('')+'</div>';
+}
+function spark(values,color='#83d6be'){
+ if(!values.length)return '';
+ const top=Math.max(.01,...values);
+ return '<svg class="spark" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+values.map((v,i)=>[i*200/(values.length-1||1),46-v*43/top].join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+}
+function grid(){
+ const a=D.power.power_consumed,b=D.power.power_capacity;
+ const draw=a.at(-1)[1],cap=b.at(-1)[1];
+ const max=Math.max(...a.concat(b).map(v=>v[1]));
+ function curve(rows,col){
+  let prev;
+  const d=rows.map(([t,v])=>{const cmd=t-prev<=75?'L':'M';prev=t;return cmd+(t-D.at+3600)/12+' '+(96-v*90/max)}).join(' ');
+  return '<path d="'+d+'" stroke="'+col+'" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/>';
+ }
+ return '<div class="box"><div class="eyebrow">Power · previous hour</div><h3>'+fmt(draw)+' <em>MW drawn</em></h3><svg class="power" viewBox="0 0 300 102" preserveAspectRatio="none" role="img" aria-label="Amber power usage and green capacity in megawatts">'+curve(a,'#ffaf44')+curve(b,'#79d8bd')+'</svg><div class="pair"><span>Capacity</span><b class="mint">'+fmt(cap)+' MW</b></div><div class="pair"><span>Spare across grids</span><b>'+fmt(cap-draw)+' MW</b></div></div>';
+}
+function aside(){
+ return '<aside><div class="box"><div class="eyebrow">Factory snapshot</div><h3>'+active+' <em>/ '+units+' units active</em></h3>'+bar(active,units)+'<div class="pair"><span>Production lines</span><b>'+D.lines.length+'</b></div><div class="pair"><span>Completed orders</span><b>'+done.length+'</b></div><a class="more" href="#operations">Explore operations →</a></div>'+grid()+'<div class="box"><div class="eyebrow">Engineering library</div><h3>'+D.plans.length+' <em>3D plans</em></h3><p>Compare the proposed layout with the saved factory. Select a site to inspect its equipment and materials.</p><a class="more" href="map.html?plan=p1">Visit Aluminum Works ↗</a><p>Save · '+esc(D.saved)+'</p></div></aside>';
+}
+const checkpoints=D.saves||[];
+const feed=[...checkpoints.map(s=>({...s,j:s,source:'Saves',images:[{src:s.cover,caption:'Saved world',alt:s.title+' · saved 3D view',shot:true}]})),...D.reports.map(r=>({...r,j:job(r.job),source:'Discord'})).filter(r=>r.j),...done.map(j=>({j,at:j.at,title:j.title,source:'Completed'}))].sort((a,b)=>b.at-a.at);
+const locations=r=>[...new Set([r.j.area||'factory',...(r.panels||[]).map(p=>p.area)])];
+const reportArt=r=>!r.panels?'':'<div class="gallery plates">'+r.panels.map(p=>'<figure>'+image(p.src,p.caption)+'<figcaption>'+esc(p.caption)+'<br>'+place(p.area)+'</figcaption></figure>').join('')+'</div>';
+// Resolve only reviewed snapshot paths. Photo order is editorial, not filename order.
+const drawings={'model-3d':'3D layout','ga-L1':'Floor plan','pfd':'Process flow diagram','site-plan':'Site plan','site-plan-detail-a':'Site plan detail',
+ 'C8-curve':'Accelerator power trial','C8-field':'Accelerator layout','C6-dispatch':'Copper dispatch','C6-survey':'Workshop survey',
+ 'C7-field':'Assembly layout','C5-services':'Service connections','E1-survey':'Assembly bay survey','E1-deliveries':'Order deliveries',
+ 'P1-freight':'Hamburg freight route','P1-feeder':'Station feeder','P1-bauxite':'Bauxite conveyor','P1-water':'Intake and process water',
+ 'O2-main':'Shore crossing profile','O2-plant':'Polymer plant layout','G3':'Fuel generation plan','G6':'Geothermal connections',
+ 'N1':'Well and feeder','N3-duty':'Water well commissioning','W1':'Wiring hall plan','Propulsion':'Motor and rocket halls'};
+const assets=new Map();
+for(const [area,bank] of Object.entries(D.media)){
+ for(const [name,src] of Object.entries(bank)){
+  const shot=D.sites.photos?.[area]?.[name];
+  assets.set(src,{area,shot:!!shot,caption:shot||drawings[name]||name.replaceAll('-',' ')});
+ }
+}
+function slides(r){
+ const {j}=r,area=j.area||'factory';
+ const panels=r.source==='Completed'?D.reports.filter(report=>report.job===j.id).flatMap(report=>report.panels||[]):r.panels||[];
+ const captions=new Map(panels.map(p=>[p.src,p]));
+ const shots=Object.keys(D.sites.photos?.[area]||{}).map(k=>D.media[area]?.[k]);
+ const extras=D.sites.supplements?.[area]?.map(key=>{
+  const [bank,name]=key.includes('/')?key.split('/'):[area,key];
+  return D.media[bank]?.[name];
+ })??media(j.area).map(([,src])=>src);
+ const annotated=panels.map(p=>p.src);
+ // Keep job-specific views ahead of the site overview. Drawings follow the photos.
+ const order=[D.sites.jobs?.[j.id]&&j.cover,shots[0],...annotated,...shots,...extras,j.cover];
+ const photos=order.filter(src=>assets.get(src)?.shot);
+ const model=extras.find(src=>src&&src===D.media[area]?.['model-3d']);
+ const paths=new Set([...photos,model,...annotated,j.cover,...extras].filter(Boolean));
+ return [...paths].map(src=>{
+  const asset=assets.get(src),panel=captions.get(src);
+  const caption=panel?.caption||asset?.caption||'Site illustration';
+  const site=panel?.area||asset?.area||area;
+  return {src,caption,alt:label(site)+' · '+caption,shot:asset?.shot};
+ });
+}
+const arrow=(direction,d)=>'<button class="slide-'+direction+'" aria-label="'+direction+' image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg></button>';
+function carousel(el,r){
+ const items=r.images??=slides(r),n=items.length;
+ if(!n){el.className='stamp';el.textContent='✓';return}
+ const first=items[r.index??=0];
+ el.innerHTML=image(first.src,first.alt);
+ const button=el.querySelector('.picture'),img=button.querySelector('img');
+ button.setAttribute('aria-haspopup','dialog');
+ img.draggable=false;
+ button.classList.toggle('drawing',!first.shot);
+ if(n===1)return;
+ el.setAttribute('role','group');
+ el.setAttribute('aria-roledescription','carousel');
+ el.setAttribute('aria-label',r.title);
+ el.insertAdjacentHTML('beforeend','<div class="slide-bar">'+arrow('previous','M15 5l-7 7 7 7')+
+  '<div role="status" aria-atomic="true"><span></span><b></b></div>'+arrow('next','M9 5l7 7-7 7')+'</div>');
+ const caption=el.querySelector('[role=status] span'),count=el.querySelector('[role=status] b');
+ function select(index){
+  r.index=(index+n)%n;
+  const item=items[r.index];
+  if(button.dataset.image!==item.src){
+   button.dataset.image=img.src=item.src;
+   img.alt=item.alt;
+   button.setAttribute('aria-label','Enlarge '+item.alt);
+   button.classList.toggle('drawing',!item.shot);
+  }
+  caption.textContent=caption.title=item.caption;
+  count.textContent=(r.index+1)+' / '+n;
+  el.style.setProperty('--progress',(r.index+1)*100/n+'%');
+ }
+ select(r.index);
+ el.querySelector('.slide-previous').onclick=()=>select(r.index-1);
+ el.querySelector('.slide-next').onclick=()=>select(r.index+1);
+ el.onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const moves={ArrowLeft:r.index-1,ArrowRight:r.index+1,Home:0,End:n-1};
+  if(Object.hasOwn(moves,e.key)){e.preventDefault();select(moves[e.key])}
+ };
+ let start,swiped=false;
+ button.onpointerdown=e=>{
+  swiped=false;
+  start=e.isPrimary&&e.pointerType!=='mouse'?e:null;
+ };
+ button.onpointercancel=()=>{start=null};
+ button.onpointerup=e=>{
+  if(start?.pointerId!==e.pointerId)return;
+  const dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)<Math.max(36,Math.abs(dy)*1.5))return;
+  swiped=true;
+  select(r.index+(dx<0?1:-1));
+ };
+ button.onclick=e=>{if(swiped&&e.detail){e.stopPropagation();swiped=false}};
+}
+function news(initial){
+ const sites=[...new Set(feed.flatMap(locations))].sort((a,b)=>label(a).localeCompare(label(b)));
+ $('#content').innerHTML=hero()+goals()+intro()+
+ '<div class="wrap split"><div><div class="row" id="updates"><div class="feed-title"><h2>Build feed</h2><a href="feed.xml" aria-label="Subscribe to the RSS feed">RSS ↗</a></div><div class="tabs"><button class="on">All</button><button>Discord</button><button>Completed</button><button>Saves</button></div></div><div class="tools feed-tools"><input type="search" placeholder="Search build updates" aria-label="Search build updates"><select aria-label="Build site"><option value="">All sites</option>'+sites.map(a=>'<option value="'+esc(a)+'">'+esc(label(a))+'</option>').join('')+'</select><span id="count" role="status"></span></div><div id="feed"></div><button id="more">Show more ↓</button></div>'+aside()+'</div>';
+ let filter='All',limit=7;
+ function show(){
+  const site=$('select').value, term=$('input[type=search]').value.trim().toLowerCase();
+  const list=feed.filter(x=>(!site||locations(x).includes(site))&&
+   [x.title,x.text,x.j.title,x.j.id,...locations(x).map(label),...(x.panels||[]).map(p=>p.caption)].join(' ').toLowerCase().includes(term)).filter(x=>filter==='All'
+   ? x.source!=='Completed'||!D.reports.some(r=>r.job===x.j.id&&Math.abs(r.at-x.at)<3600)
+   : filter===x.source);
+  $('#count').textContent=list.length+' update'+(list.length===1?'':'s');
+  $('#feed').innerHTML=list.slice(0,limit).map(story).join('')||'<p>No matching updates. Try another site, source or keyword.</p>';
+  document.querySelectorAll('#feed .carousel').forEach((el,i)=>carousel(el,list[i]));
+  $('#more').hidden=limit>=list.length;
+ }
+ if(sites.includes(initial))$('select').value=initial;
+ $('select').onchange=()=>{
+  history.replaceState(null,'','#news'+($('select').value?'/'+$('select').value:''));
+  limit=7;show();
+ };
+ $('input[type=search]').oninput=()=>{limit=7;show()};
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{$('.tabs .on').classList.remove('on');b.classList.add('on');filter=b.textContent;limit=7;show()});
+ $('#more').onclick=()=>{limit+=10;show()};show();
+}
+function queue(id){
+ const j=job(id);
+ if(j){
+  const stories=D.reports.filter(r=>r.job===id).sort((a,b)=>b.at-a.at);
+  const location=plan(j.area);
+  const shown=new Set(stories.flatMap(r=>(r.panels||[]).map(p=>p.src)));
+  const other=media(j.area).filter(([,path])=>!shown.has(path));
+  const related=feed.some(x=>locations(x).includes(j.area||'factory'));
+  $('#content').innerHTML='<div class="wrap detail"><a class="more" href="#queue">← Work orders</a><div class="eyebrow">'+esc(j.state)+' · Priority '+j.rank+' · '+time(j.at)+'</div><h1>'+esc(j.title)+'</h1>'+place(j.area)+(location?' &nbsp; <em>Plan center · '+location.center.map(Math.round).join(', ')+' m</em>':'')+
+   checkpointLink(j)+
+   (related?'<p><a class="more" href="#news/'+(j.area||'factory')+'">All updates from this site →</a></p>':'')+
+   (j.deps.length?'<p>Depends on '+j.deps.filter(job).map(k=>'<a href="#queue/'+k+'">'+esc(job(k).title)+'</a>').join(' · ')+'</p>':'')+
+   stories.map(r=>'<div class="report box" id="report-'+Math.round(r.at*1000)+'"><small class="violet">Discord · Satisfactory Foreman &nbsp; / &nbsp; '+time(r.at)+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.text)+'</p>'+reportArt(r)+'</div>').join('')+
+   (other.length?'<h2>Site photos & drawings</h2><div class="gallery">'+other.map(([name,p])=>'<figure>'+image(p,name)+'<figcaption>'+esc(name.replaceAll('-',' '))+'</figcaption></figure>').join('')+'</div>':'')+'</div>';return;
+ }
+ $('#content').innerHTML='<div class="wrap heading"><div class="eyebrow">Foreman · Construction queue</div><h1>Work orders</h1><p>'+open.length+' open by priority &nbsp; / &nbsp; '+done.length+' completed, newest first</p></div><div class="wrap"><div class="tools"><input type="search" placeholder="Find a project" aria-label="Find a project"><select aria-label="Order status"><option>All</option><option>Open</option><option>Completed</option><option>Cancelled</option></select></div><div id="orders"></div></div>';
+ function render(){
+  const key=$('input[type=search]').value.toLowerCase(),f=$('select').value;
+  const lists={Open:open,Completed:done,Cancelled:D.jobs.filter(j=>j.state==='cancelled')};
+  $('#orders').innerHTML=Object.entries(lists).filter(([k])=>f==='All'||f===k).map(([k,v])=>{
+   const items=v.filter(j=>(j.id+' '+label(j.area)+' '+j.title).toLowerCase().includes(key));
+   return items.length?'<h2>'+k+'</h2>'+items.map(j=>'<a class="order" href="#queue/'+j.id+'"><small class="'+(k==='Completed'?'mint':'gold')+'">'+(k==='Open'?'P'+j.rank+' · ':'')+esc(j.state)+'</small><b>'+esc(j.title)+'</b><span>'+time(j.at)+' &nbsp; →</span></a>').join(''):'';
+  }).join('')||'<p>No matching orders.</p>';
+ }
+ $('select').onchange=$('input[type=search]').oninput=render; render();
+}
+function stock(){
+ const assigned=D.bays.filter(b=>b.Bay), low=assigned.filter(b=>['Low','Empty'].includes(b.State));
+ $('#content').innerHTML='<div class="wrap heading"><div class="eyebrow">Grafana · Warehouses</div><h1>Hamburg inventory</h1><p>'+assigned.length+' assigned materials at HM-1. '+low.length+' bays below target or empty. Outside stock can include production buffers reserved for other lines.</p></div>'+warehouseTour(assigned,low)+'<div class="wrap split" id="inventory"><div><div class="tools"><input type="search" placeholder="Find a material" aria-label="Find a material"><select aria-label="Stock level"><option>All materials</option><option>Low or empty</option><option>No bay</option><option>At target</option></select></div><div id="bays"></div></div><aside><div class="box"><div class="eyebrow">Physical storage</div><h3>'+D.stores.reduce((s,v)=>s+v.Bins,0)+' <em>containers</em></h3><a class="more" href="map.html?view=warehouse">See the warehouse in 3D ↗</a>'+D.stores.map(s=>'<div class="pair"><b>'+esc(s.Location)+'</b><span>'+s.Used+'% used</span></div>'+bar(s.Used,100)+'<em>'+s.Bins+' bins · '+s.Empty+' empty · '+s.Full+' full</em>').join('')+'</div></aside></div>';
+ function render(){
+  const f=$('select').value,q=$('input[type=search]').value.toLowerCase();
+  const rows=D.bays.filter(b=>b.Material.toLowerCase().includes(q)&&(f==='All materials'||f===b.State||(f==='Low or empty'&&low.includes(b)))).sort((a,b)=>Number(!!b.Bay)-Number(!!a.Bay));
+  $('#bays').innerHTML='<div class="bay"><small>Material</small><small>Bay</small><small>Stock / goal</small><small>Outside</small></div>'+rows.map(b=>'<a class="bay" href="map.html?stored='+encodeURIComponent(b.Material)+'"><span>'+esc(b.Material)+' ↗</span><span>'+esc(b.Bay||'—')+'</span><span class="'+(low.includes(b)?'gold':b.Bay?'mint':'')+'">'+(b.Bay?fmt(b['In bay'])+' / '+fmt(b.Target):'No bay')+'</span><span>'+fmt(b.Outside)+'</span></a>').join('');
+ }
+ $('select').onchange=$('input[type=search]').oninput=render;render();
+ showWarehouse();
+ document.querySelectorAll('[data-bay]').forEach(b=>b.onclick=()=>{
+   $('select').selectedIndex=0;$('input[type=search]').value=b.dataset.bay;render();$('#inventory').scrollIntoView();
+ });
+}
+
+function route(){
+ const [view,id,report]=location.hash.slice(1).split('/');
+ const page=['queue','operations','stock','how','saves'].includes(view)?view:'news';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('selected',a.hash==='#'+page));
+ if(page==='queue')queue(id);else if(page==='operations')operations();else if(page==='stock')stock();else if(page==='how')how();else if(page==='saves')archive();else news(id);
+ if((page==='saves'||page==='how')&&id&&document.getElementById('chapter-'+id))document.getElementById('chapter-'+id).scrollIntoView();
+ else if(page==='news'&&id&&$('select').value)$('#updates').scrollIntoView();
+ else if(page==='queue'&&report&&document.getElementById('report-'+report))document.getElementById('report-'+report).scrollIntoView();
+ else window.scrollTo(0,0);
+}
+const photo=$('#photo');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-image]');
+ if(!b)return;
+ const alt=b.querySelector('img').alt;
+ photo.querySelector('img').src=b.dataset.image;photo.querySelector('img').alt=alt;
+ photo.querySelector('small').textContent=alt;
+ photo.showModal();
+});
+photo.onclick=e=>{if(e.target===photo||e.target.closest('button'))photo.close()};
+function tick(){
+ const stale=Date.now()/1000-D.at>5400;
+ $('#time').textContent=(stale?'Last available':D.paused?'Game paused':'Snapshot')+' · '+time(D.at);
+ $('#time').classList.toggle('gold',stale);
+}
+tick();setInterval(tick,60000);window.onhashchange=route;route();

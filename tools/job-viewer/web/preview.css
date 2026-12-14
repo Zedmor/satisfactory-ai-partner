@@ -1,0 +1,15 @@
+body:has(.preview[open]){overflow:hidden}
+dialog.preview{color:#f2f7fb;background:#10161b;border:1px solid #455761;padding:0;box-shadow:0 25px 100px #000a;border-radius:12px;width:96vw;max-width:1700px;height:94vh;height:94dvh;max-height:96dvh;overflow:hidden}
+dialog.preview[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.preview::backdrop{background:#010609de}
+.preview .toolbar,.preview .actions{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;padding:8px 15px;background:#172024}
+.preview .caption{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.preview button{font:600 14px system-ui;cursor:pointer;background:#232f35;color:#eff7fb;border:1px solid #47585f;border-radius:8px;padding:0 12px;height:40px;min-width:44px}
+.preview button:hover,.preview button:focus-visible{color:#ffb15e;border-color:#ffb15e}
+.preview .prev,.preview .next,.preview .close{font-size:26px;line-height:1}
+.preview button:disabled{opacity:.3;cursor:default}
+.preview .counter{font-size:14px;font-variant-numeric:tabular-nums}
+.preview .stage{overflow:auto;background:#0d1013;overscroll-behavior:contain}
+.preview .stage img{display:block;max-width:none;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.preview .stage.large img{width:auto;height:auto;min-width:155%;cursor:zoom-out}
+@media(max-width:600px){.preview .toolbar{padding:7px;gap:6px}.preview .caption{font-size:13px}.preview .stage.large img{min-width:220%}}

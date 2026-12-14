@@ -1,0 +1,10 @@
+{
+  "Recipe_IngotCopper_C": "/Game/FactoryGame/Recipes/Smelter/Recipe_IngotCopper.Recipe_IngotCopper_C",
+  "Recipe_Silica_C": "/Game/FactoryGame/Recipes/Constructor/Recipe_Silica.Recipe_Silica_C",
+  "Recipe_LiquidFuel_C": "/Game/FactoryGame/Recipes/OilRefinery/Recipe_LiquidFuel.Recipe_LiquidFuel_C",
+  "Recipe_AluminumCasing_C": "/Game/FactoryGame/Recipes/Constructor/Recipe_AluminumCasing.Recipe_AluminumCasing_C",
+  "Recipe_AluminumSheet_C": "/Game/FactoryGame/Recipes/Constructor/Recipe_AluminumSheet.Recipe_AluminumSheet_C",
+  "Recipe_IngotAluminum_C": "/Game/FactoryGame/Recipes/Smelter/Recipe_IngotAluminum.Recipe_IngotAluminum_C",
+  "Recipe_AluminaSolution_C": "/Game/FactoryGame/Recipes/OilRefinery/Recipe_AluminaSolution.Recipe_AluminaSolution_C",
+  "Recipe_AluminumScrap_C": "/Game/FactoryGame/Recipes/OilRefinery/Recipe_AluminumScrap.Recipe_AluminumScrap_C"
+}

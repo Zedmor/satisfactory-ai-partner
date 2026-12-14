@@ -1,0 +1,9 @@
+{"type": "object", "additionalProperties": false, "required": ["scores", "overall", "verdict", "issues", "changes"],
+ "properties": {
+  "scores": {"type": "object", "additionalProperties": false, "required": ["flow", "capacity", "space", "access", "buildability", "documentation"],
+   "properties": {"flow": {"type": "number"}, "capacity": {"type": "number"}, "space": {"type": "number"}, "access": {"type": "number"}, "buildability": {"type": "number"}, "documentation": {"type": "number"}}},
+  "overall": {"type": "number"},
+  "verdict": {"type": "string"},
+  "issues": {"type": "array", "items": {"type": "string"}},
+  "changes": {"type": "array", "items": {"type": "string"}}
+ }}

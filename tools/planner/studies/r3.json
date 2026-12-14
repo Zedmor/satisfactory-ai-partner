@@ -1,0 +1,26 @@
+{
+  "name": "R3 · Hamburg circuit board expansion · design",
+  "mam": "none",
+  "alternates": "none",
+  "hub": "none",
+  "unlocks": "save",
+  "region": {"center": [752,-688], "radiusM": 510},
+  "power": {
+    "source": "grid",
+    "tieIn": [689.5,-677,165],
+    "spareMW": 75,
+    "marginPct": 25,
+    "note": "Design budget only. R2 west pole 2146348435 has one spare socket. Route outside the facade. Recheck circuit 3 reserve under load before connection."
+  },
+  "targets": [{"item":"Circuit Board", "rate":20}],
+  "factories": [{
+    "id":"F-R3",
+    "item":"Circuit Board",
+    "layout":"block",
+    "at":[752,-688,176],
+    "inputs":{
+      "Plastic":{"supply":"external","rate":80,"stock":0,"note":"Future second polymer line on node 459. Protect Line A supply to R2. No sustained allocation yet."},
+      "Copper Sheet":{"supply":"external","rate":40,"stock":0,"note":"Stage from Hamburg after reserving build stock. Confirm 40/min replacement supply before continuous service."}
+    }
+  }]
+}

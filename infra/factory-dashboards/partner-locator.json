@@ -1,0 +1,782 @@
+{
+  "uid": "partner-locator",
+  "title": "Item locator",
+  "description": "Find stored items, machine buffers and producers on the game map. The pioneer arrow shows facing. Bearings in the results point from the selected pioneer to each building.",
+  "tags": [
+    "factory-operations"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "5s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "links": [
+    {
+      "type": "dashboards",
+      "title": "Factory dashboards",
+      "asDropdown": true,
+      "tags": [
+        "factory-operations"
+      ],
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "type": "query",
+        "name": "server",
+        "label": "FRM server",
+        "query": "SELECT DISTINCT url FROM public.cache WHERE url NOT ILIKE '%fakeserver%' ORDER BY url",
+        "definition": "SELECT DISTINCT url FROM public.cache WHERE url NOT ILIKE '%fakeserver%' ORDER BY url",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {},
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false
+      },
+      {
+        "type": "query",
+        "name": "session",
+        "label": "Save session",
+        "query": "SELECT DISTINCT session_name FROM public.cache WHERE url NOT ILIKE '%fakeserver%' AND url = ${server:sqlstring} ORDER BY session_name",
+        "definition": "SELECT DISTINCT session_name FROM public.cache WHERE url NOT ILIKE '%fakeserver%' AND url = ${server:sqlstring} ORDER BY session_name",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {},
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false
+      },
+      {
+        "type": "query",
+        "name": "item",
+        "label": "Item",
+        "query": "WITH choices AS (\nSELECT max(item_name) AS __text, item_class AS __value\nFROM public.partner_item_locations WHERE url=${server:sqlstring} AND session_name=${session:sqlstring} AND (kind='Production' OR quantity>0)\nGROUP BY item_class\n)\nSELECT __text, __value FROM choices\nUNION ALL SELECT 'No observed items', '__none__' WHERE NOT EXISTS (SELECT FROM choices)\nORDER BY 1",
+        "definition": "WITH choices AS (\nSELECT max(item_name) AS __text, item_class AS __value\nFROM public.partner_item_locations WHERE url=${server:sqlstring} AND session_name=${session:sqlstring} AND (kind='Production' OR quantity>0)\nGROUP BY item_class\n)\nSELECT __text, __value FROM choices\nUNION ALL SELECT 'No observed items', '__none__' WHERE NOT EXISTS (SELECT FROM choices)\nORDER BY 1",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {
+          "text": "Circuit Board",
+          "value": "Desc_CircuitBoard_C"
+        },
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false,
+        "sort": 0
+      },
+      {
+        "type": "query",
+        "name": "pioneer",
+        "label": "Pioneer",
+        "query": "WITH choices AS (\nSELECT player_name AS __text, player_id AS __value FROM public.partner_map_players WHERE url=${server:sqlstring} AND session_name=${session:sqlstring}\n)\nSELECT __text, __value FROM choices\nUNION ALL SELECT 'No active pioneer', '__none__' WHERE NOT EXISTS (SELECT FROM choices)\nORDER BY 1",
+        "definition": "WITH choices AS (\nSELECT player_name AS __text, player_id AS __value FROM public.partner_map_players WHERE url=${server:sqlstring} AND session_name=${session:sqlstring}\n)\nSELECT __text, __value FROM choices\nUNION ALL SELECT 'No active pioneer', '__none__' WHERE NOT EXISTS (SELECT FROM choices)\nORDER BY 1",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {},
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false,
+        "sort": 0
+      },
+      {
+        "name": "show",
+        "label": "Show",
+        "type": "custom",
+        "query": "All,Storage,Production,Machine input,Machine output",
+        "current": {
+          "text": "All",
+          "value": "All"
+        },
+        "options": [
+          {
+            "text": "All",
+            "value": "All",
+            "selected": true
+          },
+          {
+            "text": "Storage",
+            "value": "Storage",
+            "selected": false
+          },
+          {
+            "text": "Production",
+            "value": "Production",
+            "selected": false
+          },
+          {
+            "text": "Machine input",
+            "value": "Machine input",
+            "selected": false
+          },
+          {
+            "text": "Machine output",
+            "value": "Machine output",
+            "selected": false
+          }
+        ],
+        "includeAll": false,
+        "multi": false
+      },
+      {
+        "type": "query",
+        "name": "site",
+        "label": "Destination",
+        "query": "SELECT label AS __text, id AS __value FROM (\n    SELECT 0 AS priority, 'All locations' AS label, '*' AS id\n    UNION ALL\n    SELECT DISTINCT 1, building || ' · ' || round(x_m) || ', ' || round(y_m) || ' m', building_id\n    FROM public.partner_item_directions(${server:sqlstring},${session:sqlstring},${item:sqlstring},${pioneer:sqlstring}) WHERE (${show:sqlstring}='All' OR kind=${show:sqlstring})\n) sites ORDER BY priority, label, id",
+        "definition": "SELECT label AS __text, id AS __value FROM (\n    SELECT 0 AS priority, 'All locations' AS label, '*' AS id\n    UNION ALL\n    SELECT DISTINCT 1, building || ' · ' || round(x_m) || ', ' || round(y_m) || ' m', building_id\n    FROM public.partner_item_directions(${server:sqlstring},${session:sqlstring},${item:sqlstring},${pioneer:sqlstring}) WHERE (${show:sqlstring}='All' OR kind=${show:sqlstring})\n) sites ORDER BY priority, label, id",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "current": {
+          "text": "All locations",
+          "value": "*"
+        },
+        "options": [],
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "skipUrlSync": false,
+        "sort": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "geomap",
+      "title": "${item:text} · location map",
+      "description": "Gold squares are storage, blue circles are producers and purple markers are machine buffers. The yellow triangle marks your pioneer. Its pink tip points in the direction you are facing. Select a destination to draw its straight-line bearing.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 19
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "I",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT ((x_m*100+324698.832031)/750000.664062*(360.0/4096))::double precision AS longitude, -degrees(atan(sinh(radians(((y_m*100+375000)/750000*(360.0/4096))::double precision)))) AS latitude, building AS \"Building\", kind AS \"Location type\", round(quantity,1) AS \"On hand\",\n       distance_m AS \"Distance (m)\", bearing AS \"Go\", round(x_m) AS \"X (m)\", round(y_m) AS \"Y (m)\", round(z_m) AS \"Z (m)\"\nFROM public.partner_item_directions(${server:sqlstring},${session:sqlstring},${item:sqlstring},${pioneer:sqlstring}) WHERE kind='Machine input' AND (${show:sqlstring}='All' OR kind=${show:sqlstring}) AND (${site:sqlstring}='*' OR building_id=${site:sqlstring}) ORDER BY distance_m NULLS LAST, building_id"
+        },
+        {
+          "refId": "O",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT ((x_m*100+324698.832031)/750000.664062*(360.0/4096))::double precision AS longitude, -degrees(atan(sinh(radians(((y_m*100+375000)/750000*(360.0/4096))::double precision)))) AS latitude, building AS \"Building\", kind AS \"Location type\", round(quantity,1) AS \"On hand\",\n       distance_m AS \"Distance (m)\", bearing AS \"Go\", round(x_m) AS \"X (m)\", round(y_m) AS \"Y (m)\", round(z_m) AS \"Z (m)\"\nFROM public.partner_item_directions(${server:sqlstring},${session:sqlstring},${item:sqlstring},${pioneer:sqlstring}) WHERE kind='Machine output' AND (${show:sqlstring}='All' OR kind=${show:sqlstring}) AND (${site:sqlstring}='*' OR building_id=${site:sqlstring}) ORDER BY distance_m NULLS LAST, building_id"
+        },
+        {
+          "refId": "S",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT ((x_m*100+324698.832031)/750000.664062*(360.0/4096))::double precision AS longitude, -degrees(atan(sinh(radians(((y_m*100+375000)/750000*(360.0/4096))::double precision)))) AS latitude, building AS \"Building\", kind AS \"Location type\", round(quantity,1) AS \"On hand\",\n       distance_m AS \"Distance (m)\", bearing AS \"Go\", round(x_m) AS \"X (m)\", round(y_m) AS \"Y (m)\", round(z_m) AS \"Z (m)\"\nFROM public.partner_item_directions(${server:sqlstring},${session:sqlstring},${item:sqlstring},${pioneer:sqlstring}) WHERE kind='Storage' AND (${show:sqlstring}='All' OR kind=${show:sqlstring}) AND (${site:sqlstring}='*' OR building_id=${site:sqlstring}) ORDER BY distance_m NULLS LAST, building_id"
+        },
+        {
+          "refId": "M",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT ((x_m*100+324698.832031)/750000.664062*(360.0/4096))::double precision AS longitude, -degrees(atan(sinh(radians(((y_m*100+375000)/750000*(360.0/4096))::double precision)))) AS latitude, building AS \"Building\", kind AS \"Location type\", round(rate,1) AS \"Output/min\", round(capacity,1) AS \"Capacity/min\",\n       distance_m AS \"Distance (m)\", bearing AS \"Go\", round(x_m) AS \"X (m)\", round(y_m) AS \"Y (m)\", round(z_m) AS \"Z (m)\"\nFROM public.partner_item_directions(${server:sqlstring},${session:sqlstring},${item:sqlstring},${pioneer:sqlstring}) WHERE kind='Production' AND (${show:sqlstring}='All' OR kind=${show:sqlstring}) AND (${site:sqlstring}='*' OR building_id=${site:sqlstring}) ORDER BY distance_m NULLS LAST, building_id"
+        },
+        {
+          "refId": "R",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "WITH destination AS (\n    SELECT x_m, y_m FROM public.partner_item_directions(${server:sqlstring},${session:sqlstring},${item:sqlstring},${pioneer:sqlstring}) WHERE ${site:sqlstring}<>'*' AND building_id=${site:sqlstring} AND (${show:sqlstring}='All' OR kind=${show:sqlstring}) LIMIT 1\n), origin AS (SELECT x_m,y_m FROM public.partner_map_players WHERE url=${server:sqlstring} AND session_name=${session:sqlstring} AND player_id=${pioneer:sqlstring})\nSELECT ((x_m*100+324698.832031)/750000.664062*(360.0/4096))::double precision AS longitude, -degrees(atan(sinh(radians(((y_m*100+375000)/750000*(360.0/4096))::double precision)))) AS latitude FROM (\n    SELECT 1 AS seq,o.* FROM origin o WHERE EXISTS (SELECT 1 FROM destination)\n    UNION ALL SELECT 2,d.* FROM destination d WHERE EXISTS (SELECT 1 FROM origin)\n) points ORDER BY seq"
+        },
+        {
+          "refId": "P",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT ((x_m*100+324698.832031)/750000.664062*(360.0/4096))::double precision AS longitude, -degrees(atan(sinh(radians(((y_m*100+375000)/750000*(360.0/4096))::double precision)))) AS latitude, heading::double precision AS rotation, player_name AS \"Pioneer\", public.partner_compass(heading) AS \"Facing\",\n       concat_ws(' · ',player_name,public.partner_compass(heading)) AS caption,\n       round(x_m) AS \"X (m)\",round(y_m) AS \"Y (m)\",round(z_m) AS \"Z (m)\" FROM public.partner_map_players WHERE url=${server:sqlstring} AND session_name=${session:sqlstring} AND player_id=${pioneer:sqlstring}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "basemap": {
+          "type": "xyz",
+          "name": "Satisfactory terrain",
+          "config": {
+            "url": "https://satisfactory-map.featheredtoast.com/map/{z}/{x}/{y}.png",
+            "attribution": "Satisfactory terrain · featheredtoast",
+            "maxZoom": 18
+          }
+        },
+        "view": {
+          "id": "fit",
+          "allLayers": true,
+          "padding": 35,
+          "zoom": 17
+        },
+        "controls": {
+          "showZoom": true,
+          "mouseWheelZoom": true,
+          "showAttribution": true
+        },
+        "layers": [
+          {
+            "type": "route",
+            "name": "Direct bearing",
+            "location": {
+              "mode": "coords",
+              "latitude": "latitude",
+              "longitude": "longitude"
+            },
+            "filterData": {
+              "id": "byRefId",
+              "options": "R"
+            },
+            "config": {
+              "style": {
+                "color": {
+                  "fixed": "#F5E3A9"
+                },
+                "lineWidth": 2,
+                "opacity": 0.8
+              }
+            },
+            "tooltip": false
+          },
+          {
+            "name": "Machine input",
+            "type": "markers",
+            "filterData": {
+              "id": "byRefId",
+              "options": "I"
+            },
+            "location": {
+              "mode": "coords",
+              "latitude": "latitude",
+              "longitude": "longitude"
+            },
+            "tooltip": true,
+            "config": {
+              "showLegend": false,
+              "style": {
+                "color": {
+                  "fixed": "#D79FE7"
+                },
+                "size": {
+                  "fixed": 8
+                },
+                "symbol": {
+                  "fixed": "img/icons/marker/square.svg",
+                  "mode": "fixed"
+                },
+                "opacity": 0.95,
+                "rotation": {
+                  "fixed": 0,
+                  "mode": "mod"
+                }
+              }
+            }
+          },
+          {
+            "name": "Machine output",
+            "type": "markers",
+            "filterData": {
+              "id": "byRefId",
+              "options": "O"
+            },
+            "location": {
+              "mode": "coords",
+              "latitude": "latitude",
+              "longitude": "longitude"
+            },
+            "tooltip": true,
+            "config": {
+              "showLegend": false,
+              "style": {
+                "color": {
+                  "fixed": "#CEB4FF"
+                },
+                "size": {
+                  "fixed": 10
+                },
+                "symbol": {
+                  "fixed": "img/icons/marker/circle.svg",
+                  "mode": "fixed"
+                },
+                "opacity": 0.95,
+                "rotation": {
+                  "fixed": 0,
+                  "mode": "mod"
+                }
+              }
+            }
+          },
+          {
+            "name": "Storage",
+            "type": "markers",
+            "filterData": {
+              "id": "byRefId",
+              "options": "S"
+            },
+            "location": {
+              "mode": "coords",
+              "latitude": "latitude",
+              "longitude": "longitude"
+            },
+            "tooltip": true,
+            "config": {
+              "showLegend": false,
+              "style": {
+                "color": {
+                  "fixed": "#FFB34F"
+                },
+                "size": {
+                  "fixed": 14
+                },
+                "symbol": {
+                  "fixed": "img/icons/marker/square.svg",
+                  "mode": "fixed"
+                },
+                "opacity": 0.95,
+                "rotation": {
+                  "fixed": 0,
+                  "mode": "mod"
+                }
+              }
+            }
+          },
+          {
+            "name": "Production",
+            "type": "markers",
+            "filterData": {
+              "id": "byRefId",
+              "options": "M"
+            },
+            "location": {
+              "mode": "coords",
+              "latitude": "latitude",
+              "longitude": "longitude"
+            },
+            "tooltip": true,
+            "config": {
+              "showLegend": false,
+              "style": {
+                "color": {
+                  "fixed": "#57C4FF"
+                },
+                "size": {
+                  "fixed": 15
+                },
+                "symbol": {
+                  "fixed": "img/icons/marker/circle.svg",
+                  "mode": "fixed"
+                },
+                "opacity": 0.95,
+                "rotation": {
+                  "fixed": 0,
+                  "mode": "mod"
+                }
+              }
+            }
+          },
+          {
+            "name": "Last reported pioneer",
+            "type": "markers",
+            "filterData": {
+              "id": "byRefId",
+              "options": "P"
+            },
+            "location": {
+              "mode": "coords",
+              "latitude": "latitude",
+              "longitude": "longitude"
+            },
+            "tooltip": true,
+            "config": {
+              "showLegend": false,
+              "style": {
+                "color": {
+                  "fixed": "#FFFFFF"
+                },
+                "size": {
+                  "fixed": 19
+                },
+                "symbol": {
+                  "fixed": "../img/icons/satisfactory/pioneer-heading.svg",
+                  "mode": "fixed"
+                },
+                "opacity": 1,
+                "rotation": {
+                  "field": "rotation",
+                  "fixed": 0,
+                  "min": 0,
+                  "max": 360,
+                  "mode": "mod"
+                },
+                "text": {
+                  "field": "caption",
+                  "mode": "field"
+                },
+                "textConfig": {
+                  "fontSize": 13,
+                  "offsetX": 0,
+                  "offsetY": -24,
+                  "textAlign": "center",
+                  "textBaseline": "middle"
+                }
+              }
+            }
+          }
+        ],
+        "tooltip": {
+          "mode": "details"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "satisfactory-locatorping-panel",
+      "title": "Pioneer · ${pioneer:text}",
+      "description": "Character facing and last reported world position in metres. Selecting a destination sends a temporary in-game ping and a Foreman chat message with the bearing. Repeat ping requests fresh directions.",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT public.partner_compass(heading) AS \"Facing\",\n concat_ws(', ',round(x_m),round(y_m),round(z_m)) AS \"X, Y, Z (m)\" FROM public.partner_map_players WHERE url=${server:sqlstring} AND session_name=${session:sqlstring} AND player_id=${pioneer:sqlstring}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Nearest storage · ${item:text}",
+      "description": "Nearest matching sites by horizontal distance. Bearings use north as 0°. Quantities are items or m³ for fluids.",
+      "gridPos": {
+        "x": 16,
+        "y": 7,
+        "w": 8,
+        "h": 6
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT building AS \"Building\",round(quantity,1) AS \"On hand\",\n         concat(distance_m,' m · ',bearing) AS \"From pioneer\"\n FROM public.partner_item_directions(${server:sqlstring},${session:sqlstring},${item:sqlstring},${pioneer:sqlstring}) WHERE kind='Storage' AND distance_m IS NOT NULL\n ORDER BY distance_m,building_id LIMIT 4"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "minWidth": 55
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "On hand"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 84
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "From pioneer"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Nearest producers · ${item:text}",
+      "description": "Nearest matching sites by horizontal distance. Bearings use north as 0°. Quantities are items or m³ for fluids.",
+      "gridPos": {
+        "x": 16,
+        "y": 13,
+        "w": 8,
+        "h": 6
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT building AS \"Building\",round(rate,1) AS \"Output/min\",\n         concat(distance_m,' m · ',bearing) AS \"From pioneer\"\n FROM public.partner_item_directions(${server:sqlstring},${session:sqlstring},${item:sqlstring},${pioneer:sqlstring}) WHERE kind='Production' AND distance_m IS NOT NULL\n ORDER BY distance_m,building_id LIMIT 4"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "minWidth": 55
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Output/min"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 84
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "From pioneer"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Location details · ${item:text}",
+      "description": "Choose a building to focus the map. Distances and bearings are straight-line from the selected pioneer. Solids use items, liquids and gases use m³. Producers at zero output are included.",
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 24,
+        "h": 52
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT kind AS \"Location\", building AS \"Building\",round(quantity,1) AS \"On hand\",\n round(rate,1) AS \"Output/min\",round(capacity,1) AS \"Capacity/min\",distance_m AS \"Distance (m)\",bearing AS \"Go\",\n concat_ws(', ',round(x_m),round(y_m),round(z_m)) AS \"X, Y, Z (m)\", building_id AS \"Site ID\"\nFROM public.partner_item_directions(${server:sqlstring},${session:sqlstring},${item:sqlstring},${pioneer:sqlstring}) WHERE (${show:sqlstring}='All' OR kind=${show:sqlstring}) AND (${site:sqlstring}='*' OR building_id=${site:sqlstring}) ORDER BY distance_m NULLS LAST, building_id,kind"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "minWidth": 55
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Building"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Locate on map",
+                    "url": "/d/partner-locator/item-locator?var-session=${session:percentencode}&var-item=${item:percentencode}&var-pioneer=${pioneer:percentencode}&var-show=${show:percentencode}&var-site=${__data.fields[\"Site ID\"]}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site ID"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Location"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Storage": {
+                        "text": "Storage",
+                        "color": "#FFB34F",
+                        "index": 0
+                      },
+                      "Production": {
+                        "text": "Production",
+                        "color": "#57C4FF",
+                        "index": 1
+                      },
+                      "Machine input": {
+                        "text": "Machine input",
+                        "color": "#D79FE7",
+                        "index": 2
+                      },
+                      "Machine output": {
+                        "text": "Machine output",
+                        "color": "#CEB4FF",
+                        "index": 3
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        },
+        "enablePagination": false
+      }
+    }
+  ]
+}

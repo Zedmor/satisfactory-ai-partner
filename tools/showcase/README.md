@@ -1,0 +1,61 @@
+# Factory Dispatch
+
+This optional publisher runs on the game PC. Visitors can read the build feed, search the Foreman work orders, inspect the supply chain, browse warehouse coverage and explore the saved world in Three.js without connecting to the PC. The public operations pages use selected Grafana queries, with charts rendered in the browser.
+
+Follow **Build feed → RSS** or subscribe to `/feed.xml` in a news reader. The hourly edition combines reviewed Discord reports and finished work orders. It shows the location, an illustration and a link to the job, and a 3D link. Work without a dedicated plan opens a saved factory view, such as the Circuit 8 coal generators or the south generator deck. A report within one hour of the same job's completion replaces that completion in the combined view. Both source tabs keep their own entries. The site names, plan aliases and covers in `sites.json` apply to both formats. The offline preview uses example.org for absolute feed links. Publishing uses the verified CloudFront domain by default. To use an existing HTTPS alias, set `public_host` to the exact hostname in the private `origin.json` after configuring the certificate, CloudFront alias and DNS. Keep `domain` as the original distribution hostname to preserve RSS identifiers. The publisher checks that the alias belongs to the distribution before uploading.
+
+A report can have its own drawings. In `illustrations.json`, map the local report key to a list of triples containing the site key, the approved image filename without extension and a short public caption. Use `o2b` for the east polymer works within the oil collection. Each site gets its own map link and feed filter. The browser and RSS link to the individual report within its work order. Reports without an entry use the job cover. A missing image stops the export before publication.
+
+## Inputs and privacy
+
+* The WSL backend of the local job viewer supplies completion times, priority, dependencies and state. Only jobs in `jobs.json` appear. Their public titles and site keys come from that catalog. Keep operator notes, user names and free-form job submissions private.
+* The [supply chain reader](../../scripts/factory-flow), Grafana warehouse queries and Prometheus provide the production lines, Space Elevator ledger, stock and hourly power data. The game and Grafana use the same local session.
+* The viewer reads the local save extraction. The exporter drops custom signs, station names, the player, save filename and mod list. It draws relief textures from height samples and includes reviewed plan geometry. A plan is a design overlay. The saved buildings underneath it show actual construction.
+* `media.json` and `plans.json` pin reviewed PNG and plan JSON bytes by SHA-256. Recheck the images for player names, chat, notifications and window borders before updating these digests. Re-encoded images and approved plans stay in a local cache, so unreviewed changes stay offline. The site does not distribute raw saves, game blueprints, external map tiles or private attachments.
+* For archived field photographs outside the job viewer, place the reviewed PNG in the private state directory under `reviewed/<sha256>.png`. Add its digest to `media.json` with the key `/archive/<site>/<caption>.png`. The publisher checks the bytes before re-encoding. Keep original screenshots out of Git.
+* Only reviewed illustrated Discord reports enter the digest. For a new public update, set `publicJob` to the reviewed job key in a local `bridge/site-report.mjs` report. Check the title and description for personal information, preview the two panels and use the normal authorized Discord publication workflow. The receipt records a hash of the approved text. The publisher checks the guild, channel, bot, receipt and text, omits the trailing links section and uses approved site illustrations. Leave `publicJob` absent for internal posts. The historical catalog in `reports.json` requires corresponding local receipts. There is no channel transcript or chat API. To withdraw a story, remove its catalog entry and receipt's `showcase` field, then publish again. Allow for browser and CDN caching.
+* These catalogs describe one specific factory. Other installations should replace the entries, site names and cover selection with their own reviewed data. Keep the state directory, receipts and environment files outside version control.
+
+## Install and operate
+
+Start the local game monitoring, viewer and Foreman services. Install the Node dependencies under both `bridge` and `tools/viewer`. The publisher expects Python 3.12, Node, a local AWS profile and the bot configuration described in [bridge setup](../../bridge/README.md). Use an account with access to the designated distribution and bucket. The initial setup requires S3 bucket creation, CloudFront origin access control and distribution creation. AWS storage, requests and traffic may incur charges.
+
+Run from the repository root.
+
+```sh
+state="$HOME/.local/state/factory-showcase"
+mkdir -p -m 700 "$state"
+uv venv --python 3.12 "$state/venv"
+uv pip install --python "$state/venv/bin/python" -r tools/showcase/requirements.txt
+"$state/venv/bin/python" tools/showcase/snapshot.py
+"$state/venv/bin/python" -m http.server 18767 --bind 127.0.0.1 --directory "$state/preview"
+```
+
+Inspect the preview. Run these commands only when ready to publish to the internet.
+
+```sh
+"$state/venv/bin/python" tools/showcase/cloud.py setup
+tools/showcase/hourly.sh
+tools/showcase/install-cron.sh
+```
+
+The dedicated S3 bucket in us-east-1 blocks public access. Its read policy targets the one CloudFront distribution. The HTTPS site accepts GET and HEAD. Only generated objects are uploaded. The publisher checks the origin and uploads the landing page last. If a required source is unavailable or stale during export, the previous snapshot stays online. The time label changes after 90 minutes. Open tabs need a reload for a newer edition.
+
+Cron runs at minute 18 of every hour while WSL and cron are running. Check `cron.log`, `success` and `origin.json` in the state directory. Remove the marked `factory-dispatch-hourly` line via `crontab -e` to stop updates. Taking down the public site also requires disabling the distribution. Preserve the origin record for cleanup of the distribution, its origin access control and the dedicated bucket.
+
+Run `python -m unittest test_showcase` from this directory for offline privacy checks. For the end-to-end check, install Playwright and Chromium in the same environment and run `python smoke.py https://your-distribution.example`. It verifies both layouts, image previews, navigation, production inputs, stock, queue and map while checking for external requests.
+
+## Sharing the source
+
+Review the staged tree for secrets, personal data, image metadata and private attachments before committing. Old commits may still contain author addresses. Run `scripts/share-bundle /path/outside/the/repository/factory.bundle` with Gitleaks installed to package the reviewed committed tree as a single independent Git root. Clone the bundle into a fresh directory to publish that history separately. The original development repository keeps its full private history.
+
+## Milestone saves
+
+The **Saves** page presents reviewed copies in play order. A build or report can point to the next available checkpoint within 24 hours. Its label preserves the delay. The Operations timeline uses the actual save header time and elevator payments, with the current telemetry reading shown separately.
+
+Capture is optional. Put a private `capture.json` in the state directory with the absolute local `folder` holding one account’s saves, the exact `session` prefix, a `since` Unix time and a `baseline` object mapping each elevator item to its starting percentage. Run `tools/showcase/install-cron.sh` again. The marked capture job checks every minute for new completed jobs, reviewed report receipts and elevator quarter milestones. It retains the first stable autosave within 15 minutes of each event in `pending/`, deduplicated by SHA-256. This does not force a save. Missed rotations, a stopped PC or a paused game can leave a gap. Keep this directory private.
+
+1. Inspect the session, custom signs, names, mod data and original file locally. From the repository root run `node tools/showcase/checkpoint.mjs INPUT.sav milestone-id PRIVATE_REVIEW_DIRECTORY`. The tool only handles the reviewed single-player schema. It clears connection options and identity data, marks the copy modified, checks the player records and verifies a strict parser round trip. Review all remaining content separately. Never upload pending files.
+2. Extract the candidate and original with separate empty `SF_TAGS_DIR` directories. Compare equipment, lines, payments and inventories. Check mod requirements and the screenshot against the actual checkpoint. A parser check cannot guarantee a game load.
+3. After review, store the derivative in `checkpoints/<id>.sav` under the private state directory. Add the metadata and reviewed narrative to `saves.json` and a verified `/archive/history/<id>.png` to the media catalog. Check the SHA-256 against the derivative, leave all save files out of Git and run the preview tests.
+4. The hourly job publishes only exact approved bytes. Removing an approval removes that generated object at the next successful publish. Previously downloaded copies cannot be recalled. To stop capture, remove its marked crontab line and move the private configuration outside the state directory.

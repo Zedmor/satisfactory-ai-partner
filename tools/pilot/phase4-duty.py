@@ -1,0 +1,212 @@
+"""Plot the Circuit 3 reserve study from the local N2 campaign trace."""
+
+import argparse
+import itertools
+import json
+import time
+from pathlib import Path
+
+import matplotlib
+from foreman import fetch, need
+
+matplotlib.use("Agg")
+from matplotlib import pyplot as plt
+
+RUNS = Path(__file__).resolve().parents[1] / "planner/runs"
+TARGET = RUNS / "g5/commission/Main-reserve.png"
+GEO = {
+    "2146744004": 200,
+    "2146740709": 200,
+    "2146730457": 200,
+    "2146540997": 200,
+    "2146539137": 100,
+}
+
+
+def sample():
+    game = fetch("getSessionInfo")
+    need(game["SessionName"] == "test" and not game["IsPaused"], "Check session")
+    (grid,) = [g for g in fetch("getPower") if g["AssociatedCircuits"] == [3]]
+    units = {m["ID"]: m for m in fetch("getFactory")}
+    row = {"play": game["TotalPlayDuration"], "at": time.time(), "grid": grid}
+    for zone, key, product in [
+        ("t2", "Build_ManufacturerMk1_C_2147123396", "Thermal Propulsion Rocket"),
+        ("c8", "Build_HadronCollider_C_2146913520", "Nuclear Pasta"),
+    ]:
+        m = units[key]
+        need(
+            m["Recipe"] == product and m["PowerInfo"]["CircuitID"] == 3, "Check " + zone
+        )
+        if zone == "c8":
+            need(
+                abs(m["ManuSpeed"] - 42) < 0.01
+                and m["PowerInfo"]["MaxPowerConsumed"] <= 480,
+                "Check C8 clock",
+            )
+        row[zone] = {"prod": m["IsProducing"], "mw": m["PowerInfo"]["PowerConsumed"]}
+    row["generators"] = {
+        g["ID"]: {
+            "mw": g["ProductionCapacity"],
+            "ready": g["CanStart"],
+            "input": {i["Name"]: i.get("Amount", 0) for i in g["FuelInventory"]},
+        }
+        for g in fetch("getGenerators")
+        if g["PowerInfo"]["CircuitID"] == 3
+    }
+    return row
+
+
+def totals(rows):
+    actual, supply, load, base, other = [], [], [], [], []
+    for r in rows:
+        g = r["grid"]
+        assert g["AssociatedCircuits"] == [3]
+        assert r.get("epoch") == rows[0].get("epoch")
+        gens = {
+            name[-10:]: v for name, v in r["generators"].items() if "GeoThermal" in name
+        }
+        assert gens.keys() == GEO.keys() and all(v["ready"] for v in gens.values())
+        supply.append(g["PowerCapacity"])
+        load.append(g["PowerConsumed"])
+        actual.append(supply[-1] - load[-1])
+        base.append(supply[-1] - sum(v["mw"] for v in gens.values()))
+        other.append(load[-1] - r["c8"]["mw"])
+    # Combine distinct worst observations. This is a sensitivity test,
+    # not a guarantee against fuel outages or growth in other demand.
+    stressed = min(base) + sum(GEO.values()) - max(other) - 480
+    return supply, load, actual, base, stressed
+
+
+def draw(rows, output):
+    capacity, load, spare, base, stress = totals(rows)
+    mins = [(r["play"] - rows[0]["play"]) / 60 for r in rows]
+    gaps = [(b - a) * 60 for a, b in itertools.pairwise(mins)]
+    assert min(gaps) > 0
+    batt = min(r["grid"]["BatteryPercent"] for r in rows)
+    discharge = max(r["grid"]["BatteryOutput"] for r in rows)
+    trips = sum(r["grid"]["FuseTriggered"] for r in rows)
+    print(
+        len(rows),
+        "samples",
+        round(mins[-1] * 60),
+        "seconds, gap",
+        round(max(gaps)),
+        "battery",
+        batt,
+        discharge,
+        "trips",
+        trips,
+    )
+    print(
+        "Minimum spare, minimum non-geothermal, combined stress",
+        min(spare),
+        min(base),
+        stress,
+    )
+    print(
+        "Active C8, T2",
+        sum(r["c8"]["prod"] for r in rows),
+        sum(r["t2"]["prod"] for r in rows),
+    )
+    paper, muted, teal, gold = "#eff6fd", "#afc6da", "#69e0c2", "#ffb545"
+    bg = "#101c29"
+    fig, axes = plt.subplots(
+        2,
+        1,
+        figsize=(13.2, 8.2),
+        facecolor=bg,
+        sharex=True,
+        gridspec_kw={"height_ratios": [1.7, 1]},
+    )
+    fig.subplots_adjust(left=0.097, right=0.945, top=0.78, bottom=0.209, hspace=0.35)
+    fig.text(
+        0.06,
+        0.914,
+        "Circuit 3    /    Main grid under production load",
+        color=paper,
+        fontsize=25,
+        weight="bold",
+    )
+    fig.text(
+        0.06,
+        0.858,
+        f"{len(rows)} readings over {mins[-1]:.1f} game minutes     •     Longest sample interval {max(gaps):.0f} s     •     Minimum battery {batt:.0f}%",
+        color=muted,
+        fontsize=15,
+    )
+    for ax in axes:
+        ax.spines[:].set_visible(False)
+        ax.set_facecolor(bg)
+        ax.tick_params(axis="both", labelsize=13, length=0, pad=8, colors=muted)
+        ax.grid(axis="y", color="#334659")
+        ax.set_ylabel("MW", color=muted, fontsize=14)
+        ax.set_xlim(0, mins[-1])
+    a, b = axes
+    a.set_title(
+        "Available capacity", loc="left", color=teal, fontsize=16, weight="bold", pad=8
+    )
+    a.set_title(
+        "Factory demand", loc="right", color=gold, fontsize=16, weight="bold", pad=8
+    )
+    a.fill_between(mins, capacity, load, color=teal, alpha=0.1)
+    a.plot(mins, capacity, ".-", color=teal, lw=2.4)
+    a.plot(mins, load, ".-", color=gold, lw=2.4)
+    b.set_title(
+        "Headroom after demand",
+        loc="left",
+        color=paper,
+        fontsize=16,
+        weight="bold",
+        pad=7,
+    )
+    b.set_title(
+        f"Minimum observed   {min(spare):,.0f} MW",
+        loc="right",
+        color=teal,
+        fontsize=16,
+        weight="bold",
+        pad=7,
+    )
+    b.plot(mins, spare, ".-", color=teal, lw=2)
+    b.set_ylim(bottom=min(0, min(spare)))
+    b.set_xlabel("Elapsed game minutes", color=muted, fontsize=14)
+    fig.text(
+        0.06,
+        0.073,
+        f"Combined stress case    {stress:+,.0f} MW",
+        color=gold,
+        fontsize=18,
+        weight="bold",
+    )
+    fig.text(
+        0.06,
+        0.03,
+        "Lowest estimated non-geothermal capacity + 900 MW geothermal, against peak other demand + 480 MW accelerator.",
+        color=muted,
+        fontsize=13,
+    )
+    fig.savefig(output, dpi=130)
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--trace", type=Path, default=RUNS / "n2/commission/after-e1.jsonl"
+    )
+    parser.add_argument(
+        "--collect",
+        type=int,
+        metavar="SAMPLES",
+        help="Create an unused trace before plotting",
+    )
+    parser.add_argument("--output", type=Path, default=TARGET)
+    args = parser.parse_args()
+    if args.collect is not None:
+        need(2 <= args.collect <= 360, "Use 2 to 360 samples")
+        with args.trace.open("x") as stream:
+            for i in range(args.collect):
+                if i:
+                    time.sleep(10)
+                print(json.dumps(sample()), file=stream, flush=True)
+    draw([json.loads(s) for s in args.trace.read_text().splitlines()], args.output)

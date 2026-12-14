@@ -1,0 +1,24 @@
+{
+  "name": "T1 · North propulsion works · Staged operation",
+  "mam":"none", "alternates":"none", "hub":"none", "unlocks":"save",
+  "region":{"center":[728,784],"radiusM":320},
+  "power":{"source":"grid","tieIn":[668,792.007,139.977],"spareMW":160,"marginPct":25,
+    "note":"Provisional west tower allocation pending feeder and peak measurements. Use one cell at a time. Reserve the second bay for rocket dispatch."},
+  "targets":[{"item":"Turbo Motor","rate":0.6},{"item":"Thermal Propulsion Rocket","rate":0.6}],
+  "factories":[
+    {"id":"F-T1","layout":"block","item":"Turbo Motor","at":[728,816,160],
+     "inputs":{
+       "Cooling System":{"supply":"external","rate":2.4,"stock":144,"note":"Exclusive N3 production during motor shifts. Stop after 50, 10, then lots for rockets."},
+       "Radio Control Unit":{"supply":"external","rate":1.2,"stock":72,"note":"R1 dispatch after E1 computers."},
+       "Motor":{"supply":"external","rate":2.4,"stock":144,"note":"HM-1 after modular engine feed."},
+       "Rubber":{"supply":"external","rate":14.4,"stock":864,"note":"HM-1 after N3 reserve."}
+     },"machineAisleM":4,"fieldYaw":0},
+    {"id":"F-T2","layout":"block","item":"Thermal Propulsion Rocket","at":[728,752,160],
+     "inputs":{
+       "Modular Engine":{"supply":"external","rate":1.5,"stock":90,"note":"Engine staging dock at Hamburg."},
+       "Turbo Motor":{"supply":"external","rate":0.6,"stock":36,"note":"T1 dispatch inventory after research and accelerator lots. No concurrent motor production."},
+       "Cooling System":{"supply":"external","rate":1.8,"stock":108,"note":"Draw from N3 only after T1 releases the cooling allocation."},
+       "Fused Modular Frame":{"supply":"external","rate":0.6,"stock":36,"note":"N2 dispatch after 125 for research and accelerator and 100 for cubes."}
+     },"machineAisleM":4,"fieldYaw":0}
+  ]
+}

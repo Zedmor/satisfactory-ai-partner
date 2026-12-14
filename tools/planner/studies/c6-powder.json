@@ -1,0 +1,14 @@
+{
+  "name":"C6 · East copper powder works",
+  "mam":"none","alternates":"none","hub":"none","unlocks":"save",
+  "plannedUnlocks":["Particle Enrichment"],
+  "region":{"center":[1420,56],"radiusM":320},
+  "power":{"source":"grid","tieIn":[1536,96,175],"spareMW":80,"marginPct":25,
+    "note":"Check the W1 junction and simultaneous grid reserve. Include 15 MW for the Mk.2 miner plus lighting. The accelerator requires a separate power review."},
+  "targets":[{"item":"Copper Powder","rate":40}],
+  "factories":[{"id":"F-C6","layout":"block","item":"Copper Powder","at":[1420,56,176],
+    "inputs":{"Copper Ore":{"supply":"external","rate":240,"stock":240,
+      "note":"Mk.2 miner on pure 514 via Mk.3 belt. Prime the dock for one minute from the miner. Keep 513 on W1 and 515 on C5. Buffer 1,200–2,400 powder on site before starting pasta."}},
+    "machineAisleM":4,"fieldYaw":0,"beltUpgrades":{"Mk2":"Mk3"}
+  }]
+}

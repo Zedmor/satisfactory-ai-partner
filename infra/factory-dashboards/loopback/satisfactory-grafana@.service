@@ -1,0 +1,10 @@
+[Unit]
+Description=Forward a local dashboard connection to Grafana
+
+[Service]
+User=factory
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:/snap/bin
+ExecStart=/usr/local/libexec/satisfactory-grafana-connect
+StandardInput=socket
+StandardOutput=inherit
+StandardError=journal

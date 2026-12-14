@@ -1,0 +1,18 @@
+{"name": "P5 east town: refining at the nodes (save test, tier 7)", "tier": 7, "unlocks": "save", "mam": "none", "alternates": "none",
+ "region": {"center": [1500, 0], "radiusM": 800}, "hub": "none", "topology": "direct",
+ "targets": [{"item": "Copper Ingot", "rate": 240}, {"item": "Iron Ingot", "rate": 240}, {"item": "Concrete", "rate": 80},
+             {"item": "Quickwire", "rate": 200}, {"item": "Silica", "rate": 200}],
+ "factories": [
+   {"id": "F-CU5", "item": "Copper Ingot", "at": [1499, 80, 155], "localNodes": ["BP_ResourceNode515"]},
+   {"id": "F-FE5", "item": "Iron Ingot", "at": [1249, 85, 156], "localNodes": ["BP_ResourceNode517"]},
+   {"id": "F-CN5", "item": "Concrete", "at": [1201, -70, 105], "localNodes": ["BP_ResourceNode508"]},
+   {"id": "F-QW5", "item": "Quickwire", "at": [1080, -175, 140], "localNodes": ["BP_ResourceNode169_UAID_40B076DF2F7939DE01_2083925623"]},
+   {"id": "F-SI5", "item": "Silica", "at": [1901, -140, 95], "localNodes": ["BP_ResourceNode474_UAID_40B076DF2F798EDF01_2134364650"]}],
+ "power": {"source": "grid", "tieIn": [1036, 518, 98], "spareMW": 400, "marginPct": 15,
+           "note": "assumes power station 2 (P3); a line from P1's tie-in"},
+ "modes": ["belt"],
+ "excludeNodes": ["BP_ResourceNode633", "BP_ResourceNode634", "BP_ResourceNode573_UAID_40B076DF2F797DE001_1807610722", "BP_ResourceNode474_UAID_40B076DF2F798DDF01_1645035472"],
+ "existing": {"usedNodes": "exclude"}, "minerClock": 1.0,
+ "notes": ["refine at the source (docs/13): one plant per node, each with an output dock; the rail trunk (P2) collects them",
+           "the remaining east nodes (copper 513, 514, iron 518, the second quartz node) are kept for later blocks",
+           "plant positions are next to the nodes and unconfirmed in the game"]}

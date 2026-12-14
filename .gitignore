@@ -1,0 +1,53 @@
+# Upstream clones (see scripts/clone-references.*)
+references/
+
+# Game files: never commit saves; blueprints only on purpose under samples/
+*.sav
+*.sav.bak
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Tooling
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+Thumbs.db
+
+# Downloaded third-party blueprints and generated runs (derived from them)
+downloads/
+tools/bp-lab/out/
+tools/bp-lab/pipeline/run-*/
+*.sbp
+*.sbpcfg
+
+# 3D viewer runs: data from your save and game-derived map imagery
+tools/viewer/runs/
+
+# planner
+tools/planner/.venv/
+tools/planner/runs/
+tools/planner/hmf-2*.json
+__pycache__/
+*.pyc
+
+# Operator state and exports
+.venv/
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.pem
+*.key
+*.pfx
+*.bundle
+*.tfstate*
+*.kdbx
+*.har
+bridge/.report-state/
+tools/showcase/preview/

@@ -1,0 +1,27 @@
+{
+  "type": "panel",
+  "id": "satisfactory-supplychain-panel",
+  "name": "Factory supply chain",
+  "info": {
+    "description": "Factory production stages, constraints and recipe dependencies.",
+    "author": {
+      "name": "Satisfactory AI Partner"
+    },
+    "keywords": [
+      "satisfactory",
+      "supply chain"
+    ],
+    "logos": {
+      "small": "icon.svg",
+      "large": "icon.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "1.0.0",
+    "updated": "2026-12-12"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.0.0",
+    "plugins": []
+  }
+}

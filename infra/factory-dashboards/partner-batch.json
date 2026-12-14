@@ -1,0 +1,439 @@
+{
+  "uid": "partner-batch",
+  "title": "Batch requirements",
+  "description": "Net a blueprint production order against fresh pooled container stock. Assumes stock is available to this order; excludes transport time, reservations, machine buffers and inbound supply.",
+  "tags": [
+    "factory-operations",
+    "mrp"
+  ],
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "design",
+        "label": "Production design",
+        "type": "query",
+        "query": "select concat(production_plan->>'target', ' \u00b7 ', left(id,8)) as __text,id as __value from blueprint_jobs where production_plan is not null order by created_at desc",
+        "definition": "select concat(production_plan->>'target', ' \u00b7 ', left(id,8)) as __text,id as __value from blueprint_jobs where production_plan is not null order by created_at desc",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "sort": 0,
+        "current": {}
+      },
+      {
+        "name": "factory",
+        "label": "Stock session",
+        "type": "query",
+        "query": "select session_name from partner_stock_heartbeat group by 1 order by max(sampled_at) desc",
+        "definition": "select session_name from partner_stock_heartbeat group by 1 order by max(sampled_at) desc",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "GhzMNppVk"
+        },
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "sort": 0,
+        "current": {}
+      },
+      {
+        "name": "batch",
+        "label": "Target units",
+        "type": "custom",
+        "query": "10,50,100,500,1000",
+        "current": {
+          "text": "100",
+          "value": "100"
+        },
+        "options": [
+          {
+            "text": "10",
+            "value": "10",
+            "selected": false
+          },
+          {
+            "text": "50",
+            "value": "50",
+            "selected": false
+          },
+          {
+            "text": "100",
+            "value": "100",
+            "selected": true
+          },
+          {
+            "text": "500",
+            "value": "500",
+            "selected": false
+          },
+          {
+            "text": "1000",
+            "value": "1000",
+            "selected": false
+          }
+        ]
+      }
+    ]
+  },
+  "links": [
+    {
+      "type": "dashboards",
+      "tags": [
+        "factory-operations"
+      ],
+      "asDropdown": true,
+      "title": "Factory dashboards"
+    },
+    {
+      "type": "link",
+      "title": "Blueprint Designer",
+      "url": "/d/blueprint-designer"
+    },
+    {
+      "type": "link",
+      "title": "Open selected design",
+      "url": "http://localhost:3031/jobs/${design:raw}/",
+      "targetBlank": true
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Finished units requested",
+      "description": "Choose the order size above.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select ${batch:sqlstring}::integer as \"Batch\""
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "short",
+          "noValue": "Awaiting stock"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Manufacturing steps open",
+      "description": "Distinct manufactured items still needed after drawing from storage.",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select count(*) filter(where net>0 and action='Manufacture') as \"Steps\" from partner_job_requirements(${design:sqlstring},${batch:sqlstring}::numeric,${factory:sqlstring}) having count(*)>0"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "yellow"
+          },
+          "unit": "short",
+          "noValue": "Awaiting stock"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Raw inputs short",
+      "description": "Distinct external inputs still needed for this batch.",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select count(*) filter(where net>0 and action='Source') as \"Inputs\" from partner_job_requirements(${design:sqlstring},${batch:sqlstring}::numeric,${factory:sqlstring}) having count(*)>0"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "unit": "short",
+          "noValue": "Awaiting stock"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Last stock count",
+      "description": "MRP requires stock counted within the last three minutes.",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select max(sampled_at) as \"Sample\" from partner_stock_heartbeat where session_name=${factory:sqlstring}"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "unit": "dateTimeFromNow",
+          "noValue": "Awaiting stock"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Procurement \u00b7 raw materials",
+      "description": "Raw resources for the unmet portion of the batch. Quantities shown in whole items.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select item as \"Item\", ceil(gross) as \"Required\", on_hand as \"In storage\", floor(use_stock) as \"Allocated\", ceil(net) as \"Remaining\" from partner_job_requirements(${design:sqlstring},${batch:sqlstring}::numeric,${factory:sqlstring}) where action='Source' order by net desc,item"
+        }
+      ],
+      "options": {
+        "showHeader": true
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Work orders \u00b7 components",
+      "description": "Shared components are netted once after all parent assemblies. Existing finished stock reduces upstream demand.",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select item as \"Item\", ceil(gross) as \"Required\", on_hand as \"In storage\", floor(use_stock) as \"Allocated\", ceil(net) as \"Remaining\" from partner_job_requirements(${design:sqlstring},${batch:sqlstring}::numeric,${factory:sqlstring}) where action='Manufacture' order by net desc,item"
+        }
+      ],
+      "options": {
+        "showHeader": true
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "barchart",
+      "title": "Inventory coverage by material",
+      "description": "Share of each item requirement that pooled storage can supply immediately.",
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 12
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select item as \"Item\", round(100*use_stock/nullif(gross,0),1) as \"Covered\" from partner_job_requirements(${design:sqlstring},${batch:sqlstring}::numeric,${factory:sqlstring}) order by 2,item"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "legend": {
+          "showLegend": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Recipe routing \u00b7 design basis",
+      "description": "Selected design cell, in dependency order. Planned machines and rates are independent of live installed equipment.",
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 12
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "GhzMNppVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "GhzMNppVk"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select s->>'level' as \"Stage\",s->>'recipe' as \"Recipe\",s->>'machine' as \"Machine\", (s->>'machines')::int as \"Count\", (s->>'ratePerMin')::numeric as \"Output/min\" from blueprint_jobs cross join lateral jsonb_array_elements(production_plan->'steps') s where id=${design:sqlstring} order by (s->>'level')::int,s->>'recipe'"
+        }
+      ],
+      "options": {
+        "showHeader": true
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    }
+  ]
+}

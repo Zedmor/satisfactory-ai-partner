@@ -1,0 +1,16 @@
+{
+  "name": "N2 · South nitrogen works · Fused frames",
+  "mam":"none", "alternates":"none", "hub":"none", "unlocks":"save",
+  "region":{"center":[896,964],"radiusM":340},
+  "power":{"source":"grid","tieIn":[818,1000,112.21],"spareMW":80,"marginPct":25,
+    "note":"Circuit 3 via N1 tower 5. Confirm reserve while the pressurizer runs."},
+  "targets":[{"item":"Fused Modular Frame","rate":1}],
+  "factories":[{"id":"F-N2","layout":"block","item":"Fused Modular Frame","at":[896,964,120],
+    "inputs":{
+      "Nitrogen Gas":{"supply":"external","rate":25,"stock":0,"note":"N1 outlet 40 via local pipe into a gas buffer."},
+      "Aluminum Casing":{"supply":"external","rate":50,"stock":0,"note":"P1 casing dispatch via south freight."},
+      "Heavy Modular Frame":{"supply":"external","rate":1,"stock":0,"note":"HM-1 bay 2B03 after the ACU reserve."}
+    },
+    "machineAisleM":4,"fieldYaw":180
+  }]
+}

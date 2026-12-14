@@ -1,0 +1,7 @@
+{ "name": "Cu-1 SE copper (tier 7, copper ingots for phase 4)", "tier": 7,
+  "region": { "center": [1060, 505], "radiusM": 1100 },
+  "hub": "auto",
+  "targets": [ { "item": "Copper Ingot", "rate": 120 } ],
+  "factories": [ { "id": "F-CU", "item": "Copper Ingot" } ],
+  "power": { "generator": "auto", "site": "auto", "marginPct": 15 },
+  "topology": "hub", "minerClock": 1.0, "rateStep": 0.25 }

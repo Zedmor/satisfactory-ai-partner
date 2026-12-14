@@ -1,0 +1,75 @@
+{
+  "name": "R1 · Radio control and crystal hall · design",
+  "mam": "none",
+  "alternates": "none",
+  "hub": "none",
+  "unlocks": "save",
+  "region": {
+    "center": [
+      768,
+      -584
+    ],
+    "radiusM": 650
+  },
+  "power": {
+    "source": "grid",
+    "tieIn": [
+      660.8,
+      -721,
+      111.4
+    ],
+    "spareMW": 140,
+    "marginPct": 15,
+    "note": "Provisional allocation at the west approach. Verify minimum headroom after adding generation and before connection."
+  },
+  "targets": [
+    {
+      "item": "Radio Control Unit",
+      "rate": 2
+    }
+  ],
+  "factories": [
+    {
+      "id": "F-R1",
+      "item": "Radio Control Unit",
+      "layout": "block",
+      "at": [
+        768,
+        -584,
+        140
+      ],
+      "inputs": {
+        "Raw Quartz": {
+          "supply": "external",
+          "rate": 30,
+          "stock": 780,
+          "note": "Reserve silica feed. Use spare ore from the L-02 miner."
+        },
+        "Reinforced Iron Plate": {
+          "supply": "external",
+          "rate": 2.5,
+          "stock": 65,
+          "note": "2A01"
+        },
+        "Cable": {
+          "supply": "external",
+          "rate": 14,
+          "stock": 364,
+          "note": "1B01"
+        },
+        "Computer": {
+          "supply": "external",
+          "rate": 2,
+          "stock": 50,
+          "note": "2B06. Expand computer capacity before continuous service."
+        },
+        "Aluminum Casing": {
+          "supply": "external",
+          "rate": 32,
+          "stock": 800,
+          "note": "1A01 via P1 freight."
+        }
+      }
+    }
+  ]
+}

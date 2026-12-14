@@ -1,0 +1,4 @@
+[mcp_servers.satisfactory_control]
+command = "sh"
+args = ["-c", 'exec "$(git rev-parse --show-toplevel)/scripts/factory-control" mcp']
+tool_timeout_sec = 900

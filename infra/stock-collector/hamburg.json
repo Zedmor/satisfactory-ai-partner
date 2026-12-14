@@ -1,0 +1,887 @@
+{
+ "machines": [
+  {
+   "site": "R3",
+   "actor": "Build_AssemblerMk1_C_2146484143",
+   "item": "Circuit Board"
+  },
+  {
+   "site": "R3",
+   "actor": "Build_AssemblerMk1_C_2146484142",
+   "item": "Circuit Board"
+  },
+  {
+   "site": "R3",
+   "actor": "Build_AssemblerMk1_C_2146484018",
+   "item": "Circuit Board"
+  },
+  {
+   "site": "C4",
+   "actor": "Build_ConstructorMk1_C_2146579322",
+   "item": "Steel Pipe"
+  },
+  {
+   "site": "C4",
+   "actor": "Build_ConstructorMk1_C_2146579321",
+   "item": "Steel Pipe"
+  },
+  {
+   "site": "C4",
+   "actor": "Build_ConstructorMk1_C_2146579320",
+   "item": "Steel Pipe"
+  },
+  {
+   "site": "G5",
+   "actor": "Build_GeneratorGeoThermal_C_2146744004",
+   "item": "Power"
+  },
+  {
+   "site": "G5",
+   "actor": "Build_GeneratorGeoThermal_C_2146740709",
+   "item": "Power"
+  },
+  {
+   "site": "G5",
+   "actor": "Build_GeneratorGeoThermal_C_2146730457",
+   "item": "Power"
+  },
+  {
+   "site": "C1",
+   "actor": "Build_ConstructorMk1_C_2146501934",
+   "item": "Concrete"
+  },
+  {
+   "site": "C1",
+   "actor": "Build_ConstructorMk1_C_2146501933",
+   "item": "Concrete"
+  },
+  {
+   "site": "C1",
+   "actor": "Build_ConstructorMk1_C_2146501932",
+   "item": "Concrete"
+  },
+  {
+   "site": "C1",
+   "actor": "Build_AssemblerMk1_C_2146501867",
+   "item": "Reinforced Iron Plate"
+  },
+  {
+   "site": "C1",
+   "actor": "Build_MinerMk2_C_2146529526",
+   "item": "Limestone"
+  },
+  {
+   "site": "C2",
+   "actor": "Build_ConstructorMk1_C_2146423602",
+   "item": "Wire"
+  },
+  {
+   "site": "C2",
+   "actor": "Build_ConstructorMk1_C_2146423601",
+   "item": "Wire"
+  },
+  {
+   "site": "C2",
+   "actor": "Build_ConstructorMk1_C_2146423600",
+   "item": "Wire"
+  },
+  {
+   "site": "C2",
+   "actor": "Build_ConstructorMk1_C_2146423546",
+   "item": "Wire"
+  },
+  {
+   "site": "C2",
+   "actor": "Build_ConstructorMk1_C_2146423545",
+   "item": "Cable"
+  },
+  {
+   "site": "C2",
+   "actor": "Build_ConstructorMk1_C_2146423544",
+   "item": "Cable"
+  },
+  {
+   "site": "E1",
+   "actor": "Build_AssemblerMk1_C_2146587643",
+   "item": "Electromagnetic Control Rod"
+  },
+  {
+   "site": "E1",
+   "actor": "Build_AssemblerMk1_C_2146587642",
+   "item": "Magnetic Field Generator"
+  },
+  {
+   "site": "E1",
+   "actor": "Build_AssemblerMk1_C_2146587530",
+   "item": "Assembly Director System"
+  },
+  {
+   "site": "R1",
+   "actor": "Build_ConstructorMk1_C_2146645853",
+   "item": "Quartz Crystal"
+  },
+  {
+   "site": "R1",
+   "actor": "Build_ManufacturerMk1_C_2146645765",
+   "item": "Crystal Oscillator"
+  },
+  {
+   "site": "R1",
+   "actor": "Build_ManufacturerMk1_C_2146645683",
+   "item": "Radio Control Unit"
+  },
+  {
+   "site": "R2",
+   "actor": "Build_ManufacturerMk1_C_2146348456",
+   "item": "Computer"
+  },
+  {
+   "site": "R2",
+   "actor": "Build_ManufacturerMk1_C_2146348390",
+   "item": "Computer"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_SmelterMk1_C_2146108470",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_SmelterMk1_C_2146108469",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_SmelterMk1_C_2146108468",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_SmelterMk1_C_2146108369",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_AssemblerMk1_C_2146108273",
+   "item": "Stator"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_AssemblerMk1_C_2146108272",
+   "item": "Automated Wiring"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_AssemblerMk1_C_2146108173",
+   "item": "Automated Wiring"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108656",
+   "item": "Wire"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108655",
+   "item": "Wire"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108654",
+   "item": "Wire"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108563",
+   "item": "Wire"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108562",
+   "item": "Wire"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108561",
+   "item": "Wire"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108560",
+   "item": "Wire"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108471",
+   "item": "Wire"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108368",
+   "item": "Cable"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108367",
+   "item": "Cable"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108366",
+   "item": "Cable"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_ConstructorMk1_C_2146108274",
+   "item": "Cable"
+  },
+  {
+   "site": "W1",
+   "actor": "Build_MinerMk2_C_2146166277",
+   "item": "Copper Ore"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_FoundryMk1_C_2147319753",
+   "item": "Aluminum Ingot"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_FoundryMk1_C_2147319752",
+   "item": "Aluminum Ingot"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_AssemblerMk1_C_2147319596",
+   "item": "Alclad Aluminum Sheet"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_ConstructorMk1_C_2147319884",
+   "item": "Silica"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_ConstructorMk1_C_2147319883",
+   "item": "Silica"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_ConstructorMk1_C_2147319882",
+   "item": "Silica"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_ConstructorMk1_C_2147319751",
+   "item": "Aluminum Casing"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_OilRefinery_C_2147319993",
+   "item": "Alumina Solution"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_OilRefinery_C_2147319992",
+   "item": "Aluminum Scrap"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_MinerMk2_C_2146704209",
+   "item": "Bauxite"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_MinerMk2_C_2147215988",
+   "item": "Coal"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_MinerMk2_C_2147143546",
+   "item": "Raw Quartz"
+  },
+  {
+   "site": "P1",
+   "actor": "Build_WaterPump_C_2147268724",
+   "item": "Water"
+  },
+  {
+   "site": "O2",
+   "actor": "Build_OilRefinery_C_2147191968",
+   "item": "Plastic"
+  },
+  {
+   "site": "O2",
+   "actor": "Build_OilRefinery_C_2147191967",
+   "item": "Plastic"
+  },
+  {
+   "site": "O2",
+   "actor": "Build_OilRefinery_C_2147191943",
+   "item": "Plastic"
+  },
+  {
+   "site": "O2",
+   "actor": "Build_OilRefinery_C_2147191942",
+   "item": "Plastic"
+  },
+  {
+   "site": "O2",
+   "actor": "Build_OilRefinery_C_2147191941",
+   "item": "Fuel"
+  },
+  {
+   "site": "O2",
+   "actor": "Build_OilPump_C_2147372114",
+   "item": "Crude Oil"
+  },
+  {
+   "site": "N1",
+   "actor": "Build_FrackingExtractor_C_2147262596",
+   "item": "Nitrogen Gas"
+  },
+  {
+   "site": "N1",
+   "actor": "Build_FrackingExtractor_C_2147260805",
+   "item": "Nitrogen Gas"
+  },
+  {
+   "site": "G4",
+   "actor": "Build_GeneratorFuel_C_2146591345",
+   "item": "Power"
+  },
+  {
+   "site": "G3",
+   "actor": "Build_GeneratorFuel_C_2147149146",
+   "item": "Power"
+  },
+  {
+   "site": "G3",
+   "actor": "Build_GeneratorFuel_C_2147149145",
+   "item": "Power"
+  },
+  {
+   "site": "G3",
+   "actor": "Build_GeneratorFuel_C_2146747139",
+   "item": "Power"
+  },
+  {
+   "site": "ACU",
+   "actor": "Build_ManufacturerMk1_C_2147395437",
+   "item": "Adaptive Control Unit"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_ConstructorMk1_C_2147112958",
+   "item": "Screws"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_ConstructorMk1_C_2147112957",
+   "item": "Screws"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_AssemblerMk1_C_2147112873",
+   "item": "Reinforced Iron Plate"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_AssemblerMk1_C_2147112872",
+   "item": "Reinforced Iron Plate"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_AssemblerMk1_C_2147112871",
+   "item": "Modular Frame"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_AssemblerMk1_C_2147112771",
+   "item": "Modular Frame"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_ConstructorMk1_C_2147112770",
+   "item": "Iron Rod"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_ConstructorMk1_C_2147112769",
+   "item": "Iron Rod"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_ConstructorMk1_C_2147112676",
+   "item": "Iron Rod"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_ConstructorMk1_C_2147112675",
+   "item": "Iron Plate"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_ConstructorMk1_C_2147112674",
+   "item": "Iron Plate"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_ConstructorMk1_C_2147112587",
+   "item": "Iron Plate"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_SmelterMk1_C_2147112586",
+   "item": "Iron Ingot"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_SmelterMk1_C_2147112585",
+   "item": "Iron Ingot"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_SmelterMk1_C_2147112584",
+   "item": "Iron Ingot"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_SmelterMk1_C_2147112481",
+   "item": "Iron Ingot"
+  },
+  {
+   "site": "C3",
+   "actor": "Build_MinerMk1_C_2147142345",
+   "item": "Iron Ore"
+  },
+  {
+   "site": "N3",
+   "actor": "Build_AssemblerMk1_C_2145915289",
+   "item": "Heat Sink"
+  },
+  {
+   "site": "N3",
+   "actor": "Build_Blender_C_2145915192",
+   "item": "Cooling System"
+  },
+  {
+   "site": "C8",
+   "actor": "Build_HadronCollider_C_2146913520",
+   "item": "Nuclear Pasta"
+  },
+  {
+   "site": "C7",
+   "actor": "Build_AssemblerMk1_C_2146979627",
+   "item": "Pressure Conversion Cube"
+  },
+  {
+   "site": "T2",
+   "actor": "Build_ManufacturerMk1_C_2147123396",
+   "item": "Thermal Propulsion Rocket"
+  },
+  {
+   "site": "T1",
+   "actor": "Build_ManufacturerMk1_C_2147442669",
+   "item": "Turbo Motor"
+  },
+  {
+   "site": "N3",
+   "actor": "Build_FrackingExtractor_C_2145993236",
+   "item": "Water"
+  },
+  {
+   "site": "N2",
+   "actor": "Build_Blender_C_2146934711",
+   "item": "Fused Modular Frame"
+  },
+  {
+   "site": "O2B",
+   "actor": "Build_OilPump_C_2146346979",
+   "item": "Crude Oil"
+  },
+  {
+   "site": "O2B",
+   "actor": "Build_OilRefinery_C_2146311007",
+   "item": "Plastic"
+  },
+  {
+   "site": "O2B",
+   "actor": "Build_OilRefinery_C_2146311006",
+   "item": "Plastic"
+  },
+  {
+   "site": "O2B",
+   "actor": "Build_OilRefinery_C_2146310982",
+   "item": "Plastic"
+  },
+  {
+   "site": "O2B",
+   "actor": "Build_OilRefinery_C_2146310981",
+   "item": "Plastic"
+  },
+  {
+   "site": "O2B",
+   "actor": "Build_OilRefinery_C_2146310980",
+   "item": "Fuel"
+  },
+  {
+   "site": "O2B",
+   "actor": "Build_GeneratorFuel_C_2146310922",
+   "item": "Power"
+  },
+  {
+   "site": "O2B",
+   "actor": "Build_GeneratorFuel_C_2146310917",
+   "item": "Power"
+  },
+  {
+   "site": "Propulsion",
+   "actor": "Build_ManufacturerMk1_C_2147209004",
+   "item": "Modular Engine"
+  },
+  {
+   "site": "Propulsion",
+   "actor": "Build_ManufacturerMk1_C_2147451398",
+   "item": "Modular Engine"
+  },
+  {
+   "site": "C5",
+   "actor": "Build_MinerMk1_C_2147407095",
+   "item": "Copper Ore"
+  },
+  {
+   "site": "C5",
+   "actor": "Build_SmelterMk1_C_2147380080",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C5",
+   "actor": "Build_SmelterMk1_C_2147380081",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C5",
+   "actor": "Build_SmelterMk1_C_2147380082",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C5",
+   "actor": "Build_SmelterMk1_C_2147380083",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C5",
+   "actor": "Build_ConstructorMk1_C_2147380307",
+   "item": "Copper Sheet"
+  },
+  {
+   "site": "C5",
+   "actor": "Build_ConstructorMk1_C_2147380306",
+   "item": "Copper Sheet"
+  },
+  {
+   "site": "C5",
+   "actor": "Build_ConstructorMk1_C_2147380305",
+   "item": "Copper Sheet"
+  },
+  {
+   "site": "C5",
+   "actor": "Build_ConstructorMk1_C_2147380201",
+   "item": "Copper Sheet"
+  },
+  {
+   "site": "C5",
+   "actor": "Build_ConstructorMk1_C_2147380200",
+   "item": "Copper Sheet"
+  },
+  {
+   "site": "C5",
+   "actor": "Build_ConstructorMk1_C_2147380199",
+   "item": "Copper Sheet"
+  },
+  {
+   "site": "C6",
+   "actor": "Build_MinerMk2_C_2147257462",
+   "item": "Copper Ore"
+  },
+  {
+   "site": "C6",
+   "actor": "Build_SmelterMk1_C_2147230739",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C6",
+   "actor": "Build_SmelterMk1_C_2147230738",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C6",
+   "actor": "Build_SmelterMk1_C_2147230737",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C6",
+   "actor": "Build_SmelterMk1_C_2147230656",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C6",
+   "actor": "Build_SmelterMk1_C_2147230655",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C6",
+   "actor": "Build_SmelterMk1_C_2147230654",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C6",
+   "actor": "Build_SmelterMk1_C_2147230653",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C6",
+   "actor": "Build_SmelterMk1_C_2147230560",
+   "item": "Copper Ingot"
+  },
+  {
+   "site": "C6",
+   "actor": "Build_ConstructorMk1_C_2147230559",
+   "item": "Copper Powder",
+   "pending": "Particle Enrichment"
+  }
+ ],
+ "bays": [
+  {
+   "key": "1A01",
+   "item": "Aluminum Casing",
+   "code": "Desc_AluminumCasing_C",
+   "target": 200,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267657",
+    "Build_StorageContainerMk2_C_2147267656"
+   ]
+  },
+  {
+   "key": "1B01",
+   "item": "Cable",
+   "code": "Desc_Cable_C",
+   "target": 400,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267655",
+    "Build_StorageContainerMk2_C_2147267654"
+   ]
+  },
+  {
+   "key": "1A02",
+   "item": "Concrete",
+   "code": "Desc_Cement_C",
+   "target": 3000,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267621",
+    "Build_StorageContainerMk2_C_2147267620"
+   ]
+  },
+  {
+   "key": "1A03",
+   "item": "Alclad Aluminum Sheet",
+   "code": "Desc_AluminumPlate_C",
+   "target": 200,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267619",
+    "Build_StorageContainerMk2_C_2147267618"
+   ]
+  },
+  {
+   "key": "1B03",
+   "item": "Rubber",
+   "code": "Desc_Rubber_C",
+   "target": 400,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267617",
+    "Build_StorageContainerMk2_C_2147267616"
+   ]
+  },
+  {
+   "key": "1B02",
+   "item": "Steel Pipe",
+   "code": "Desc_SteelPipe_C",
+   "target": 800,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267615",
+    "Build_StorageContainerMk2_C_2147267614"
+   ]
+  },
+  {
+   "key": "1A04",
+   "item": "Copper Ingot",
+   "code": "Desc_CopperIngot_C",
+   "target": 100,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267558",
+    "Build_StorageContainerMk2_C_2147267557"
+   ]
+  },
+  {
+   "key": "1A05",
+   "item": "Screws",
+   "code": "Desc_IronScrew_C",
+   "target": 6000,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267556",
+    "Build_StorageContainerMk2_C_2147267555"
+   ]
+  },
+  {
+   "key": "1B05",
+   "item": "Iron Plate",
+   "code": "Desc_IronPlate_C",
+   "target": 800,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267554",
+    "Build_StorageContainerMk2_C_2147267553"
+   ]
+  },
+  {
+   "key": "1B04",
+   "item": "Quickwire",
+   "code": "Desc_HighSpeedWire_C",
+   "target": 1500,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267552",
+    "Build_StorageContainerMk2_C_2147267551"
+   ]
+  },
+  {
+   "key": "1A06",
+   "item": "Steel Beam",
+   "code": "Desc_SteelPlate_C",
+   "target": 1200,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267495",
+    "Build_StorageContainerMk2_C_2147267494"
+   ]
+  },
+  {
+   "key": "1B06",
+   "item": "Copper Sheet",
+   "code": "Desc_CopperSheet_C",
+   "target": 600,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267493",
+    "Build_StorageContainerMk2_C_2147267492"
+   ]
+  },
+  {
+   "key": "2A01",
+   "item": "Reinforced Iron Plate",
+   "code": "Desc_IronPlateReinforced_C",
+   "target": 200,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267460",
+    "Build_StorageContainerMk2_C_2147267459"
+   ]
+  },
+  {
+   "key": "2A02",
+   "item": "Encased Industrial Beam",
+   "code": "Desc_SteelPlateReinforced_C",
+   "target": 500,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267426",
+    "Build_StorageContainerMk2_C_2147267425"
+   ]
+  },
+  {
+   "key": "2A03",
+   "item": "Plastic",
+   "code": "Desc_Plastic_C",
+   "target": 200,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267424",
+    "Build_StorageContainerMk2_C_2147267423"
+   ]
+  },
+  {
+   "key": "2B03",
+   "item": "Heavy Modular Frame",
+   "code": "Desc_ModularFrameHeavy_C",
+   "target": 50,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267422",
+    "Build_StorageContainerMk2_C_2147267421"
+   ]
+  },
+  {
+   "key": "2B02",
+   "item": "Supercomputer",
+   "code": "Desc_ComputerSuper_C",
+   "target": 50,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267420",
+    "Build_StorageContainerMk2_C_2147267419"
+   ]
+  },
+  {
+   "key": "2A04",
+   "item": "Motor",
+   "code": "Desc_Motor_C",
+   "target": 100,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267363",
+    "Build_StorageContainerMk2_C_2147267362"
+   ]
+  },
+  {
+   "key": "2A05",
+   "item": "Wire",
+   "code": "Desc_Wire_C",
+   "target": 500,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267361",
+    "Build_StorageContainerMk2_C_2147267360"
+   ]
+  },
+  {
+   "key": "2B05",
+   "item": "Modular Frame",
+   "code": "Desc_ModularFrame_C",
+   "target": 50,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267359",
+    "Build_StorageContainerMk2_C_2147267358"
+   ]
+  },
+  {
+   "key": "2B04",
+   "item": "Rotor",
+   "code": "Desc_Rotor_C",
+   "target": 100,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267357",
+    "Build_StorageContainerMk2_C_2147267356"
+   ]
+  },
+  {
+   "key": "2A06",
+   "item": "Iron Rod",
+   "code": "Desc_IronRod_C",
+   "target": 400,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267299",
+    "Build_StorageContainerMk2_C_2147267298"
+   ]
+  },
+  {
+   "key": "2B06",
+   "item": "Computer",
+   "code": "Desc_Computer_C",
+   "target": 50,
+   "bins": [
+    "Build_StorageContainerMk2_C_2147267297",
+    "Build_StorageContainerMk2_C_2147267296"
+   ]
+  }
+ ]
+}

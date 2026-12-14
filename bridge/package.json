@@ -1,0 +1,13 @@
+{
+  "name": "satisfactory-partner-bridge",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "node --env-file=.env discord.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  },
+  "private": true
+}
