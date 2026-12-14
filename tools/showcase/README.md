@@ -59,3 +59,13 @@ Capture is optional. Put a private `capture.json` in the state directory with th
 2. Extract the candidate and original with separate empty `SF_TAGS_DIR` directories. Compare equipment, lines, payments and inventories. Check mod requirements and the screenshot against the actual checkpoint. A parser check cannot guarantee a game load.
 3. After review, store the derivative in `checkpoints/<id>.sav` under the private state directory. Add the metadata and reviewed narrative to `saves.json` and a verified `/archive/history/<id>.png` to the media catalog. Check the SHA-256 against the derivative, leave all save files out of Git and run the preview tests.
 4. The hourly job publishes only exact approved bytes. Removing an approval removes that generated object at the next successful publish. Previously downloaded copies cannot be recalled. To stop capture, remove its marked crontab line and move the private configuration outside the state directory.
+
+### Photographing a milestone
+
+Use the game camera for the archive. Keep an untouched backup of the current session. Load an isolated historical copy with the freight worker paused, record the world coordinates and camera angles, then photograph the current world with the same lens and transform. Keep the map and drawings available for engineering detail. Set high graphics quality before starting the game. Live changes can trigger a large graphics allocation. Review each screenshot at full size before pinning it.
+
+Use the `photo` field to identify the world shown. If the photograph comes from a different checkpoint, say so even if the building looks identical. The archive and build feed share the same picture. Each image opens in a gallery with arrow keys, swipe and Escape. The homepage comparison can also be expanded.
+
+### Checkpoint throughput
+
+Run `node tools/showcase/outputs.mjs PRIVATE_CHECKPOINT_DIRECTORY` after adding the reviewed save metadata. The command checks each approved digest and emits one record per checkpoint. Copy the four `output` pairs into the matching entry in `saves.json`. The list in the script selects items relevant to that milestone. An inactive item gives way to a producing line. Each rate is the sum of recipe output adjusted for machine clocks and recent productive time, projected over an hour. It includes parts consumed by other production lines. Operations uses the separate `paid` values for actual elevator deliveries.

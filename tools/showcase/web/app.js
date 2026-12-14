@@ -21,7 +21,8 @@ const media=a=>{
  if(!a)return [['Factory-telemetry-example',D.media.c8?.['C8-curve']]].filter(([,src])=>src);
  return Object.entries(D.media[a]||{});
 };
-const image=(path,title)=>'<button class="picture" data-image="'+esc(path)+'" aria-label="Enlarge '+esc(title)+'"><img loading="lazy" decoding="async" src="'+esc(path)+'" alt="'+esc(title)+'"></button>';
+const preview=path=>D.cards?.[path]||path;
+const image=(path,title)=>'<button class="picture" data-image="'+esc(path)+'" aria-label="Enlarge '+esc(title)+'"><img loading="lazy" decoding="async" src="'+esc(preview(path))+'" alt="'+esc(title)+'"></button>';
 function bar(current,total){return '<div class="progress"><i style="width:'+Math.min(100,100*current/Math.max(total,1))+'%"></i></div>'}
 function goals(){
  return '<div class="wrap goals">'+D.elevator.map((r,i)=>'<div class="goal '+(r.delivered>=r.goal?'success':'')+'"><small>0'+(i+1)+' &nbsp; / &nbsp; '+(r.delivered>=r.goal?'✓ DELIVERED':Math.floor(100*r.delivered/r.goal)+'%')+'</small><strong>'+esc(r.item)+'</strong><div><b>'+fmt(r.delivered)+'</b> / '+fmt(r.goal)+'</div>'+bar(r.delivered,r.goal)+'</div>').join('')+'</div>';
@@ -46,11 +47,11 @@ function aside(){
  return '<aside><div class="box"><div class="eyebrow">Factory snapshot</div><h3>'+active+' <em>/ '+units+' units active</em></h3>'+bar(active,units)+'<div class="pair"><span>Production lines</span><b>'+D.lines.length+'</b></div><div class="pair"><span>Completed orders</span><b>'+done.length+'</b></div><a class="more" href="#operations">Explore operations →</a></div>'+grid()+'<div class="box"><div class="eyebrow">Engineering library</div><h3>'+D.plans.length+' <em>3D plans</em></h3><p>Compare the proposed layout with the saved factory. Select a site to inspect its equipment and materials.</p><a class="more" href="map.html?plan=p1">Visit Aluminum Works ↗</a><p>Save · '+esc(D.saved)+'</p></div></aside>';
 }
 const checkpoints=D.saves||[];
-const feed=[...checkpoints.map(s=>({...s,j:s,source:'Saves',images:[{src:s.cover,caption:'Saved world',alt:s.title+' · saved 3D view',shot:true}]})),...D.reports.map(r=>({...r,j:job(r.job),source:'Discord'})).filter(r=>r.j),...done.map(j=>({j,at:j.at,title:j.title,source:'Completed'}))].sort((a,b)=>b.at-a.at);
+const feed=[...checkpoints.map(s=>({...s,j:s,source:'Saves',images:[{src:s.cover,caption:s.photo,alt:s.title+' · '+s.photo,shot:true}]})),...D.reports.map(r=>({...r,j:job(r.job),source:'Discord'})).filter(r=>r.j),...done.map(j=>({j,at:j.at,title:j.title,source:'Completed'}))].sort((a,b)=>b.at-a.at);
 const locations=r=>[...new Set([r.j.area||'factory',...(r.panels||[]).map(p=>p.area)])];
 const reportArt=r=>!r.panels?'':'<div class="gallery plates">'+r.panels.map(p=>'<figure>'+image(p.src,p.caption)+'<figcaption>'+esc(p.caption)+'<br>'+place(p.area)+'</figcaption></figure>').join('')+'</div>';
 // Resolve only reviewed snapshot paths. Photo order is editorial, not filename order.
-const drawings={'model-3d':'3D layout','ga-L1':'Floor plan','pfd':'Process flow diagram','site-plan':'Site plan','site-plan-detail-a':'Site plan detail',
+const drawings={'ga-L1':'Floor plan','pfd':'Process flow diagram','site-plan':'Site plan','site-plan-detail-a':'Site plan detail',
  'C8-curve':'Accelerator power trial','C8-field':'Accelerator layout','C6-dispatch':'Copper dispatch','C6-survey':'Workshop survey',
  'C7-field':'Assembly layout','C5-services':'Service connections','E1-survey':'Assembly bay survey','E1-deliveries':'Order deliveries',
  'P1-freight':'Hamburg freight route','P1-feeder':'Station feeder','P1-bauxite':'Bauxite conveyor','P1-water':'Intake and process water',
@@ -76,8 +77,7 @@ function slides(r){
  // Keep job-specific views ahead of the site overview. Drawings follow the photos.
  const order=[D.sites.jobs?.[j.id]&&j.cover,shots[0],...annotated,...shots,...extras,j.cover];
  const photos=order.filter(src=>assets.get(src)?.shot);
- const model=extras.find(src=>src&&src===D.media[area]?.['model-3d']);
- const paths=new Set([...photos,model,...annotated,j.cover,...extras].filter(Boolean));
+ const paths=new Set([...photos,...annotated,j.cover,...extras].filter(Boolean));
  return [...paths].map(src=>{
   const asset=assets.get(src),panel=captions.get(src);
   const caption=panel?.caption||asset?.caption||'Site illustration';
@@ -86,6 +86,7 @@ function slides(r){
  });
 }
 const arrow=(direction,d)=>'<button class="slide-'+direction+'" aria-label="'+direction+' image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg></button>';
+const galleries=new WeakMap();
 function carousel(el,r){
  const items=r.images??=slides(r),n=items.length;
  if(!n){el.className='stamp';el.textContent='✓';return}
@@ -95,7 +96,13 @@ function carousel(el,r){
  button.setAttribute('aria-haspopup','dialog');
  img.draggable=false;
  button.classList.toggle('drawing',!first.shot);
- if(n===1)return;
+ if(n===1){
+  if(r.source==='Saves'){
+   const rows=checkpoints.slice().reverse();
+   galleries.set(button,{items:rows.map(s=>({src:s.cover,alt:s.title+' · '+s.photo})),index:()=>rows.findIndex(s=>s.id===r.id)});
+  }
+  return;
+ }
  el.setAttribute('role','group');
  el.setAttribute('aria-roledescription','carousel');
  el.setAttribute('aria-label',r.title);
@@ -106,7 +113,8 @@ function carousel(el,r){
   r.index=(index+n)%n;
   const item=items[r.index];
   if(button.dataset.image!==item.src){
-   button.dataset.image=img.src=item.src;
+   button.dataset.image=item.src;
+   img.src=preview(item.src);
    img.alt=item.alt;
    button.setAttribute('aria-label','Enlarge '+item.alt);
    button.classList.toggle('drawing',!item.shot);
@@ -115,6 +123,7 @@ function carousel(el,r){
   count.textContent=(r.index+1)+' / '+n;
   el.style.setProperty('--progress',(r.index+1)*100/n+'%');
  }
+ galleries.set(button,{items,index:()=>r.index,select});
  select(r.index);
  el.querySelector('.slide-previous').onclick=()=>select(r.index-1);
  el.querySelector('.slide-next').onclick=()=>select(r.index+1);
@@ -206,6 +215,7 @@ function stock(){
 }
 
 function route(){
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());
  const [view,id,report]=location.hash.slice(1).split('/');
  const page=['queue','operations','stock','how','saves'].includes(view)?view:'news';
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('selected',a.hash==='#'+page));
@@ -216,15 +226,55 @@ function route(){
  else window.scrollTo(0,0);
 }
 const photo=$('#photo');
+const large=photo.querySelector('img'),closePhoto=photo.querySelector('button');
+photo.setAttribute('aria-label','Image viewer');
+photo.insertAdjacentHTML('beforeend',arrow('previous','M15 5l-7 7 7 7')+arrow('next','M9 5l7 7-7 7'));
+const previous=photo.querySelector('.slide-previous'),next=photo.querySelector('.slide-next');
+const description=photo.querySelector('small');
+description.setAttribute('role','status');
+description.setAttribute('aria-atomic','true');
+let viewing,startTouch;
+function showSlide(index){
+ const n=viewing.items.length;
+ viewing.index=(index+n)%n;
+ const item=viewing.items[viewing.index];
+ viewing.select?.(viewing.index);
+ large.alt=item.alt;
+ large.src=item.src;
+ previous.hidden=next.hidden=n===1;
+ description.textContent=(n===1?'':(viewing.index+1)+' / '+n+'  ·  ')+item.alt;
+}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-image]');
  if(!b)return;
- const alt=b.querySelector('img').alt;
- photo.querySelector('img').src=b.dataset.image;photo.querySelector('img').alt=alt;
- photo.querySelector('small').textContent=alt;
+ const gallery=galleries.get(b);
+ if(gallery)viewing={...gallery,index:gallery.index()};
+ else {
+  const group=b.closest('.gallery,.archive,.guide,.op-cover');
+  const buttons=group?[...group.querySelectorAll('[data-image]')]:[b];
+  viewing={items:buttons.map(el=>({src:el.dataset.image,alt:el.querySelector('img').alt})),index:buttons.indexOf(b)};
+ }
+ showSlide(viewing.index);
  photo.showModal();
 });
-photo.onclick=e=>{if(e.target===photo||e.target.closest('button'))photo.close()};
+previous.onclick=()=>showSlide(viewing.index-1);
+next.onclick=()=>showSlide(viewing.index+1);
+closePhoto.onclick=()=>photo.close();
+photo.onclick=e=>{if(e.target===photo)photo.close()};
+photo.onclose=()=>{viewing=startTouch=null;large.removeAttribute('src')};
+photo.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const moves={ArrowLeft:viewing.index-1,ArrowRight:viewing.index+1,Home:0,End:viewing.items.length-1};
+ if(Object.hasOwn(moves,e.key)){e.preventDefault();showSlide(moves[e.key])}
+};
+large.onpointerdown=e=>{startTouch=e.isPrimary&&e.pointerType!=='mouse'?e:null};
+large.onpointercancel=()=>{startTouch=null};
+large.onpointerup=e=>{
+ if(startTouch?.pointerId!==e.pointerId)return;
+ const dx=e.clientX-startTouch.clientX,dy=e.clientY-startTouch.clientY;
+ startTouch=null;
+ if(Math.abs(dx)>Math.max(36,Math.abs(dy)*1.5))showSlide(viewing.index+(dx<0?1:-1));
+};
 function tick(){
  const stale=Date.now()/1000-D.at>5400;
  $('#time').textContent=(stale?'Last available':D.paused?'Game paused':'Snapshot')+' · '+time(D.at);

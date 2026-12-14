@@ -50,74 +50,271 @@
     "propulsion": "t1-propulsion"
   },
   "photos": {
-    "l1": {"Warehouse": "Hamburg transfer floor", "First-floor":"Construction stock board", "Second-floor":"Components board", "Freight-board":"Freight and power display"},
-    "c1": {"c1-overview": "Construction yard", "c1-stair": "Access stairs"},
-    "c2": {"c2-overview": "Cable deck"},
-    "c5": {"C5-hall": "Copper sheet line"},
-    "c6": {"C6-hall": "Copper production hall", "C6-mine": "Copper mine", "C6-powder": "Powder line"},
-    "c7": {"C7-dock": "Cube dispatch", "C7-aisle": "Assembly aisle"},
-    "c8": {"C8-ring": "Accelerator ring"},
-    "e1": {"exterior": "Assembly hall", "magnet-line": "Magnetic field generators", "north-inlet": "North inlet"},
-    "g6": {"G6-station": "East basin geothermal station"},
-    "l2": {"Hamburg-station": "Hamburg station", "South-viaduct": "South viaduct", "Arrival-at-P1": "P1 freight platform", "Works-freight-lifts": "P1 freight lifts"},
-    "n1": {"n1-well": "Nitrogen well"},
-    "n3": {"N3-running": "Cooling hall exterior", "N3-blender": "Cooling hall blender"},
-    "oil": {"o2-process": "Polymer production", "o2-main": "Shore crossing", "o2-source": "Crude intake", "o2-frame": "Plant deck"},
-    "power": {"south-deck": "South generator deck"},
-    "r1": {"interior": "Radio control line", "stock-board": "Stock display"},
-    "r2": {"r2-overview": "Computer hall", "r2-bridge": "Access bridge"},
-    "t1": {"T1-exterior": "Turbo motor hall", "T1-docks": "Motor dispatch", "T1-belts": "Material handling"},
-    "t2": {"T2-exterior": "Rocket assembly hall", "T2-docks": "Receiving docks", "T2-lines": "Production lines"},
-    "w1": {"w1-east": "Wiring hall exterior", "w1-interior": "Wiring line", "w1-north": "North conveyor", "w1-rock": "Conveyor clearance"}
+    "l1": {
+      "Hamburg-facade": "Hamburg warehouse exterior",
+      "Warehouse": "Hamburg transfer floor",
+      "First-floor": "Construction stock board",
+      "Second-floor": "Components board",
+      "Freight-board": "Freight and power display"
+    },
+    "c1": {
+      "Construction-deck": "Construction material lines",
+      "c1-overview": "Construction yard",
+      "c1-stair": "Access stairs"
+    },
+    "c2": {
+      "c2-overview": "Cable deck"
+    },
+    "c5": {
+      "C5-hall": "Copper sheet line"
+    },
+    "c6": {
+      "C6-hall": "Copper production hall",
+      "C6-mine": "Copper mine",
+      "C6-powder": "Powder line"
+    },
+    "c7": {
+      "C7-dock": "Cube dispatch",
+      "C7-aisle": "Assembly aisle"
+    },
+    "c8": {
+      "Accelerator": "Inside the accelerator ring",
+      "C8-ring": "Accelerator ring"
+    },
+    "e1": {
+      "Assembly-floor": "Elevator assembly floor",
+      "exterior": "Assembly hall",
+      "magnet-line": "Magnetic field generators",
+      "north-inlet": "North inlet"
+    },
+    "g6": {
+      "G6-station": "East basin geothermal station"
+    },
+    "l2": {
+      "Hamburg-station": "Hamburg station",
+      "South-viaduct": "South viaduct",
+      "Arrival-at-P1": "P1 freight platform",
+      "Works-freight-lifts": "P1 freight lifts"
+    },
+    "n1": {
+      "n1-well": "Nitrogen well"
+    },
+    "n3": {
+      "Cooling-bay": "Cooling hall equipment",
+      "N3-running": "Cooling hall exterior",
+      "N3-blender": "Cooling hall blender"
+    },
+    "oil": {
+      "Oil-field": "North oil field and crossing",
+      "o2-process": "Polymer production",
+      "o2-main": "Shore crossing",
+      "o2-source": "Crude intake",
+      "o2-frame": "Plant deck"
+    },
+    "power": {
+      "south-deck": "South generator deck"
+    },
+    "r1": {
+      "Radio-bay": "Radio control assembly",
+      "interior": "Radio control line",
+      "stock-board": "Stock display"
+    },
+    "r2": {
+      "r2-overview": "Computer hall",
+      "r2-bridge": "Access bridge"
+    },
+    "t1": {
+      "T1-exterior": "Turbo motor hall",
+      "T1-docks": "Motor dispatch",
+      "T1-belts": "Material handling"
+    },
+    "t2": {
+      "Rocket-exterior": "Rocket and turbo motor halls",
+      "T2-exterior": "Rocket assembly hall",
+      "T2-docks": "Receiving docks",
+      "T2-lines": "Production lines"
+    },
+    "w1": {
+      "w1-east": "Wiring hall exterior",
+      "w1-interior": "Wiring line",
+      "w1-north": "North conveyor",
+      "w1-rock": "Conveyor clearance"
+    },
+    "n2": {
+      "Fusion-exterior": "Fusion hall and delivery belts"
+    },
+    "r3": {
+      "Electronics-stack": "Circuit board floor above the elevator lines"
+    },
+    "p1": {
+      "Aluminum-arrival": "Rail access at Aluminum Works"
+    },
+    "c4": {
+      "Steel-deck": "Steel mill and conveyor approaches"
+    },
+    "c3": {
+      "Eastern-iron": "Iron works equipment"
+    }
   },
   "supplements": {
-    "factory": ["c8/C8-ring", "c8/C8-curve"],
-    "c1": ["C1"],
-    "c2": ["C2", "c2-rate"],
-    "c3": ["model-3d", "C3", "c3-results", "ga-L1"],
-    "c4": ["model-3d", "C4", "c4-results", "ga-L1", "pfd"],
-    "c5": ["C5-services", "model-3d", "ga-L1"],
-    "c6": ["C6-survey", "C6-dispatch", "ga-L1", "pfd"],
-    "c7": ["C7-field", "ga-L1", "pfd"],
-    "c8": ["C8-curve", "C8-field"],
-    "e1": ["E1-survey", "E1-deliveries"],
-    "g5": ["G5", "g5-results"],
-    "g6": ["G6"],
-    "grid8": ["Circuit-8-water"],
-    "hazmat": ["l2/Arrival-at-P1", "P1-protection"],
-    "l1": ["l2/Hamburg-station","model-3d","ga-L1","ga-L2", "site-plan", "site-plan-detail-a"],
-    "l2": ["p1/P1-freight"],
-    "leading": ["t1/T1-exterior", "t2/T2-exterior", "leading-receipt"],
-    "n1": ["N1"],
-    "n2": ["model-3d", "N2", "n2-results", "ga-L1", "pfd"],
-    "n3": ["N3-flow", "ga-L1", "pfd"],
-    "oil": ["O2-plant", "O2-main"],
-    "o2b": ["oil/O2B", "oil/O2B-operating", "oil/O2B-feeder"],
-    "p1": ["l2/Works-freight-lifts", "l2/Arrival-at-P1", "site-plan", "P1-feeder", "P1-freight"],
-    "power": ["G3"],
-    "propulsion": ["t2/T2-exterior", "t1/T1-exterior", "engines", "t2/Propulsion"],
-    "r1": ["site-plan"],
-    "r2": ["R2"],
-    "r3": ["model-3d", "R3", "r3-results", "ga-L1", "pfd"],
-    "t1": ["Propulsion", "ga-L1", "pfd"],
-    "t2": ["Propulsion", "ga-L1", "pfd"],
-    "w1": ["W1"]
+    "factory": [
+      "c8/C8-ring",
+      "c8/C8-curve"
+    ],
+    "c1": [
+      "C1"
+    ],
+    "c2": [
+      "C2",
+      "c2-rate"
+    ],
+    "c3": [
+      "C3",
+      "c3-results",
+      "ga-L1"
+    ],
+    "c4": [
+      "C4",
+      "c4-results",
+      "ga-L1",
+      "pfd"
+    ],
+    "c5": [
+      "C5-services",
+      "ga-L1"
+    ],
+    "c6": [
+      "C6-survey",
+      "C6-dispatch",
+      "ga-L1",
+      "pfd"
+    ],
+    "c7": [
+      "C7-field",
+      "ga-L1",
+      "pfd"
+    ],
+    "c8": [
+      "C8-curve",
+      "C8-field"
+    ],
+    "e1": [
+      "E1-survey",
+      "E1-deliveries"
+    ],
+    "g5": [
+      "G5",
+      "g5-results"
+    ],
+    "g6": [
+      "G6"
+    ],
+    "grid8": [
+      "Circuit-8-water"
+    ],
+    "hazmat": [
+      "l2/Arrival-at-P1",
+      "P1-protection"
+    ],
+    "l1": [
+      "l2/Hamburg-station",
+      "ga-L1",
+      "ga-L2",
+      "site-plan",
+      "site-plan-detail-a"
+    ],
+    "l2": [
+      "p1/P1-freight"
+    ],
+    "leading": [
+      "t1/T1-exterior",
+      "t2/T2-exterior",
+      "leading-receipt"
+    ],
+    "n1": [
+      "N1"
+    ],
+    "n2": [
+      "N2",
+      "n2-results",
+      "ga-L1",
+      "pfd"
+    ],
+    "n3": [
+      "N3-flow",
+      "ga-L1",
+      "pfd"
+    ],
+    "oil": [
+      "O2-plant",
+      "O2-main"
+    ],
+    "o2b": [
+      "oil/O2B",
+      "oil/O2B-operating",
+      "oil/O2B-feeder"
+    ],
+    "p1": [
+      "l2/Works-freight-lifts",
+      "l2/Arrival-at-P1",
+      "site-plan",
+      "P1-feeder",
+      "P1-freight"
+    ],
+    "power": [
+      "G3"
+    ],
+    "propulsion": [
+      "t2/T2-exterior",
+      "t1/T1-exterior",
+      "engines",
+      "t2/Propulsion"
+    ],
+    "r1": [
+      "site-plan"
+    ],
+    "r2": [
+      "R2"
+    ],
+    "r3": [
+      "R3",
+      "r3-results",
+      "ga-L1",
+      "pfd"
+    ],
+    "t1": [
+      "Propulsion",
+      "ga-L1",
+      "pfd"
+    ],
+    "t2": [
+      "Propulsion",
+      "ga-L1",
+      "pfd"
+    ],
+    "w1": [
+      "W1"
+    ]
   },
   "covers": {
     "g6": "G6-station",
-    "c8": "C8-ring",
+    "c8": "Accelerator",
     "c6": "C6-hall",
     "c7": "C7-dock",
-    "t2": "T2-docks",
+    "t2": "Rocket-exterior",
     "t1": "T1-exterior",
-    "n3": "N3-blender",
-    "oil": "o2-process",
+    "n3": "Cooling-bay",
+    "oil": "Oil-field",
     "c5": "C5-hall",
-    "e1": "magnet-line",
-    "r1": "interior",
-    "c4": "model-3d",
-    "p1": "P1-feeder",
-    "n2": "model-3d"
+    "e1": "Assembly-floor",
+    "r1": "Radio-bay",
+    "c4": "Steel-deck",
+    "p1": "Aluminum-arrival",
+    "n2": "Fusion-exterior",
+    "l1": "Hamburg-facade",
+    "r3": "Electronics-stack",
+    "c3": "Eastern-iron",
+    "c1": "Construction-deck"
   },
   "jobs": {
     "p1-generation": "south-deck",

@@ -246,11 +246,11 @@ def photo(pair):
         if digest(raw) != sha:
             raise ValueError(f"Review updated image before approval {uri}")
         with Image.open(io.BytesIO(raw), formats=["PNG"]) as img:
-            img.thumbnail((1920, 1440))
+            img.thumbnail((2560, 1440))
             clean = img.convert("RGB")
             clean.info.clear()
             encoded = io.BytesIO()
-            clean.save(encoded, format="WEBP", quality=87, method=4)
+            clean.save(encoded, format="WEBP", quality=93, method=4)
             cache = encoded.getvalue()
             output.write_bytes(cache)
             output.with_suffix(".sha256").write_text(digest(cache))
@@ -258,6 +258,21 @@ def photo(pair):
     if output.with_suffix(".sha256").read_text() != digest(blob):
         raise ValueError("Corrupt image cache")
     return uri, "images/" + digest(blob)[:24] + ".webp", blob
+
+
+def preview(pair):
+    """Keep large originals for the lightbox and cache a small, content-keyed card."""
+    path, blob = pair
+    cache = STATE / "images" / ("card-v1-" + digest(blob) + ".webp")
+    if not cache.exists():
+        with Image.open(io.BytesIO(blob), formats=["WEBP"]) as img:
+            img.thumbnail((800, 500))
+            img.save(cache, format="WEBP", quality=82, method=4)
+            cache.with_suffix(".sha256").write_text(digest(cache.read_bytes()))
+    small = cache.read_bytes()
+    if cache.with_suffix(".sha256").read_text() != digest(small):
+        raise ValueError("Corrupt preview")
+    return path, "images/" + digest(small)[:24] + ".webp", small
 
 
 def releases(files, catalog, images, folder):
@@ -272,6 +287,24 @@ def releases(files, catalog, images, folder):
             or not re.fullmatch("[a-f0-9]{64}", sha)
         ):
             raise ValueError("Invalid save catalog")
+        output = entry.get("output")
+        if (
+            not isinstance(output, list)
+            or len(output) != 4
+            or not all(
+                isinstance(pair, list)
+                and len(pair) == 2
+                and isinstance(pair[0], str)
+                and pair[0].strip()
+                and type(pair[1]) is int
+                and pair[1] > 0
+                for pair in output
+            )
+            or len({pair[0] for pair in output}) != 4
+            or not isinstance(entry.get("photo"), str)
+            or not entry["photo"].strip()
+        ):
+            raise ValueError("Check hourly output and photo caption for " + key)
         seen.add(key)
         src = folder / (key + ".sav")
         if src.is_symlink() or not 500_000 < src.stat().st_size < 64_000_000:
@@ -299,6 +332,12 @@ def build(domain="example.org", *, feed_identity=None):
         ):
             files[path] = data
             images.setdefault(uri.split("/")[2], {})[Path(uri).stem] = path
+        cards = {}
+        large = [(path, blob) for path, blob in files.items() if len(blob) > 85000]
+        for path, card, blob in pool.map(preview, large):
+            if len(blob) < len(files[path]):
+                files[card] = blob
+                cards[path] = card
     plans, saved = scene(files, images, read("plans.json"), encode)
     report = telemetry()
     if abs(board["time"] - time.time()) > 180:
@@ -316,6 +355,7 @@ def build(domain="example.org", *, feed_identity=None):
         jobs=jobs,
         reports=stories,
         media=images,
+        cards=cards,
         plans=plans,
         saved=saved,
     )
@@ -340,7 +380,7 @@ def build(domain="example.org", *, feed_identity=None):
             '<meta property="og:title" content="The AI Foreman · Satisfactory Factory Dispatch">\n'
             '<meta property="og:description" content="How an AI took over a Satisfactory factory. Follow the build from the first save to the Space Elevator, inspect the evidence and run the tools.">\n'
         )
-        hero = images.get("oil", {}).get("o2-main")
+        hero = images["history"]["after"]
         if hero:
             tags += f'<meta property="og:image" content="{url}{hero}">\n'
         html = html.replace(b"</head>", tags.encode() + b"</head>")

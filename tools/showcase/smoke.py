@@ -60,14 +60,43 @@ def check(url):
                 assert origin + "/images/" in item.findtext("description")
         print("Illustrated updates", len(stories))
         p.screenshot(path=STATE / "desktop.jpg")
-        p.locator(".slide-next").first.click()
-        p.locator(".slide-previous").first.click()
+        p.locator(".compare .expand").click()
+        big = p.locator("dialog.comparison[open] input")
+        big.press("Home")
+        assert big.input_value() == "0"
+        big.press("ArrowRight")
+        assert big.input_value() == "1"
+        p.keyboard.press("Escape")
+        p.wait_for_function("document.querySelector('.transition input').value === '1'")
+        p.locator(".transition input").press("End")
+        card = p.locator("article .carousel:has(.slide-next)").first
+        card.locator(".slide-next").click()
+        thumb = card.locator(".picture")
+        src = thumb.get_attribute("data-image")
+        thumb.click()
+        modal = p.locator("#photo[open]")
+        assert modal.locator("img").get_attribute("src") == src
+        modal.locator(".slide-previous").click()
+        other = modal.locator("img").get_attribute("src")
+        assert other != src and modal.locator("small").inner_text().startswith("1 /")
+        modal.locator(".slide-next").click()
+        assert modal.locator("img").get_attribute("src") == src
+        p.keyboard.press("ArrowLeft")
+        assert modal.locator("img").get_attribute("src") == other
+        modal.get_by_label("Close image").click()
+        assert thumb.get_attribute("data-image") == other
         p.get_by_role("button", name="Saves", exact=True).click()
         p.locator("article h3 a").first.click()
         p.wait_for_selector(".checkpoint")
         checkpoints = p.evaluate(
             "JSON.parse(document.querySelector('#snapshot').textContent).saves"
         )
+        assert p.locator(".ledger b").count() == 4 * len(checkpoints)
+        assert all(rate > 0 for c in checkpoints for _, rate in c["output"])
+        p.locator(".checkpoint .picture").first.click()
+        p.keyboard.press("ArrowLeft")
+        assert modal.locator("small").inner_text().startswith(f"{len(checkpoints)} /")
+        p.keyboard.press("Escape")
         links = p.locator("a[download]")
         assert links.count() == len(checkpoints) > 0
         for link in links.all():

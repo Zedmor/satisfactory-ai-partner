@@ -6,7 +6,7 @@ const clockHours=s=>Math.floor(s.play/3600)+'h '+Math.floor(s.play%3600/60)+'m';
 const stamp=s=>new Date(s.at*1000).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
 const field=(src,caption)=>`<figure>${image(src,caption)}<figcaption>${esc(caption)}</figcaption></figure>`;
 function hero(){
- return `<section class="hero" style="--hero:url(${D.media.oil['o2-main']})"><div class="wrap">
+ return `<section class="hero" style="--hero:url(${D.media.oil['Oil-field']})"><div class="wrap">
  <div class="eyebrow">Satisfactory &nbsp; / &nbsp; An experiment in autonomous play</div>
  <h1>The AI Foreman</h1>
  <p>A player handed over a working factory and one goal. Finish Phase 4 of the Space Elevator. An AI agent now plans the work, builds in the game and checks what actually arrives.</p>
@@ -19,11 +19,34 @@ function intro(){
  <h2>${a&&b?`From ${a.machines} to ${b.machines} production machines`:'Inside the experiment'}</h2>
  <p>${a&&b?`The first save had ${a.bins} containers. The latest archived world has ${b.bins}. `:''}The original factory kept running while the player and agent added a warehouse, a rail link and new production halls. The elevator has accepted ${summary()} of ${D.elevator.length} full orders.</p>
  <div class="trail">${a?`<a href="#saves/${a.id}">Open the first save →</a>`:''}<a href="#operations">Trace the deliveries →</a><a href="#stock">Tour the warehouse →</a></div></div>
- <figure class="compare"><div><img src="${D.media.history.before}" alt="Original plant before expansion"><img src="${D.media.history.after}" alt="The same district with Hamburg and new production halls"><i></i>
- <span>Dec 13</span><span>Dec 8</span><input type="range" min="0" max="100" value="72" aria-label="Reveal the December 13 factory over the December 8 factory"></div><figcaption>Drag to compare · same camera, two saved worlds</figcaption></figure></section>`;
+ <figure class="compare"><div><img src="${preview(D.media.history.before)}" alt="Original plant before expansion"><img src="${preview(D.media.history.after)}" alt="The same district with Hamburg and new production halls"><i></i>
+ <span>Dec 13</span><span>Dec 8</span><input type="range" min="0" max="100" value="72" aria-label="Reveal the December 13 factory over the December 8 factory"></div><figcaption>In game · same camera, two worlds <button class="expand" type="button">Enlarge comparison ↗</button></figcaption></figure></section>`;
 }
 document.addEventListener('input',e=>{
  if(e.target.matches('.compare input'))e.target.parentElement.style.setProperty('--pos',e.target.value+'%');
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.compare .expand'))return;
+ const original=e.target.closest('.compare').querySelector('div');
+ const overlay=document.createElement('dialog');
+ overlay.className='comparison';
+ overlay.setAttribute('aria-label','Handover comparison');
+ const view=original.cloneNode(true);
+ view.querySelectorAll('img').forEach((img,i)=>img.src=i?D.media.history.after:D.media.history.before);
+ overlay.innerHTML='<figure class="compare"></figure><button aria-label="Close comparison">×</button>';
+ overlay.querySelector('figure').append(view);
+ const control=view.querySelector('input');
+ control.value=original.querySelector('input').value;
+ overlay.querySelector('button').onclick=()=>overlay.close();
+ overlay.onclick=ev=>{if(ev.target===overlay)overlay.close()};
+ overlay.onclose=()=>{
+  original.querySelector('input').value=control.value;
+  original.style.setProperty('--pos',control.value+'%');
+  overlay.remove();
+ };
+ document.body.append(overlay);
+ overlay.showModal();
+ control.focus();
 });
 function checkpointLink(j,at=j.at){
  const save=checkpoints.filter(s=>s.at>=at && s.at-at<=86400).at(-1);
@@ -42,16 +65,18 @@ function archive(){
  const rows=checkpoints.slice().reverse();
  $('#content').innerHTML=`<div class="wrap heading archive"><div class="eyebrow">Saved worlds &nbsp; / &nbsp; ${rows.length} milestones</div>
  <h1>Play through the build</h1>
- <p>Start with the player’s original world, then follow the expansion in game time. Each image comes from that save’s geometry in our 3D viewer. Times are shown in your local time zone. A later save can include several jobs.</p>
+ <p>Start with the player’s original world, then follow the expansion in game time. The photos show the sites in Satisfactory. Each caption identifies the world used for the shot. We opened a separate copy of the December 8 save without the old Smart! mod. The other scenes show the December 13 world, except for the earlier field photo at the south power deck. Times are shown in your local time zone. A later save can include several jobs.</p>
  <details class="box" open><summary>How to load a save</summary><p>Close Satisfactory and back up your saves. Copy the downloaded .sav into your account folder under <code>%LOCALAPPDATA%&#92;FactoryGame&#92;Saved&#92;SaveGames</code>. Match the listed mods with Satisfactory Mod Manager. In the game choose Load and look for the Factory session with the checkpoint name.</p>
  <p>These are identity-scrubbed copies. The game may warn about a modified save or spawn a new Pioneer. We checked the files with the save parser. We haven’t play-tested each copy. Mods and agent software are separate downloads.</p></details>
  <div class="trail"><a href="#saves/${rows[0]?.id}">First world ↓</a><a href="#saves/${rows.at(-1)?.id}">Latest checkpoint ↓</a><a href="#how/run">Run the tools →</a></div>
- ${rows.map((s,i)=>`<section class="checkpoint" id="chapter-${s.id}"><div>${field(s.cover,`Saved 3D view · ${clockHours(s)} played`)}
+ ${rows.map((s,i)=>`<section class="checkpoint" id="chapter-${s.id}"><div>${field(s.cover,`${s.title} · ${s.photo}`)}
  <div class="actions"><a class="primary" download href="saves/${s.id}-${s.sha.slice(0,12)}.sav">Download .sav ↓ &nbsp; ${(s.size/1048576).toFixed(1)} MiB</a></div></div>
  <div><div class="eyebrow">${String(i+1).padStart(2,'0')} &nbsp; / &nbsp; ${stamp(s)}</div>
  <h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>
- <div class="meta">${s.machines} production machines · ${s.bins} containers · Build ${s.build}</div>
- <div class="ledger">${s.paid.map((v,k)=>`<div><b>${fmt(v)}</b> ${['Directors','Generators','Rockets','Pasta'][k]}</div>`).join('')}</div>
+ <div class="meta">${s.machines} production machines · ${s.bins} containers · ${clockHours(s)} played · Build ${s.build}</div>
+ <section class="throughput"><div>Estimated output <span>items per hour</span></div>
+ <div class="ledger">${s.output.map(([name,v])=>`<div><b>${fmt(v)}</b> ${esc(name)}</div>`).join('')}</div>
+ <details><summary>How we estimate output</summary><p>For each item we add up the machines’ recipe rates at their saved clock speeds, adjusted for how much time each machine spent producing in its most recent measurement. The hourly projection includes items used inside the factory. It can differ from actual deliveries.</p></details></section>
  <p class="mods">Mods recorded in this save &nbsp; ${s.mods.map(esc).join(' · ')}</p>
  <details><summary>Verify SHA-256</summary><code>${s.sha}</code></details>
  <div class="trail">${s.job?`<a href="#queue/${s.job}">Related work order →</a>`:''}${i+1<rows.length?`<a href="#saves/${rows[i+1].id}">Next milestone ↓</a>`:'<a href="#operations">Current production →</a>'}</div></div></section>`).join('')}</div>`;
@@ -60,10 +85,10 @@ function how(){
  const chapters=[
  ['management','What should we build next?', 'The AI works backward from the elevator. A rocket needs cooling systems directly and through its turbo motor. A single empty motor dock can stall both lines. The foreman compares unfilled orders with stock, recipes, measured output and the amount already in transit. It then ranks jobs by dependencies, available power and which delivery they unblock.',
  'In this run the frame line had already shipped the required lots. The agent turned it down to 10% and raised cooling from 50% to 55%. Both lines draw on the same nitrogen supply. The first check was whether a batch of 50 cooling systems reached the rocket hall without exhausting the reserve.',
- D.media.n3['N3-running'],'Cooling hall · shared nitrogen supply','#operations','Follow a production chain','tools/pilot/foreman.py'],
+ D.media.n3['Cooling-bay'],'Cooling hall · supplied by the nitrogen well','#operations','Follow a production chain','tools/pilot/foreman.py'],
  ['pipeline','How a target becomes a building','The planner converts a rate per minute into recipes, machine counts, belts, water, power and a bill of materials. It places machines on a grid, draws the plant in CAD and checks clearance, port locations and blueprint size. The designer splits large halls into stamps the unlocked Blueprint Designer can handle.',
  'A survey compares the design with terrain and existing construction. A plan shows the proposed equipment. Switch to the saved world to see what was actually placed. The builder still has to join the belts, pipes and power between stamps.',
- D.media.l1['model-3d'],'Warehouse design · exploded floors and envelope','map.html?plan=l1','Compare the plan with the world','docs/11-industrial-planning-pipeline.md'],
+ D.media.history.products,'Hamburg · completed warehouse and rail access','map.html?plan=l1','Compare the plan with the world','docs/11-industrial-planning-pipeline.md'],
  ['pilot','How the AI controls the Pioneer','The agent gives the local pilot one mission. For a walk, Python uses A* to find a route across the heightmap. A Lua script on the game thread tests the ground and nearby obstacles, sends a short movement input and reads back the actual position. The next step starts from where the Pioneer landed. Driving uses the bearing to the next road waypoint.',
  'A language model does the planning. Local code handles individual steps without a model call for each frame. A small neural network was tested for matching phrases to landmarks. It does not steer the character. Blocked paths, interrupted movement and uncertain results can stop a mission.',
  D.media.l2['South-viaduct'],'L2 · terrain and rail crossing','map.html?view=southrail','Inspect the terrain','tools/pilot/CONTROL.md'],
@@ -103,6 +128,6 @@ function warehouseTour(assigned,low){
  <h2>Material inventory</h2></section>`;
 }
 function showWarehouse(){
- const photos=[['Warehouse','Warehouse exterior'],['First-floor','Floor 1 · construction stock'],['Second-floor','Floor 2 · components'],['Freight-board','Aluminum and freight status'],['Hamburg-station','Hamburg rail platform'],['model-3d','Warehouse concept'],['ga-L1','Floor 1 · design drawing'],['ga-L2','Floor 2 · design drawing']];
- carousel($('.tour .carousel'),{title:'Warehouse tour',images:photos.map(([name,caption],i)=>({src:D.media.l1[name]||D.media.l2[name],shot:i<5,alt:caption,caption}))});
+ const photos=[['Hamburg-facade','Warehouse exterior'],['Warehouse','Hamburg transfer floor'],['First-floor','Floor 1 · construction stock'],['Second-floor','Floor 2 · components'],['Freight-board','Aluminum and freight status'],['Hamburg-station','Hamburg rail platform'],['ga-L1','Floor 1 · design drawing'],['ga-L2','Floor 2 · design drawing']];
+ carousel($('.tour .carousel'),{title:'Warehouse tour',images:photos.map(([name,caption],i)=>({src:D.media.l1[name]||D.media.l2[name],shot:i<6,alt:caption,caption}))});
 }

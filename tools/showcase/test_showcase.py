@@ -203,7 +203,10 @@ class Archive(unittest.TestCase):
     def test_only_reviewed_save(self):
         data = b"z" * 510000
         sha = snapshot.digest(data)
-        catalog = [{"id": "first", "at": 123, "sha": sha}]
+        outputs = [[name, 90] for name in ["Cable", "Wire", "Rod", "Motor"]]
+        catalog = [
+            {"id": "first", "at": 123, "sha": sha, "photo": "Works", "output": outputs}
+        ]
         images = {"history": {"first": "image"}}
         with TemporaryDirectory() as root:
             p = Path(root)
@@ -212,6 +215,17 @@ class Archive(unittest.TestCase):
             files = {}
             snapshot.releases(files, catalog, images, p)
             self.assertEqual(list(files), [f"saves/first-{sha[:12]}.sav"])
+            for bad in (
+                None,
+                [],
+                outputs[:3],
+                [outputs[0]] * 4,
+                outputs[:3] + [["Tin", 0]],
+            ):
+                with self.assertRaises(ValueError):
+                    snapshot.releases({}, [dict(catalog[0], output=bad)], images, p)
+            with self.assertRaises(ValueError):
+                snapshot.releases({}, [dict(catalog[0], photo="")], images, p)
             (p / "first.sav").write_bytes(data + b"changed")
             with self.assertRaises(ValueError):
                 snapshot.releases({}, catalog, images, p)

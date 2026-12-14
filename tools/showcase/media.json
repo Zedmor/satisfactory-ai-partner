@@ -20,9 +20,6 @@
   "/field/t1/ga-L1.png": {
     "sha256": "4a4cec6aa052d6dcf053131613be0b0f7dd5ba736f5d36453aa0f901501e2ec9"
   },
-  "/field/t1/model-3d.png": {
-    "sha256": "6c5ee497f43eabb248bc1a5f5065ee8d99e46d9fc0b7a9c8dcb367599534bec9"
-  },
   "/field/t1/pfd.png": {
     "sha256": "22f1e12fd59842a5be8d97dbbc0e358f629803318575364c57a4e616d8bc2a4b"
   },
@@ -44,9 +41,6 @@
   "/field/t2/ga-L1.png": {
     "sha256": "f9886a482b477c21db2f07f5c95781a784fb366f3c71858a765949a8fa6da49c"
   },
-  "/field/t2/model-3d.png": {
-    "sha256": "b3a61210d0c4b5311b79cb3b162796cd689f1b94aa50673f62ad06c3d05825d2"
-  },
   "/field/t2/pfd.png": {
     "sha256": "5f69476d0f62082db82e7b5b22a3166d32ad65929884f4db8b302c5ba9b8a631"
   },
@@ -61,9 +55,6 @@
   },
   "/field/c5/ga-L1.png": {
     "sha256": "8cdbcde85f8a415cb31c94a6ae0d8d00c0ffbdf5962dab468c3a94c16485eff0"
-  },
-  "/field/c5/model-3d.png": {
-    "sha256": "eedab06d59e88cc3e6337d085f6f019d8522f874b787b29421689f2de290f0d7"
   },
   "/field/c5/pfd.png": {
     "sha256": "01ef5549671889cfa8101e1da02224575c8619531c1ab390a97717d60afa2fed"
@@ -92,9 +83,6 @@
   "/field/c6/ga-L1.png": {
     "sha256": "c7976cdf1df7049307d10158094a64716e85ac4baa9a35e1b7a439cbe1e9b296"
   },
-  "/field/c6/model-3d.png": {
-    "sha256": "e78250d6bf1c77a6a6a0ab4c5470088a730fd56ef1fdb6d3f1d232887f041884"
-  },
   "/field/c6/pfd.png": {
     "sha256": "2d2d064f0e614b17730c6a662f680238165766803f1f1ace490986c57d34db94"
   },
@@ -112,9 +100,6 @@
   },
   "/field/c7/ga-L1.png": {
     "sha256": "3ab7491f858b1b5088330d721482718a9cacaada17a9225835ef2051771dc161"
-  },
-  "/field/c7/model-3d.png": {
-    "sha256": "d7a00c507034394831052ed85385c2b1d5a3350cf83e977307dea018f24bb973"
   },
   "/field/c7/pfd.png": {
     "sha256": "15de146b799fc24cc7b8ec90e4b620ad0aa315f982b806fc1a643e668c8b58e3"
@@ -146,9 +131,6 @@
   "/field/n3/ga-L1.png": {
     "sha256": "3f9ea43569fd4e323abed81793bcb69bfc0d2b4a308add05fa30e3d6602dc6a1"
   },
-  "/field/n3/model-3d.png": {
-    "sha256": "54bef865765c1714c223ec45a6ee625e13ed7b4bdb535664a3261dac91b1de14"
-  },
   "/field/n3/pfd.png": {
     "sha256": "3e970b65b538d81d1695dc2b2dfaba014e254c881a8128add614b6a67801e54c"
   },
@@ -176,9 +158,6 @@
   "/field/n2/ga-L1.png": {
     "sha256": "126f3ee0e8bbd687773d1042b819085fa90abde84d4d153621c6e88a5d1d36dc"
   },
-  "/field/n2/model-3d.png": {
-    "sha256": "6a00b42992fa2c9c8488f9fd7b6ccff238033c2e58c5f779ac1a4411779ac259"
-  },
   "/field/n2/pfd.png": {
     "sha256": "7daf8acbc679007ce94a6b7f807d89e41b81e99b10d488c64d4700305c5a2040"
   },
@@ -190,9 +169,6 @@
   },
   "/field/c4/ga-L1.png": {
     "sha256": "e04eb943791eac9402ef45d5925f4e8473af8c36fb2ca97e4ae7efbad7256f26"
-  },
-  "/field/c4/model-3d.png": {
-    "sha256": "a03866102ea5e0e68749db41238f14ba9c615811160f0721b8bb185058d31bea"
   },
   "/field/c4/pfd.png": {
     "sha256": "55b791b2e931a47373dbff18c2147162c20f8eab79f5f3e359e880050f8f3c89"
@@ -206,9 +182,6 @@
   "/field/c3/ga-L1.png": {
     "sha256": "7ef2a53a9c75b024a8cb16e41910d464b1ef660cf812096009745e03b7b1c683"
   },
-  "/field/c3/model-3d.png": {
-    "sha256": "d0bfcc9b007d490f7ef0e08bf726ba0f2c25593ae2c10f38de413b798183125e"
-  },
   "/field/c3/pfd.png": {
     "sha256": "02a3cf497c73a6d65ca940e74d119c952c15a3493b22335fd01b11fc856dac61"
   },
@@ -220,9 +193,6 @@
   },
   "/field/r3/ga-L1.png": {
     "sha256": "4f0c1481adf6e5c5abed1fcebbe85c24da2db1501839466b84f07d4388f4517b"
-  },
-  "/field/r3/model-3d.png": {
-    "sha256": "2b24d056bf6b02906c37ecea83e4303c4fa5750fd443a322458f53845632224a"
   },
   "/field/r3/pfd.png": {
     "sha256": "b3dd61f3f2a0cec24921ce54eecc22e45b10cbc59bfe27de66ef9ac4c070c61d"
@@ -414,64 +384,64 @@
     "sha256": "2daef7af22e2d6d95b64e21ffcf3683a0e416aa10ab355d9384b5b6b74502a83"
   },
   "/archive/history/handoff.png": {
-    "sha256": "64f64edebe7eaff4a738aa2f42dcd0359958b52aeb4af00c452c553527c67519"
+    "sha256": "3d1321ada39aca428153bfd9d7a6a619b4a51c4cf00ea41c36eb25f9bc2b303c"
   },
   "/archive/history/survey.png": {
-    "sha256": "3a40aebd6a475f36019bcf399064aeef4c01ab37d5e92fe83460c99a95e5233c"
+    "sha256": "df9a5587e65f3eb47395909e302fff50284457e628e8a8af63cdfc21a653d37e"
   },
   "/archive/history/early.png": {
-    "sha256": "7d52554a8e544f59191f449bab6145bf9c8d33820d8c87ce581868b9abe2c355"
+    "sha256": "528671498a45e27e7cdc384afa4d04420546bf9398f3657d30d1f886be187121"
   },
   "/archive/history/products.png": {
-    "sha256": "2bc4576ecac60c6eb0ffc7a6c569dff33a19a3cc5289574a94ab98882f5f18d0"
+    "sha256": "4c640130b62ed24f6dd4cf92a4c34796b877b635c673e081327d3e51fb3f87d3"
   },
   "/archive/history/quartz.png": {
-    "sha256": "d101f22e0f887b1246b0b4b73cd7bb6e4334e426b8d8778b2c4d918f173906aa"
+    "sha256": "3d040dda1eab5ae1ccafd7976acc865b182d6aa750ada6f7aae6bb95ca9262bf"
   },
   "/archive/history/rail.png": {
-    "sha256": "cfac1c07ab8bd3b850398ee18b3ead45565014ddb23aa5e56f58eda9983b950d"
+    "sha256": "22d4f4613fad2000661e519f6b7ce590607c3473098a343c92e2918ceca5388d"
   },
   "/archive/history/aluminum.png": {
-    "sha256": "19604a2097c7b1ed779ed74fe84109ab7c43cfbbf1b7e3ffd4eed03744a28853"
+    "sha256": "be0c3a3ad44d0e525b10beae9f0a9f8f6eadffc7a0c8d14284d1f97a0584e3fb"
   },
   "/archive/history/controls.png": {
-    "sha256": "209570f2c419a325fef5d838a478e4d28714122a13918fc6b7bd74e30914d964"
+    "sha256": "85e3c582978d49f9682112e104e1ab2b5f747ff598f05bb001c161f90aab55a5"
   },
   "/archive/history/tier8.png": {
-    "sha256": "305a72b03b3c098adee9c0a87573a87818d27e55dfafac389be45eecc169358a"
+    "sha256": "6dabb380bfc17ad0d39b886588541c0f05f0c3fb437902be233d230cb0277699"
   },
   "/archive/history/advanced.png": {
-    "sha256": "bae7fa2315877d1e2cbc3ee49d199b1fd34f53fb281f745d5ce57ce64086aab5"
+    "sha256": "39587783b04f3a5b98c18abd12f63e33aedef85e5b1de6109ce7966203aba306"
   },
   "/archive/history/g3.png": {
-    "sha256": "7da83081b988f5f02dab3eea156cccb68591a813f27d8c29e4fee319dd64c833"
+    "sha256": "d9905fc628e4f12ac5f718129f1c785dbc205cb60d8ca32d8afbb16b4f9fb528"
   },
   "/archive/history/radio.png": {
-    "sha256": "052c1d66c3c762932841b86b696504ac7847ad020e41680142f12a90edce6efe"
+    "sha256": "742087d556137197937ab4be0b66ecf81a81733ad6cb48889512426b04e01104"
   },
   "/archive/history/startup.png": {
-    "sha256": "9c069f7a072722f7c3a6464cf791bbc476ef92781bec9ff10376fbca71fc3b3d"
+    "sha256": "97d2d41b0ba9057bdf4554908d6af7e9118d7d76b969e715bb423e6e7ffc462f"
   },
   "/archive/history/iron.png": {
-    "sha256": "5a4fde8ff96ad0233ddf1754a3c457904118b0aba564d255df2559ec0ce6154f"
+    "sha256": "3bb4616deb22ea7cfb170f3d7735e80d102be3f90341a9e6fa597316f40be6a2"
   },
   "/archive/history/elevator.png": {
-    "sha256": "76a1ecacda219ae3fb648f3457e290c11da911ae76a0486eff3f3e8a3f78a132"
+    "sha256": "bd52a1eefdc79902f09bff15bec4e89261ae727f92040c9cf7bd3896acc6758d"
   },
   "/archive/history/crude.png": {
-    "sha256": "2fe9466c6e44ad6d42300ea392d7aebec0e8c772d848ff42078e92b5f0caed9f"
+    "sha256": "0f574e73f821b7ebd6b6740db1c0b974a6214823b6f23e60777e2e6442c7de59"
   },
   "/archive/history/sink.png": {
-    "sha256": "4662ea030194b9de4d5f9fb13c0c71b2c1e335b79233dc47cf72759d444ee0e5"
+    "sha256": "681377c45f6171568c8289e840f7ae915b1bb456c3e75db4f33da5611d65ec5d"
   },
   "/archive/history/oil.png": {
-    "sha256": "9040e7e82a455200e70510852c27633850d2999fbfecc17dc7207817022a95ad"
+    "sha256": "c4000b2c24c2e69d59f7edc149ff6f86f2af347702b252ff055e12855027a01d"
   },
   "/archive/history/nitrogen.png": {
-    "sha256": "ad0edfd4770c78ceb2c1b27d58ffab3d8995bb23968501497e14f3863935d9e9"
+    "sha256": "03754df6e04fbe805ce061e1ee0b7bab8c31c9955780051c47a1cde06385c4fe"
   },
   "/archive/history/rockets.png": {
-    "sha256": "e5fa539882ca6fa81363a5da28171ca18da0b828e07f31ea364af67532e86848"
+    "sha256": "efdc1f4a5f83ec32f99d09791d40061e46d6e494d75fc7d1745e53d98f5df0e1"
   },
   "/archive/l1/Warehouse.png": {
     "sha256": "b769e07315278184afb267cdf2bbde35cdc2430d9cf1ab54277b28ced33eb863"
@@ -491,13 +461,52 @@
   "/archive/l1/ga-L2.png": {
     "sha256": "a6705f9794fd5ef54f1cdf61d738265befff644e3c105af2d664dabfad84e7f9"
   },
-  "/archive/l1/model-3d.png": {
-    "sha256": "62156354f85eaece09515a39f353c07fe02d292258ec5ad3eece267f0e3d04d3"
-  },
   "/archive/history/before.png": {
-    "sha256": "7ba62532893115d1fb28939abf417bf416eef60c2674dc3605cd1a45d3feb620"
+    "sha256": "78d7adf5579cbb27abd8eddeddcc57cbf0ae62ec5f47a27b1567c0cdbf22e249"
   },
   "/archive/history/after.png": {
-    "sha256": "ef9f4257a62881121742f255c32ed577680e0802e20dc6f80e3c9f7bc187e84b"
+    "sha256": "b69ecd3ff3790dd5adc0dd4f817c9323f0ef6d2399d815e1612e9e434776cbae"
+  },
+  "/archive/history/halfway.png": {
+    "sha256": "fc6fddafb0eef46bd8d79fcedd5bf2249c060ba4f605664052fca7821f5440df"
+  },
+  "/archive/l1/Hamburg-facade.png": {
+    "sha256": "4c640130b62ed24f6dd4cf92a4c34796b877b635c673e081327d3e51fb3f87d3"
+  },
+  "/archive/n3/Cooling-bay.png": {
+    "sha256": "03754df6e04fbe805ce061e1ee0b7bab8c31c9955780051c47a1cde06385c4fe"
+  },
+  "/archive/c8/Accelerator.png": {
+    "sha256": "fc6fddafb0eef46bd8d79fcedd5bf2249c060ba4f605664052fca7821f5440df"
+  },
+  "/archive/e1/Assembly-floor.png": {
+    "sha256": "bd52a1eefdc79902f09bff15bec4e89261ae727f92040c9cf7bd3896acc6758d"
+  },
+  "/archive/r1/Radio-bay.png": {
+    "sha256": "97d2d41b0ba9057bdf4554908d6af7e9118d7d76b969e715bb423e6e7ffc462f"
+  },
+  "/archive/n2/Fusion-exterior.png": {
+    "sha256": "fd45c1186990627cf81cbf701daaffac4d565310a047e87973f5214feac30099"
+  },
+  "/archive/r3/Electronics-stack.png": {
+    "sha256": "8de752bc08488e6588a1ad6e1ceec372956fe87f60a041f80941476d9841bfc4"
+  },
+  "/archive/p1/Aluminum-arrival.png": {
+    "sha256": "be0c3a3ad44d0e525b10beae9f0a9f8f6eadffc7a0c8d14284d1f97a0584e3fb"
+  },
+  "/archive/c4/Steel-deck.png": {
+    "sha256": "869467279167423f7d00d90d86cfd204a7feebe49627d9a686bee0d7ba7197de"
+  },
+  "/archive/oil/Oil-field.png": {
+    "sha256": "c4000b2c24c2e69d59f7edc149ff6f86f2af347702b252ff055e12855027a01d"
+  },
+  "/archive/t2/Rocket-exterior.png": {
+    "sha256": "efdc1f4a5f83ec32f99d09791d40061e46d6e494d75fc7d1745e53d98f5df0e1"
+  },
+  "/archive/c3/Eastern-iron.png": {
+    "sha256": "ecb2a85349d42ee04304bad8f6a7637209265f54e45a3700bd92c682f5657039"
+  },
+  "/archive/c1/Construction-deck.png": {
+    "sha256": "3bb4616deb22ea7cfb170f3d7735e80d102be3f90341a9e6fa597316f40be6a2"
   }
 }

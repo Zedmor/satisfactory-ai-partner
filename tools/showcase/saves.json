@@ -20,7 +20,26 @@
     "text": "After 69 hours of play, the original Northern Forest factory had 179 production machines, 25 containers and no Phase 4 deliveries. This is the starting point, before the AI build program.",
     "job": "",
     "machines": 179,
-    "bins": 25
+    "bins": 25,
+    "output": [
+      [
+        "Concrete",
+        900
+      ],
+      [
+        "Steel Beam",
+        1353
+      ],
+      [
+        "Plastic",
+        6000
+      ],
+      [
+        "Computer",
+        150
+      ]
+    ],
+    "photo": "Original production floor · Dec 8 world"
   },
   {
     "id": "survey",
@@ -45,7 +64,26 @@
     "text": "Tier 7 opened up aluminum. Compare the existing transport corridors with the empty land before the new industrial district.",
     "job": "",
     "machines": 179,
-    "bins": 28
+    "bins": 28,
+    "output": [
+      [
+        "Concrete",
+        2408
+      ],
+      [
+        "Iron Plate",
+        2095
+      ],
+      [
+        "Steel Beam",
+        468
+      ],
+      [
+        "Motor",
+        192
+      ]
+    ],
+    "photo": "The future warehouse site · Dec 8 world"
   },
   {
     "id": "early",
@@ -70,7 +108,26 @@
     "text": "The player and foreman prepared the first supply lines. The original factory had grown to 31 containers. The central warehouse had yet to appear.",
     "job": "",
     "machines": 183,
-    "bins": 31
+    "bins": 31,
+    "output": [
+      [
+        "Concrete",
+        2407
+      ],
+      [
+        "Iron Plate",
+        2095
+      ],
+      [
+        "Steel Beam",
+        468
+      ],
+      [
+        "Plastic",
+        4482
+      ]
+    ],
+    "photo": "The starting lines · Dec 8 world"
   },
   {
     "id": "products",
@@ -96,7 +153,26 @@
     "text": "The new warehouse and the first aluminum equipment share one world. Inspect the stacked storage floors at Hamburg and follow the rail corridor south.",
     "job": "hm1",
     "machines": 197,
-    "bins": 90
+    "bins": 90,
+    "output": [
+      [
+        "Concrete",
+        3599
+      ],
+      [
+        "Steel Beam",
+        4473
+      ],
+      [
+        "Aluminum Casing",
+        1066
+      ],
+      [
+        "Alclad Aluminum Sheet",
+        1593
+      ]
+    ],
+    "photo": "Hamburg warehouse · Dec 13 world"
   },
   {
     "id": "quartz",
@@ -122,7 +198,26 @@
     "text": "Aluminum ingots need silica. Trace the incoming material path at the works before final commissioning.",
     "job": "",
     "machines": 198,
-    "bins": 90
+    "bins": 90,
+    "output": [
+      [
+        "Silica",
+        3000
+      ],
+      [
+        "Aluminum Ingot",
+        2398
+      ],
+      [
+        "Aluminum Casing",
+        792
+      ],
+      [
+        "Alclad Aluminum Sheet",
+        1188
+      ]
+    ],
+    "photo": "Receiving deck and conveyors · Dec 13 world"
   },
   {
     "id": "rail",
@@ -148,7 +243,26 @@
     "text": "Follow the viaduct from Hamburg to the aluminum district and inspect both freight interfaces. A connected track alone cannot tell us how much freight arrived.",
     "job": "l2-trial",
     "machines": 198,
-    "bins": 90
+    "bins": 90,
+    "output": [
+      [
+        "Concrete",
+        3599
+      ],
+      [
+        "Aluminum Scrap",
+        8986
+      ],
+      [
+        "Aluminum Ingot",
+        4043
+      ],
+      [
+        "Aluminum Casing",
+        1350
+      ]
+    ],
+    "photo": "Hamburg rail approach · Dec 13 world"
   },
   {
     "id": "aluminum",
@@ -174,7 +288,26 @@
     "text": "Follow the refinery line from alumina solution to scrap, then inspect the ingot and finishing equipment on the same deck.",
     "job": "p1-live",
     "machines": 198,
-    "bins": 90
+    "bins": 90,
+    "output": [
+      [
+        "Aluminum Scrap",
+        10800
+      ],
+      [
+        "Aluminum Ingot",
+        7200
+      ],
+      [
+        "Aluminum Casing",
+        3600
+      ],
+      [
+        "Alclad Aluminum Sheet",
+        1800
+      ]
+    ],
+    "photo": "Rail access to Aluminum Works · Dec 13 world"
   },
   {
     "id": "controls",
@@ -200,7 +333,26 @@
     "text": "The works is built. Inspect the process deck and the supplies available to the player before Tier 8.",
     "job": "p4-control",
     "machines": 198,
-    "bins": 90
+    "bins": 90,
+    "output": [
+      [
+        "Motor",
+        300
+      ],
+      [
+        "Computer",
+        148
+      ],
+      [
+        "Aluminum Casing",
+        3600
+      ],
+      [
+        "Alclad Aluminum Sheet",
+        1800
+      ]
+    ],
+    "photo": "Hamburg transfer bays · Dec 13 world"
   },
   {
     "id": "tier8",
@@ -226,7 +378,26 @@
     "text": "The factory is still at Tier 7 in this save. The HUB is the next destination for the upgrade materials.",
     "job": "",
     "machines": 198,
-    "bins": 90
+    "bins": 90,
+    "output": [
+      [
+        "Computer",
+        148
+      ],
+      [
+        "Heavy Modular Frame",
+        51
+      ],
+      [
+        "Motor",
+        300
+      ],
+      [
+        "Aluminum Casing",
+        3600
+      ]
+    ],
+    "photo": "The Space Elevator at night · Dec 13 world"
   },
   {
     "id": "advanced",
@@ -252,7 +423,26 @@
     "text": "Tier 8 is visible in the save. The aluminum district can now support the next generation of components.",
     "job": "p4-advanced",
     "machines": 199,
-    "bins": 90
+    "bins": 90,
+    "output": [
+      [
+        "Aluminum Ingot",
+        7200
+      ],
+      [
+        "Aluminum Casing",
+        3600
+      ],
+      [
+        "Alclad Aluminum Sheet",
+        1800
+      ],
+      [
+        "Computer",
+        130
+      ]
+    ],
+    "photo": "Materials yard and rail approach · Dec 13 world"
   },
   {
     "id": "g3",
@@ -278,7 +468,26 @@
     "text": "The south deck adds fuel generation for the next assembly lines. Compare its footprint with the older power connections.",
     "job": "p4-south-g3",
     "machines": 199,
-    "bins": 90
+    "bins": 90,
+    "output": [
+      [
+        "Coal",
+        33666
+      ],
+      [
+        "Petroleum Coke",
+        7200
+      ],
+      [
+        "Plastic",
+        6000
+      ],
+      [
+        "Aluminum Ingot",
+        7200
+      ]
+    ],
+    "photo": "South power deck · earlier field photo"
   },
   {
     "id": "radio",
@@ -304,7 +513,26 @@
     "text": "The support frame is visible beside the original plant. The radio control recipe first appears in the next archived world.",
     "job": "p4-radio-kit",
     "machines": 199,
-    "bins": 90
+    "bins": 90,
+    "output": [
+      [
+        "Computer",
+        101
+      ],
+      [
+        "Aluminum Casing",
+        3600
+      ],
+      [
+        "Concrete",
+        3600
+      ],
+      [
+        "Iron Plate",
+        2040
+      ]
+    ],
+    "photo": "Radio control hall · Dec 13 world"
   },
   {
     "id": "startup",
@@ -330,7 +558,26 @@
     "text": "The new manufacturer now has a Radio Control Unit recipe. The first assembly director deliveries are still ahead.",
     "job": "p4-radio-first",
     "machines": 202,
-    "bins": 96
+    "bins": 96,
+    "output": [
+      [
+        "Radio Control Unit",
+        120
+      ],
+      [
+        "Crystal Oscillator",
+        60
+      ],
+      [
+        "Computer",
+        104
+      ],
+      [
+        "Aluminum Casing",
+        3600
+      ]
+    ],
+    "photo": "Radio control assembly · Dec 13 world"
   },
   {
     "id": "iron",
@@ -356,7 +603,26 @@
     "text": "The elevator records its first five Assembly Director Systems in this archive. Nearby, the new materials deck supports expansion.",
     "job": "",
     "machines": 210,
-    "bins": 108
+    "bins": 108,
+    "output": [
+      [
+        "Assembly Director System",
+        30
+      ],
+      [
+        "Adaptive Control Unit",
+        60
+      ],
+      [
+        "Heavy Modular Frame",
+        120
+      ],
+      [
+        "Iron Plate",
+        3000
+      ]
+    ],
+    "photo": "Construction materials deck · Dec 13 world"
   },
   {
     "id": "elevator",
@@ -382,7 +648,26 @@
     "text": "The north inlet and assembly hall are in place. Inspect the approach to the line that made the first five directors.",
     "job": "p4-ads-first",
     "machines": 210,
-    "bins": 108
+    "bins": 108,
+    "output": [
+      [
+        "Assembly Director System",
+        30
+      ],
+      [
+        "Adaptive Control Unit",
+        60
+      ],
+      [
+        "Supercomputer",
+        59
+      ],
+      [
+        "Radio Control Unit",
+        97
+      ]
+    ],
+    "photo": "Inside the elevator district · Dec 13 world"
   },
   {
     "id": "crude",
@@ -408,7 +693,26 @@
     "text": "The north field reaches across the shore. Back at the elevator, 63 directors and 56 magnetic field generators have arrived.",
     "job": "o2-line",
     "machines": 246,
-    "bins": 124
+    "bins": 124,
+    "output": [
+      [
+        "Plastic",
+        6000
+      ],
+      [
+        "Circuit Board",
+        678
+      ],
+      [
+        "Computer",
+        150
+      ],
+      [
+        "Supercomputer",
+        24
+      ]
+    ],
+    "photo": "Pipeline across the water · Dec 13 world"
   },
   {
     "id": "sink",
@@ -434,7 +738,26 @@
     "text": "Inspect the Hamburg return line, storage floors and overflow connections after the local sink migration.",
     "job": "",
     "machines": 247,
-    "bins": 127
+    "bins": 127,
+    "output": [
+      [
+        "Plastic",
+        6000
+      ],
+      [
+        "Concrete",
+        5999
+      ],
+      [
+        "Screws",
+        22250
+      ],
+      [
+        "Iron Plate",
+        3144
+      ]
+    ],
+    "photo": "Warehouse sorting bays · Dec 13 world"
   },
   {
     "id": "oil",
@@ -460,7 +783,26 @@
     "text": "The elevator has accepted 114 directors and 92 field generators. Compare this save with the earlier oil crossing to see how much moved.",
     "job": "o2-g4",
     "machines": 247,
-    "bins": 127
+    "bins": 127,
+    "output": [
+      [
+        "Assembly Director System",
+        30
+      ],
+      [
+        "Magnetic Field Generator",
+        30
+      ],
+      [
+        "Computer",
+        360
+      ],
+      [
+        "Plastic",
+        9600
+      ]
+    ],
+    "photo": "Polymer plant and oil crossing · Dec 13 world"
   },
   {
     "id": "nitrogen",
@@ -486,7 +828,26 @@
     "text": "The nitrogen district now includes fused frames and cooling systems. The first two orders have reached 414 and 442 units, with neither rockets nor pasta delivered yet.",
     "job": "",
     "machines": 282,
-    "bins": 158
+    "bins": 158,
+    "output": [
+      [
+        "Fused Modular Frame",
+        60
+      ],
+      [
+        "Heat Sink",
+        288
+      ],
+      [
+        "Cooling System",
+        144
+      ],
+      [
+        "Modular Engine",
+        60
+      ]
+    ],
+    "photo": "Cooling hall · Dec 13 world"
   },
   {
     "id": "rockets",
@@ -512,6 +873,70 @@
     "text": "Both 500-unit orders are complete. The elevator has also accepted 126 rockets and 43 Nuclear Pasta. Inspect the accelerator and trace its copper supply.",
     "job": "p4-pasta-power",
     "machines": 307,
-    "bins": 176
+    "bins": 176,
+    "output": [
+      [
+        "Thermal Propulsion Rocket",
+        36
+      ],
+      [
+        "Nuclear Pasta",
+        15
+      ],
+      [
+        "Turbo Motor",
+        36
+      ],
+      [
+        "Cooling System",
+        198
+      ]
+    ],
+    "photo": "Rocket and turbo motor halls · Dec 13 world"
+  },
+  {
+    "id": "halfway",
+    "at": 1797209830,
+    "play": 431749,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      500,
+      500,
+      142,
+      50
+    ],
+    "sha": "2f9b318790ccdc7e7e33a7e7cd4632219cbc8f279f127cf23abeec9477b5eb88",
+    "area": "c8",
+    "job": "p4-pasta-power",
+    "title": "Halfway to the Nuclear Pasta target",
+    "text": "The accelerator has supplied 50 of the 100 Nuclear Pasta required. Every piece takes 200 Copper Powder and a Pressure Conversion Cube. Follow the powder route to see what keeps the accelerator running as the other line reaches 142 of 250 rockets.",
+    "machines": 307,
+    "bins": 176,
+    "output": [
+      [
+        "Thermal Propulsion Rocket",
+        36
+      ],
+      [
+        "Nuclear Pasta",
+        15
+      ],
+      [
+        "Pressure Conversion Cube",
+        15
+      ],
+      [
+        "Copper Powder",
+        3000
+      ]
+    ],
+    "photo": "Particle accelerator · Dec 13 world"
   }
 ]
