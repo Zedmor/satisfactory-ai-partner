@@ -248,6 +248,30 @@ return function(req,ctx,util)
     end
     local bag
     if not util.vehicle then bag=pawn:GetInventory() end
+    if op=="elevator_screen" then
+        assert(p.command=="status" and not p.commit and p.session=="test" and
+            pawn:HasAuthority() and not util.vehicle,"Read-only elevator inspection")
+        local tower=only("Build_SpaceElevator_C")
+        local manager=only("FGGamePhaseManager")
+        local widget=tower:GetInteractWidgetClass()
+        assert(valid(widget) and id(tower)=="Build_SpaceElevator_C_2147315430","Check elevator")
+        local result={tower=id(tower),widget=id(widget),state=tower:GetSpaceElevatorState(),
+            current=id(manager:GetCurrentGamePhase()),target=id(manager:GetTargetGamePhase()),
+            ready=tower:IsReadyToUpgrade(),paid={},controls={},events={}}
+        for _,slot in ipairs(manager.mTargetGamePhasePaidOffCosts) do
+            local row=slot
+            local item=id(row.ItemClass)
+            assert(not result.paid[item] and row.Amount>=0,"Invalid paid ledger")
+            result.paid[item]=row.Amount
+        end
+        widget:ForEachProperty(function(prop)
+            table.insert(result.controls,id(prop))
+        end)
+        widget:ForEachFunction(function(fn)
+            table.insert(result.events,id(fn))
+        end)
+        return result
+    end
     if op=="hub_screen" then
         -- Always bind to the terminal belonging to the current world's HUB.
         -- Only the stock HUD controls opening and closing. No payment here.

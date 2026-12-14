@@ -80,3 +80,28 @@ Inspect the physical anchor, blueprint proxy and inventory delta. Record the out
 For a saved inventory audit use `node tools/pilot/works-readiness.mjs PATH_TO_SAVE`. The read-only tool compares carried and sorted inventory with the P1 construction issue. It lists feeder stock, protected reserves and dock contents separately.
 
 The worker cannot invent a construction design, repair a physical obstruction, drive a new route or wake a Codex conversation. Those steps need a field session. The queue keeps them visible until they have evidence.
+
+### Phase 4 closeout
+
+These checks are specific to the installed Hamburg campaign. Run them against stable private copies. The freight audit needs the matching local job database and the original actor IDs. A public archive copy has a different session name.
+
+```sh
+tools/pilot/.venv/bin/python tools/pilot/phase4_reconcile.py "$SNAPSHOT"
+node tools/pilot/phase4-paid.mjs "$BEFORE" --full
+node tools/pilot/phase4-paid.mjs "$BEFORE" --after "$AFTER"
+```
+
+The audit counts parts at the machine, on each connected belt, and at either end of each delivery. It replays the dated job receipts up to the save time. Compare production with payments before investigating a missing lot. A part in transit still belongs to the order. An interrupted shipment or a save taken during a transfer needs inspection.
+
+Keep a fully paid pre-launch save. Confirm the terminal is ready in the current session and use the in-game controls. After launch, check the current and target phases in the running game, then verify a newer save against the retained copy. The comparison requires the original elevator and a transition from the Phase 4 order to the Phase 5 order. These commands do not operate the lever.
+
+### Window infill
+
+The four window sets require the builder assemblies and construction receipts under the local planner runs directory. Run the following against a snapshot taken before installing any of these windows.
+
+```sh
+node tools/pilot/phase4-glazing.mjs "$SNAPSHOT"
+tools/planner/.venv/bin/python tools/pilot/phase4-elevations.py
+```
+
+The output in `tools/planner/runs/phase4/glazing` includes the drawing, native pairs and a material schedule. Check the floor centres in G-01 against the field preview. The hall stamps use separate foundation anchors. The shell comparison checks wall locations and orientations. Inspect the service penetrations, lines and access paths in game before placing windows.
