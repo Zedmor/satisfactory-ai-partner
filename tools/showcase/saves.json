@@ -938,5 +938,95 @@
       ]
     ],
     "photo": "Particle accelerator · Dec 13 world"
+  },
+  {
+    "id": "split-feeds",
+    "at": 1797213398,
+    "play": 434441,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      500,
+      500,
+      168,
+      60
+    ],
+    "sha": "7566192feff1a6c9fc3539952af4690de86b22f5240512ca587e5829078ba312",
+    "area": "n2",
+    "job": "n2-fusion",
+    "title": "Two nitrogen feeds, two different jobs",
+    "text": "The frame hall has supplied the rocket and cube orders. The foreman traced its nitrogen pipe to well outlet 40 and the cooling hall’s to outlet 42. Look for the blenders running at different speeds. The frame blender is down to 10% while the cooling blender temporarily runs at 55% to supply propulsion.",
+    "machines": 307,
+    "bins": 176,
+    "output": [
+      [
+        "Fused Modular Frame",
+        9
+      ],
+      [
+        "Cooling System",
+        198
+      ],
+      [
+        "Heat Sink",
+        360
+      ],
+      [
+        "Turbo Motor",
+        36
+      ]
+    ],
+    "photo": "Fused frame hall · Dec 13 world"
+  },
+  {
+    "id": "cube-supply",
+    "at": 1797214306,
+    "play": 435338,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      500,
+      500,
+      176,
+      64
+    ],
+    "sha": "08f66f0f418fae754a60d474003b49ceee01f766306f3352dc4222208b04d62b",
+    "area": "c7",
+    "job": "p4-cubes",
+    "title": "Enough parts for the last 23 cubes",
+    "text": "Follow a cube from assembly to the accelerator. The factory has made 77 cubes and consumed 64. The remaining 13 are in the supply line. Another 23 frames and 46 radios are already on hand. The next constraint is copper. Each Nuclear Pasta takes 200 powder. Hamburg supplies extra ingots because the eight local smelters can cover only 40 of the 50 powder needed per minute.",
+    "machines": 307,
+    "bins": 176,
+    "output": [
+      [
+        "Pressure Conversion Cube",
+        15
+      ],
+      [
+        "Copper Powder",
+        2979
+      ],
+      [
+        "Nuclear Pasta",
+        15
+      ],
+      [
+        "Copper Ingot",
+        33716
+      ]
+    ],
+    "photo": "Inside the copper powder works · Dec 13 world"
   }
 ]

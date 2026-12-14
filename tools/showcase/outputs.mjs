@@ -28,7 +28,9 @@ const series={
  oil:['Assembly Director System','Magnetic Field Generator','Computer','Plastic'],
  nitrogen:['Fused Modular Frame','Heat Sink','Cooling System','Modular Engine'],
  rockets:['Thermal Propulsion Rocket','Nuclear Pasta','Turbo Motor','Cooling System'],
- halfway:['Thermal Propulsion Rocket','Nuclear Pasta','Pressure Conversion Cube','Copper Powder']
+ halfway:['Thermal Propulsion Rocket','Nuclear Pasta','Pressure Conversion Cube','Copper Powder'],
+ 'split-feeds':['Fused Modular Frame','Cooling System','Heat Sink','Turbo Motor'],
+ 'cube-supply':['Pressure Conversion Cube','Copper Powder','Nuclear Pasta','Copper Ingot']
 };
 for(const {id,sha} of catalog){
  if(!/^[a-z][a-z0-9-]+$/.test(id))throw Error('Invalid ID');

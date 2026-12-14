@@ -508,5 +508,11 @@
   },
   "/archive/c1/Construction-deck.png": {
     "sha256": "3bb4616deb22ea7cfb170f3d7735e80d102be3f90341a9e6fa597316f40be6a2"
+  },
+  "/archive/history/cube-supply.png": {
+    "sha256": "229a7e1558c2845c0b7b501df3a428401bdcfbec7aaeef7b646cf39eb30e922d"
+  },
+  "/archive/history/split-feeds.png": {
+    "sha256": "fd45c1186990627cf81cbf701daaffac4d565310a047e87973f5214feac30099"
   }
 }

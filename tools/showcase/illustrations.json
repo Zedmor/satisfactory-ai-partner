@@ -1,4 +1,5 @@
 {
+  "phase4-cube-order-01": [["c7", "C7-aisle", "Inside the cube assembly hall"], ["c6", "C6-supply", "Copper supply from the mine and Hamburg"], ["c6", "C6-hall", "Eight copper smelters at the powder works"]],
   "phase4-n3-shift-01": [["n3", "N3-dispatch", "Cooling receipts and rocket schedule estimates"], ["n3", "N3-shift", "Temporary 55% setting and return conditions"], ["n3", "N3-blender", "Blender inside the cooling hall"]],
   "phase4-c8-supplied-01": [["c8", "C8-supplied", "Half-speed accelerator power test"], ["c6", "C6-supply", "Copper supply through Hamburg"]],
   "phase4-shared-dispatch-01": [["c7", "Shared-dispatch", "Radio and cooling shipments"], ["t2", "T2-docks", "Rocket hall receiving docks"]],
