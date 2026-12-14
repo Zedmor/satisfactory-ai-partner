@@ -15,6 +15,8 @@ class ViewerTest(unittest.TestCase):
             self.assertEqual(server.site(key), "phase5")
         for ext in ("png", "dxf"):
             self.assertIn("site-cad/Eastern-survey." + ext, server.MEDIA["phase5"])
+            for key in ("p5-handover", "p5-matter", "p5-components"):
+                self.assertIn("site-cad/Tier9-nitrogen." + ext, server.MEDIA[server.site(key)])
             self.assertIn("site-cad/C8-feeder." + ext, server.MEDIA[server.site("p5-grid")])
         self.assertEqual(server.site("p4-grid-reserve"), "g5")
 

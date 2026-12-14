@@ -1277,9 +1277,24 @@ return function(req,ctx,util)
         if p.commit==true then
             local a,b=s[6],s[7]
             if p.mode=="normal" then a,b=b,a end
-            assert((p.mode=="shift" or p.mode=="normal") and p.confirm=="N-"..p.unit.."-"..p.mode
+            local tier9=p.mode=="matter" or p.mode=="restore10"
+            if tier9 then
+                assert(p.unit=="frames","Only N2 changes for Matter Conversion")
+                local phase=only("FGGamePhaseManager")
+                assert(id(phase:GetCurrentGamePhase())=="GP_Project_Assembly_Phase_4"
+                    and id(phase:GetTargetGamePhase())=="GP_Project_Assembly_Phase_5","Check launch")
+                a,b=.10,.52
+                if p.mode=="restore10" then
+                    assert(math.abs(r.clock-b)<.0001 or math.abs(r.clock-a)<.0001,"Check N2 clock")
+                    a,b=b,a
+                else
+                    assert(m:IsProducing() and math.abs(r.clock-a)<.0001,"Check N2 production")
+                end
+            end
+            assert((tier9 or p.mode=="shift" or p.mode=="normal") and p.confirm=="N-"..p.unit.."-"..p.mode
                 and r.actor==p.target and m:HasPower() and not m:IsProductionPaused()
-                and math.abs(r.clock-a)<.0001 and math.abs(r.pending-a)<.0001 and m:GetCurrentMaxPotential()>=b,
+                and (p.mode=="restore10" or math.abs(r.clock-a)<.0001)
+                and math.abs(r.pending-a)<.0001 and m:GetCurrentMaxPotential()>=b,
                 "Recheck nitrogen shift")
             m:SetPendingPotential(b)
             r.requested=m:GetPendingPotential()
