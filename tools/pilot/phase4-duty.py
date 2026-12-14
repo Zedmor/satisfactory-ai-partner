@@ -104,6 +104,70 @@ def totals(rows):
     return supply, load, actual, base, stressed
 
 
+def qualify(rows):
+    """Check the existing Phase 4 operating point separately from expansion."""
+    need(len(rows) >= 2, "No study")
+    _, _, margins, base, stress = totals(rows)
+    duration = rows[-1]["play"] - rows[0]["play"]
+    need(duration >= 1800, "Collect at least 30 game minutes")
+    need(
+        all(
+            0 < b["play"] - a["play"] <= 20 and 0 < b["at"] - a["at"] <= 25
+            for a, b in itertools.pairwise(rows)
+        ),
+        "Discontinuous readings",
+    )
+    units = {
+        k
+        for k in rows[0]["generators"]
+        if k.startswith(("Build_GeneratorCoal_", "Build_GeneratorFuel_"))
+    }
+    need(len(units) == 22, "Review changed generator fleet")
+    minimum = {}
+    for r in rows:
+        grid = r["grid"]
+        need(
+            not grid["FuseTriggered"]
+            and grid["BatteryOutput"] == 0
+            and grid["BatteryPercent"] >= 99.9,
+            "Battery support or trip",
+        )
+        need(r["c8"]["prod"] and r["accelerator_limit"] == 600, "C8 duty changed")
+        need(r["generators"].keys() == rows[0]["generators"].keys(), "Grid changed")
+        for key in units:
+            g = r["generators"][key]
+            materials = g["input"]
+            expected = (
+                ({"Fuel"},)
+                if "GeneratorFuel" in key
+                else ({"Coal", "Water"}, {"Petroleum Coke", "Water"})
+            )
+            need(
+                g["ready"] and g["mw"] > 0 and set(materials) in expected,
+                "Check power plant or fuel route",
+            )
+            for name, value in materials.items():
+                need(value > 0, "Empty generator input")
+                minimum[name] = min(minimum.get(name, value), value)
+    need(
+        any(r["t2"]["prod"] for r in rows) and max(r["c8"]["mw"] for r in rows) >= 570,
+        "Missing production peak",
+    )
+    need(min(margins) > 0 and stress > 0, "Insufficient reserve")
+    floor = min(base) + sum(GEO.values())
+    demand = floor - stress
+    return {
+        "seconds": duration,
+        "samples": len(rows),
+        "fuelMin": minimum,
+        "minimumObservedMW": min(margins),
+        "lowSupplyMW": floor,
+        "peakDemandMW": demand,
+        "stressSpareMW": stress,
+        "additionalFor20PercentMW": max(0, 1.2 * demand - floor),
+    }
+
+
 def draw(rows, output):
     capacity, load, spare, base, stress = totals(rows)
     mins = [(r["play"] - rows[0]["play"]) / 60 for r in rows]
@@ -228,6 +292,9 @@ if __name__ == "__main__":
         help="Create an unused trace before plotting",
     )
     parser.add_argument("--output", type=Path, default=TARGET)
+    parser.add_argument(
+        "--qualify", action="store_true", help="Check the Phase 4 closeout run"
+    )
     args = parser.parse_args()
     if args.collect is not None:
         need(2 <= args.collect <= 360, "Use 2 to 360 samples")
@@ -236,4 +303,7 @@ if __name__ == "__main__":
                 if i:
                     time.sleep(10)
                 print(json.dumps(measure()), file=stream, flush=True)
-    draw([json.loads(s) for s in args.trace.read_text().splitlines()], args.output)
+    rows = [json.loads(s) for s in args.trace.read_text().splitlines()]
+    if args.qualify:
+        print(json.dumps(qualify(rows), indent=2))
+    draw(rows, args.output)

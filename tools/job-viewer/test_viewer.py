@@ -10,6 +10,14 @@ import server
 
 
 class ViewerTest(unittest.TestCase):
+    def test_survey_and_feeder_links(self):
+        for key in ("p5-sam", "p5-rail", "p5-copper", "p5-aluminum"):
+            self.assertEqual(server.site(key), "phase5")
+        for ext in ("png", "dxf"):
+            self.assertIn("site-cad/Eastern-survey." + ext, server.MEDIA["phase5"])
+            self.assertIn("site-cad/C8-feeder." + ext, server.MEDIA[server.site("p5-grid")])
+        self.assertEqual(server.site("p4-grid-reserve"), "g5")
+
     def test_copper_projects_have_distinct_drawings(self):
         self.assertEqual(server.site("p4-powder"), "c6")
         self.assertEqual(server.site("c5-sheets"), "c5")

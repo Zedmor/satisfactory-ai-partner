@@ -211,3 +211,27 @@ Run `tools/pilot/.venv/bin/python tools/pilot/cooling_schedule.py` for a compari
 The first 100 readings covered 488 game seconds. The two blenders drew 37.6 MW together after the change, down from 73.9 MW before the N2 reduction. All four monitored lines ran at each reading. Minimum sampled spare was 708.6 MW and the battery stayed at 100%. ST-106 gained 25 units including material already travelling on the 119 m belt. From the first reading at or beyond 150 seconds to the end, the dock received 18 in 335 seconds, or 3.22/min measured. Do not assume the theoretical 3.3/min at dispatch.
 
 Run `tools/pilot/.venv/bin/python tools/pilot/nitrogen_shift.py NEW_TRACE.jsonl` to observe the line. Use a new file for each test. To regenerate the issued sheets, use `tools/planner/.venv/bin/python tools/pilot/nitrogen_sheet.py tools/planner/runs/n3/commission/shift-1797206454.jsonl` on the game PC. Rebuild both N2 and N3 viewer plans after checking the new sheets and keep the commissioned 3/min drawing in the library.
+
+## Final propulsion and accelerator checks
+
+The saved line audit accounted for 310 Turbo Motors. The HUB used 50 for Particle Enrichment and C8 used 10 for construction. The remaining 250 reached T2. The four line audits check the installed machines separately from the 205 dock and access pieces, the 145 glazing panels and the freight reconciliation across 112 conveyor segments.
+
+C6 can run at 40 Copper Powder/min on its own ingots. Treat the supplemental Hamburg route as conditional. A bay containing 415 ingots had filled all 48 slots with small stacks. Splitting a new lot was impossible. Dispatch whole eligible stacks before trying to split. The first two such transfers moved 12 and 11 ingots and freed two slots. Count receipts and powder actually delivered before assuming sustained capacity.
+
+[Power study](http://localhost:8650/field/g5/Extended-reserve.png) · [C8 isolation and storage proposal](http://localhost:8650/field/g5/C8-feeder.png) · [Eastern survey](http://localhost:8650/field/phase5/Eastern-survey.png)
+
+The extended run covered 1,820 game seconds. C8 ran in 184 of 184 samples, T2 in 152. Main grid storage stayed full and the lowest measured spare was 1,130 MW. One 250 MW fuel generator missed five readings. The run **failed** the dependable supply check. Combining the minimum non-geothermal output with 900 MW of geothermal against peak other demand plus 600 MW for C8 leaves just 118 MW. At that load 20% reserve requires another 473 MW of dependable supply. Recalculate for Tier 9 before starting any new accelerator. The switch and battery are proposed work.
+
+Both remote plastic fields can use the central sorter when the first bay is packed. Alternate the fields and keep 8,000 at each. The two local refineries that share supply with computers can send one nearly full lot through the original feeder every ten game minutes when both downstream inputs are full, both central bays exceed 9,400, and central overflow has power and space. Verify fuel generation separately on circuits 3 and 12. A charging battery during one reading does not establish continuous supply.
+
+Reproduce from `tools/pilot` on the game PC with a saved world and private commissioning files. Use a fresh trace name. Qualification requires the original C8 and T2 duty cycle.
+
+```sh
+node c8-feeder.mjs "$SAVE" > "$WORK/feeder.json"
+../planner/.venv/bin/python c8-feeder.py "$WORK/feeder.json"
+../planner/.venv/bin/python phase4-duty.py --trace "$WORK/duty.jsonl" --collect 188 --output "$WORK/reserve.png"
+../planner/.venv/bin/python phase4-duty.py --trace "$WORK/duty.jsonl" --qualify --output "$WORK/qualified.png"
+.venv/bin/python phase4_reconcile.py "$SAVE"
+node phase4-paid.mjs "$BEFORE" --full
+node phase4-paid.mjs "$BEFORE" --after "$AFTER" --json
+```

@@ -205,11 +205,13 @@ return function(req,ctx,util)
     if op=="collector" then
         if p.command=="upgrade" and ctx.state.supply then
             local old=ctx.state.supply("status")
-            if (old.version or 1)<16 then
+            if (old.version or 1)<18 then
                 assert(old.enabled and not old.fault and not old.returnFault and not old.spillFault and ((util.vehicle and old.status=="waiting") or old.status=="holding" or old.status=="in transit"),"Collector must be idle")
                 local new=dofile(ctx.root.."/Scripts/pilot_supply.lua")(ctx.helpers,ctx.root.."/Scripts",ctx.json)
                 local nextState=new("status")
-                assert(nextState.version==16,"Unexpected collector")
+                assert(nextState.version==18,"Unexpected collector")
+                nextState.clock,nextState.lastOilSort=old.clock,old.lastOilSort
+                nextState.oilPickups=old.oilPickups
                 nextState.resumeItem=old.last and old.last.item
                 nextState.spillTotals,nextState.lastSpill=old.spillTotals,old.lastSpill
                 nextState.spillCursor,nextState.nextReturn=old.spillCursor,old.nextReturn
@@ -220,7 +222,7 @@ return function(req,ctx,util)
                 nextState.scDelivery=old.scDelivery
                 nextState.cursor=old.cursor
                 -- Previous versions check this latch before any reads or writes.
-                old.fault="Replaced by collector v16"
+                old.fault="Replaced by collector v18"
                 ctx.state.supply=new
             end
         end

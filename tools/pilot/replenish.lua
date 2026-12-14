@@ -1,7 +1,7 @@
 -- HM-1 mixed dock. Only an explicit local session file enables the transfer loop.
 -- No model, network or disk writes in this control loop.
 return function(helpers,scripts,json)
-    local state={enabled=false,status="unconfigured",cursor=1,loads=0,version=16}
+    local state={enabled=false,status="unconfigured",cursor=1,loads=0,version=18}
     local nextAt,knownWorld,fullSince,due=0,nil,{},{}
     local function valid(v) return v and v:IsValid() end
     local function id(v)return v:GetFName():ToString() end
@@ -26,7 +26,8 @@ return function(helpers,scripts,json)
         if cfg.session~="test" or game:GetSessionName():ToString()~=cfg.session then return "different world" end
         local now=gs:GetTimeSeconds(world)
         if knownWorld~=world:GetAddress() or (state.clock and now<state.clock) then
-            due={};fullSince={};nextAt=0;knownWorld=world:GetAddress();state.lastOilSort=nil
+            due={};fullSince={};nextAt=0;knownWorld=world:GetAddress()
+            if not state.clock or now<state.clock then state.lastOilSort=nil end
         end
         state.clock=now
         if state.resumeItem then
@@ -223,8 +224,16 @@ return function(helpers,scripts,json)
                 }
                 local lines={}
                 for _,l in ipairs(cfg.lines) do lines[l.item]=l end
+                -- Give the other oil field first refusal after each shipment.
+                -- A busy mixed dock can otherwise restart every scan at the
+                -- same source even as the second plant loses residue for fuel.
+                local swapped=state.lastOilSort and state.lastOilSort.source=="Build_StorageContainerMk2_C_2146310950"
+                local oil1,oil2=#specs-1,#specs
+                if swapped then specs[oil1],specs[oil2]=specs[oil2],specs[oil1] end
+                local cursor=state.spillCursor or 0
+                if cursor>=oil1 then cursor=oil1-1 end
                 for j=0,#specs-1 do
-                    local index=((state.spillCursor or 0)+j)%#specs+1
+                    local index=(cursor+j)%#specs+1
                     local s=specs[index]
                     local code="Desc_"..s[1].."_C"
                     local l=lines[code]
@@ -253,7 +262,7 @@ return function(helpers,scripts,json)
                                         state.oilPickups[id(src)]=(state.oilPickups[id(src)] or 0)+n
                                         if dest==dst then state.lastOilSort=state.lastSpill end
                                     end
-                                    state.spillCursor=index%#specs
+                                    state.spillCursor=s[6] and 0 or index%#specs
                                     return "sent"
                                 end
                                 local firstPacked=false
@@ -274,11 +283,14 @@ return function(helpers,scripts,json)
                                         elseif s[6] and firstPacked and dest:GetSizeLinear()==48
                                             and cfg.arrival=="Build_StorageContainerMk2_C_2147267246"
                                             and not state.returnFault and (state.returns=="sent" or state.returns=="empty")
-                                            and (not state.lastOilSort or now-state.lastOilSort.at>=120) then
+                                            and (not state.lastOilSort or now-state.lastOilSort.at>=60) then
                                             -- Reserve space for existing returns. Never bypass
                                             -- the warehouse by transferring to the Sink.
                                             local queued,slot=load(dst)
-                                            if queued<=1 and slot and dst:GetNumItems(t)==0 and dst:IsItemAllowed(t,slot) then
+                                            -- At most three queued stacks after admission.
+                                            -- Allow a short residue of plastic from the
+                                            -- operating belt when two slots are occupied.
+                                            if queued<=2 and slot and dst:GetNumItems(t)<=20 and dst:IsItemAllowed(t,slot) then
                                                 return send(dst,slot,cfg.arrival)
                                             end
                                         end
@@ -406,9 +418,24 @@ return function(helpers,scripts,json)
                         local before=dock:GetNumItems(item)
                         local inBins=first:GetStorageInventory():GetNumItems(item)+second:GetStorageInventory():GetNumItems(item)
                         fullSince[sample]=fullSince[sample] or now
-                        if ready and before==0 and dst:GetNumItems(item)==0 and inBins<l.target-tolerance and
+                        -- The two computer refineries also supply residual fuel.
+                        -- Once both storage bays are packed, let one nearly full
+                        -- output ride the original feeder through both sorters.
+                        -- The normal 600 s item cooldown covers BOTH refineries.
+                        local relief=plastic and cfg.relief and cfg.surplus and n>=180 and n<=200
+                            and cfg.departure=="Build_StorageContainerMk2_C_2147221397"
+                            and cfg.arrival=="Build_StorageContainerMk2_C_2147267246"
+                            and l.bins[1]=="Build_StorageContainerMk2_C_2147267424"
+                            and l.bins[2]=="Build_StorageContainerMk2_C_2147267423"
+                            and first:GetStorageInventory():GetNumItems(item)>9400
+                            and second:GetStorageInventory():GetNumItems(item)>9400
+                            and not state.returnFault and not state.spillFault
+                            and (state.returns=="empty" or state.returns=="sent")
+                            and queued==0 and commit
+                        if ready and before==0 and dst:GetNumItems(item)==0 and (inBins<l.target-tolerance or relief) and
                             (not output or now-fullSince[sample]>=120) then
                             local event={from=l.source,item=l.item,available=n,atWarehouse=inBins}
+                            if relief then event.route="central overflow" end
                             state.proposal=event
                             if not commit then return "ready" end
                             StaticFindObject("/Script/FactoryGame.Default__FGInventoryLibrary"):MoveInventoryItem(inv,idx,dock,slot)

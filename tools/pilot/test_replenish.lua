@@ -25,7 +25,7 @@ for _,v in ipairs({'menu','loading','play','menu','play'})do
 end
 local function name(k)return {IsValid=valid,GetFName=function()return {ToString=function()return k end}end}end
 local function inv(list)
- return {IsValid=valid,GetSizeLinear=function()return #list end,
+ return {IsValid=valid,IsLocked=function()return false end,GetSizeLinear=function()return #list end,
   GetItemClassAtIndex=function(_,i)return name("Desc_"..list[i+1][1].."_C")end,
   GetNumItems=function(_,t)
    for _,v in ipairs(list)do if "Desc_"..v[1].."_C"==t:GetFName():ToString()then return v[2] end end
@@ -75,7 +75,8 @@ cb.pending=1;plastic[2]=190;circ[2]=3200;inlet[2]=110
 cfg.trim=true;cfg.dispatch="2146348319"
 step(1)
 local cls="Build_ManufacturerMk1_C"
-machine(cls,"2147447445",44660,-85239,11489,{{"Plastic",105}})
+local scPlastic={"Plastic",105}
+machine(cls,"2147447445",44660,-85239,11489,{scPlastic})
 machine(cls,"2146348456",70750,-68550,15800,{})
 machine(cls,"2146348390",73800,-68550,15800,{})
 machine(cls,"2146645683",77800,-58950,14000,{})
@@ -149,18 +150,54 @@ do
  end}end
  relief.HasPower=function()return false end;check("holding")
  relief.HasPower=valid
- receiver.n=1;check("holding");receiver.n=0
+ receiver.n=21;check("holding");receiver.n=0
  right.IsLocked=valid;check("holding");right.IsLocked=function()return false end
  check("sent")
  local s=test("status")
  assert(s.lastOilSort.to==cfg.arrival and receiver.n==200 and east.n==8200)
  assert(s.oilPickups[k.."_2146310950"]==400 and s.oilPickups[k.."_2147191911"]==200)
  receiver.n=0
- gs.GetTimeSeconds=function()return 120 end;check("holding")
- gs.GetTimeSeconds=function()return 121 end;check("sent")
+ gs.GetTimeSeconds=function()return 60 end;check("holding")
+ gs.GetTimeSeconds=function()return 61 end;check("sent")
  assert(east.n==8000 and right.n==9600 and receiver.n==200)
+ -- A small remainder does not lock out the next field. Keep both floors.
+ east.n=8400;west.n=8200;receiver.n=2
+ StaticFindObject=function()return {MoveInventoryItem=function(_,a,i,b,j)
+  assert(i==0 and b==receiver and j==1)
+  a.n=a.n-200;b.n=b.n+200;return true
+ end}end
+ gs.GetTimeSeconds=function()return 121 end;check("sent")
+ assert(west.n==8000 and east.n==8400 and receiver.n==202)
+ receiver.n=2;gs.GetTimeSeconds=function()return 181 end;check("sent")
+ assert(west.n==8000 and east.n==8200 and receiver.n==202)
  print("Oil dock sorting, power, busy receiver, cooldown and receipts passed")
  print("East and west plastic reserves, overflow, second bay and full warehouse passed")
+ local dock=bay(2147221397,74000,-94000,10200,0)
+ cfg.departure=k.."_2147221397"
+ local line=cfg.lines[1]
+ line.target=200;line.source="Build_OilRefinery_C_2147436446"
+ local producer=machine("Build_OilRefinery_C",2147436446,0,0,0,{})
+ local out=bay(999,0,0,0,198)
+ producer.IsA=function(_,c)return c=="/Script/FactoryGame.FGBuildableManufacturer" end
+ producer.GetOutputInventory=function()return out end
+ StaticFindObject=function()return {MoveInventoryItem=function(_,a,i,b,j)
+  assert(a==out and b==dock and i==0 and j==0 and b.n==0)
+  b.n=a.n;a.n=0;return true
+ end}end
+ local function sample(t)
+  gs.GetTimeSeconds=function()return t end
+  check("holding")
+ end
+ east.n=8000;receiver.n=0;plastic[2]=200;scPlastic[2]=200
+ sample(200);sample(319);assert(dock.n==0)
+ scPlastic[2]=199;sample(321);assert(dock.n==0)
+ scPlastic[2]=200;relief.HasPower=function()return false end
+ sample(331);assert(dock.n==0)
+ relief.HasPower=valid;out.n=179;sample(341);assert(dock.n==0)
+ out.n=198;sample(351);assert(dock.n==198 and out.n==0)
+ assert(test("status").last.route=="central overflow")
+ dock.n=0;out.n=198;sample(700);sample(950);assert(dock.n==0)
+ print("Computer input reserves, outlet power, departure and shared cooldown passed")
 end
 io.open=original
 print('Menu, loading, play and second session passed')

@@ -30,7 +30,9 @@ MEDIA = {
     "propulsion": ["commission/engines.png", "commission/engines-view.png"],
     "hazmat": ["commission/P1-protection.png", "commission/P1-walks.png", "commission/P1-walks.dxf", "commission/P1-tractor.png", "commission/P1-landing.png", "commission/P1-deck.png"],
     "g6": ["site-cad/G6.png", "commission/G6-station.png", "site-cad/G6.dxf"],
-    "g5": ["site-cad/G5.png", "site-cad/G5.dxf", "commission/g5-results.png", "commission/g5-view.png", "commission/Main-reserve.png"],
+    "g5": ["site-cad/G5.png", "site-cad/G5.dxf", "commission/g5-results.png", "commission/g5-view.png", "commission/Main-reserve.png",
+           "site-cad/C8-feeder.png", "site-cad/C8-feeder.dxf", "commission/Extended-reserve.png"],
+    "phase5": ["site-cad/Eastern-survey.png", "site-cad/Eastern-survey.dxf"],
     "n2": ["site-cad/N2.png", "site-cad/N2.dxf", "commission/n2-cutaway.png", "commission/n2-results.png",
            "production/F-N2/cad/ga-L1.png", "production/F-N2/cad/model-3d.png", "production/F-N2/cad/pfd.png"],
     "c4": ["site-cad/C4.png", "site-cad/C4.dxf", "commission/c4-cutaway.png", "commission/c4-results.png",
@@ -81,6 +83,10 @@ for area, paths in MEDIA.items():
 
 
 def site(key):
+    if key == "p5-grid":
+        return "g5"
+    if key in ("p5-handover", "p5-rail", "p5-copper", "p5-sam", "p5-aluminum", "p5-stock"):
+        return "phase5"
     if key in ("p4-pasta", "p4-pasta-power"):
         return "c8"
     if key == "p4-cubes":
