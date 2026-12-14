@@ -541,5 +541,23 @@
   },
   "/archive/factory/Dec8-before.png": {
     "sha256": "78d7adf5579cbb27abd8eddeddcc57cbf0ae62ec5f47a27b1567c0cdbf22e249"
+  },
+  "/archive/n3/Stair-north.png": {
+    "sha256": "0a9e439348490aaf3356629e8a34842ad5b58fbcb0c18b4932ff85fec150845b"
+  },
+  "/archive/history/access.png": {
+    "sha256": "0a9e439348490aaf3356629e8a34842ad5b58fbcb0c18b4932ff85fec150845b"
+  },
+  "/archive/n3/Stair-east.png": {
+    "sha256": "1e02feb4422608b4c99d21b045cb8b9592984da3db55229c50e5d0cfbbeca354"
+  },
+  "/archive/n3/Stair-turn.png": {
+    "sha256": "29574b5a264a6aeb5834dce0cba247210ed07562d41c40b5f19d91248b4db56c"
+  },
+  "/archive/n3/Stair-door.png": {
+    "sha256": "13a7485b7ee54aea3b668b8dfa47415552d7b744a2cf49b81eab39a62a953384"
+  },
+  "/archive/n3/A-02-built.png": {
+    "sha256": "34b04287e61a39a10843fe67c0990f7e593b2ba19d5b37943effd00900e33e2e"
   }
 }

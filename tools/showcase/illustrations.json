@@ -1,4 +1,5 @@
 {
+  "phase4-n3-access-01": [["n3", "Stair-north", "N3 · Three flights from the east gate"], ["n3", "Stair-east", "Crossing the original viaduct rail"], ["n3", "Stair-turn", "Turn 1 m past the ramp to clear the handrail"], ["n3", "Stair-door", "East door · foliage at the threshold"], ["n3", "A-02-built", "A-02 · Stair plan and elevation"]],
   "save-handoff": [["factory", "Dec8-before", "Factory overview · Dec 8 world"], ["factory", "Dec8-survey", "The future warehouse site · Dec 8 world"], ["factory", "Dec8-early", "Original lines · Dec 8 world"]],
   "save-survey": [["factory", "Dec8-early", "Original lines · Dec 8 world"], ["factory", "Dec8-before", "Factory overview · Dec 8 world"]],
   "save-early": [["factory", "Dec8-survey", "The future warehouse site · Dec 8 world"], ["factory", "Dec8-handoff", "Original production floor · Dec 8 world"]],

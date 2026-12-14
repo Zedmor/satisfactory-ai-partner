@@ -103,7 +103,11 @@
       "Cooling-bay": "Cooling hall equipment",
       "N3-running": "Cooling hall exterior",
       "N3-blender": "Cooling hall blender",
-      "North-windows": "N3 · Cooling hall and pipework"
+      "North-windows": "N3 · Cooling hall and pipework",
+      "Stair-north": "N3 · Three flights from the east gate",
+      "Stair-east": "Crossing the original viaduct rail",
+      "Stair-turn": "Turn 1 m past the ramp to clear the handrail",
+      "Stair-door": "East door · foliage at the threshold"
     },
     "oil": {
       "Oil-field": "North oil field and crossing",

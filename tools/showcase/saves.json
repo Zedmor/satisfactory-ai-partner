@@ -1097,5 +1097,51 @@
     ],
     "photo": "Turbo motor hall · Dec 13 world",
     "gallery": "phase4-windows-01"
+  },
+  {
+    "id": "access",
+    "at": 1797217050,
+    "play": 438029,
+    "build": 523335,
+    "mods": [
+      "Factory_Prop_Mod 2.8.3",
+      "FactorySpawner 2.3.0",
+      "FicsitRemoteMonitoring 1.5.6",
+      "FicsItNetworks 1.3.0",
+      "SS_Mod 1.1.47"
+    ],
+    "paid": [
+      500,
+      500,
+      202,
+      75
+    ],
+    "sha": "b9565194a5534a634b455bb22c7743a0716974b385a2b951a5697142ca6b184e",
+    "area": "n3",
+    "job": "n3-cooling",
+    "title": "A staircase over the viaduct rail",
+    "text": "Start at the east door of the cooling hall. Three flights climb 12 metres, then a short ramp crosses the parapet without cutting it. Walk one metre beyond the ramp before turning east for Aluminum Works. The agent checked all 27 pieces in the save and sampled the path at half-metre intervals. The elevator has accepted 202 rockets and 75 Nuclear Pasta.",
+    "machines": 307,
+    "bins": 176,
+    "output": [
+      [
+        "Cooling System",
+        198
+      ],
+      [
+        "Turbo Motor",
+        36
+      ],
+      [
+        "Thermal Propulsion Rocket",
+        36
+      ],
+      [
+        "Nuclear Pasta",
+        15
+      ]
+    ],
+    "photo": "Cooling hall and viaduct · Dec 13 world",
+    "gallery": "phase4-n3-access-01"
   }
 ]
