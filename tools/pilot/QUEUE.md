@@ -133,3 +133,16 @@ For the installed stair, keep the original blueprint pair, placement request, re
 node tools/pilot/n3-stair.mjs "$NEW_SNAPSHOT" --installed &&
   tools/planner/.venv/bin/python tools/pilot/n3-stair-sheet.py --installed
 ```
+
+### Propulsion deck and west approach
+
+The A-03 deck serves the T1 and T2 east gates. The stepped link meets N3 at its west gate. Both assemblies use the private `t1-propulsion/commission` surveys. The deck provides walking and loading space. Material transfers still use the existing dispatch service.
+
+Before construction, `node tools/pilot/propulsion-access.mjs "$SNAPSHOT"` builds the two kits. Check the structural sweep and use the game preview to confirm each member. The expected Dock anchor is (776, 762, 120) and the Link anchor is (803, 837, 112), both at yaw zero. Keep the south opening closed to traffic until the second placement and landing inspection.
+
+On the completed site use the original issued pairs and saved receipts. The following commands check both installations and issue A-03 from the verified geometry.
+
+```sh
+node tools/pilot/propulsion-access.mjs "$NEW_SNAPSHOT" --installed &&
+  tools/planner/.venv/bin/python tools/pilot/propulsion-access-sheet.py --installed
+```

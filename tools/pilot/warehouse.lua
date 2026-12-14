@@ -3111,6 +3111,7 @@ return function(req,ctx,util)
             end
         elseif h:IsA("/Script/FactoryGame.FGBlueprintHologram") then
             result.name=h.mBlueprintDescName:ToString()
+            local accessPreview=p.access and (result.name=="HUB-Propulsion-Dock" or result.name=="HUB-Propulsion-Link")
             if p.bounds or (op=="stamp" and (result.name=="HUB-P1-SW-Walk" or result.name=="HUB-P1-East-Walk" or result.name=="HUB-O2B-Process" or result.name=="HUB-P1-C3-Ore" or result.name=="HUB-P1-R3-Works" or result.name=="HUB-P1-C4-Works" or result.name=="HUB-P1-N2-Works" or result.name=="HUB-P1-N2-Stack2")) then
                 local bounds={}
                 h.mBuildableToNewRoot:ForEach(function(key,ref)
@@ -3123,6 +3124,11 @@ return function(req,ctx,util)
                             assert(cls=="Build_Wall_Concrete_8x4_Window_01_C" and list.n<64,"Unexpected glazing payload")
                             result.panels=result.panels or {}
                             table.insert(result.panels,{xyz.X,xyz.Y,xyz.Z})
+                        end
+                        if accessPreview then
+                            result.access=result.access or {}
+                            assert(#result.access<128 and cls:match("^Build_[%w_]+_C$"),"Review deck payload")
+                            table.insert(result.access,{kind=cls,p={xyz.X,xyz.Y,xyz.Z}})
                         end
                         if p.stair and result.name=="HUB-N3-East-Stair" then
                             result.stair=result.stair or {}
@@ -3141,7 +3147,7 @@ return function(req,ctx,util)
             end
             if valid(h.mBlueprintDescriptor) then
                 result.unlocked=h.mBlueprintDescriptor:GetRecipeRequirementsAreMet()
-                if p.stair and result.name=="HUB-N3-East-Stair" then
+                if accessPreview or (p.stair and result.name=="HUB-N3-East-Stair") then
                     local cost={}
                     h.mBlueprintDescriptor:GetBlueprintCost(cost)
                     result.cost={}
