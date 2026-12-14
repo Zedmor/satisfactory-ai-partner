@@ -6,6 +6,10 @@
 
 [Demand and capacity by item](capacity.csv) · [Research and construction lots](procurement.csv) · [Regional rail and warehouse criteria](../../23-regional-network.md) · [Phase 4 handover](../../phase-4-execution.md)
 
+The [Tier 9 queue entry](http://localhost:8650/#queue/p5-handover) compares stock in the three dedicated dispatch bins with the remaining cost from the live schematic. Stock on belts, inside machines or in the Pioneer’s inventory is excluded. This is a read-only check. The operator still verifies the freight and releases the lot. Two lots of 200 Aluminum Casings reached R1 and the first two new Radio Control Units reached dispatch by 20:55 Pacific.
+
+The live build lists the iron recipe for Ficsite Ingots under Matter Conversion. Its background schematic lists the aluminum and caterium routes. Verify that the individual recipes unlock after payment. At 4.04 ingots/min the aluminum option consumes 8.08 Reanimated SAM and 16.16 Aluminum Ingots per minute. Switching to iron takes 16.16 Reanimated SAM and 96.96 Iron Ingots per minute. That adds 32.32 raw SAM/min to the 90.1 provisioned rate, exceeding the proposed single 120/min intake. Recheck extraction before accepting an iron fallback.
+
 ## Work back from launch
 
 The proposed design point is **2,000 productive minutes** (33 h 20 min). Survey, construction, unlock lead time and outages extend elapsed time. Use the 1,000-minute case for expansion space. All values below use standard recipes.

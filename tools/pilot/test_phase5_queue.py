@@ -31,6 +31,52 @@ class Staging(unittest.TestCase):
             campaign.stage(self.db, True)
         self.assertEqual(len(f.summary(self.db)), 3)
 
+    def test_matter_docks_are_advisory_and_deduct_prior_payments(self):
+        data = {
+            "getSpaceElevator": [
+                {
+                    "ID": "Build_SpaceElevator_C_2147315430",
+                    "CurrentPhase": [
+                        {"ClassName": f"Desc_SpaceElevatorPart_{i}_C", "TotalCost": n}
+                        for i, n in enumerate([1000, 1000, 200, 256], 9)
+                    ],
+                }
+            ],
+            "getSchematics": [
+                {
+                    "ID": "Schematic_9-1_C",
+                    "Purchased": False,
+                    "Cost": [
+                        {"ClassName": k, "TotalCost": n, "RemainingCost": n}
+                        for k, (_, _, n) in f.MATTER_STOCK.items()
+                    ],
+                }
+            ],
+            "getStorageInv": [
+                {
+                    "ID": "Build_StorageContainerMk2_C_" + dock,
+                    "Inventory": [{"ClassName": k, "Amount": n}],
+                }
+                for k, (_, dock, n) in f.MATTER_STOCK.items()
+            ],
+            "getSessionInfo": {"SessionName": f.SESSION, "IsPaused": False},
+        }
+        item = data["getStorageInv"][2]["Inventory"][0]
+        item["Amount"] = 240
+        self.assertIn("Short 260 N3 coolers", f.matter_observation(data.__getitem__))
+        data["getSchematics"][0]["Cost"][2]["RemainingCost"] = 200
+        f.add(self.db, "p5-handover", "Tier 9", 1, "field", {"reason": "Inspect docks"})
+        f.tick(self.db, data.__getitem__)
+        row = f.get(self.db, "p5-handover")
+        self.assertEqual(row["state"], "waiting")
+        self.assertIn("240/200", row["note"])
+        item["ClassName"] = "Wrong"
+        with self.assertRaisesRegex(ValueError, "Inspect N3"):
+            f.matter_observation(data.__getitem__)
+        data["getSpaceElevator"][0]["CurrentPhase"].pop()
+        with self.assertRaisesRegex(ValueError, "Phase 5"):
+            f.matter_observation(data.__getitem__)
+
     def test_gate_and_repeat(self):
         keys = campaign.stage(self.db, True)
         jobs = [j for j in f.board(self.db)["jobs"] if j["id"] in keys]

@@ -1552,6 +1552,63 @@ def dispatch_north(db, api, job="p4-ads"):
         return f"North loaded {count} {title}"
 
 
+MATTER_STOCK = {
+    "Desc_ModularFrameFused_C": ("N2 frames", "2146934603", 100),
+    "Desc_ModularFrameLightweight_C": ("R1 radio units", "2146645565", 250),
+    "Desc_CoolingSystem_C": ("N3 coolers", "2145915062", 500),
+}
+
+
+def matter_observation(api):
+    """Report only the dedicated outbound docks. No stock movement or payment."""
+    (tower,) = api("getSpaceElevator")
+    orders = tower["CurrentPhase"]
+    need(
+        tower["ID"] == "Build_SpaceElevator_C_2147315430"
+        and len(orders) == 4
+        and {r["ClassName"]: r["TotalCost"] for r in orders}
+        == {
+            f"Desc_SpaceElevatorPart_{n}_C": count
+            for n, count in ((9, 1000), (10, 1000), (11, 200), (12, 256))
+        },
+        "Check Phase 5 order",
+    )
+    (tech,) = [r for r in api("getSchematics") if r["ID"] == "Schematic_9-1_C"]
+    need(
+        not tech["Purchased"] and len(tech["Cost"]) == len(MATTER_STOCK),
+        "Review Matter Conversion milestone",
+    )
+    costs = {r["ClassName"]: (r["TotalCost"], r["RemainingCost"]) for r in tech["Cost"]}
+    stores = api("getStorageInv")
+    parts, gaps = [], []
+    for code, (label, dock, target) in MATTER_STOCK.items():
+        total, left = costs[code]
+        need(
+            total == target and isinstance(left, int) and 0 <= left <= total,
+            "Review cost of " + label,
+        )
+        (row,) = [r for r in stores if r["ID"] == "Build_StorageContainerMk2_C_" + dock]
+        need(
+            all(
+                v["ClassName"] == code
+                and isinstance(v["Amount"], int)
+                and v["Amount"] >= 0
+                for v in row["Inventory"]
+            ),
+            "Inspect " + label,
+        )
+        held = sum(v["Amount"] for v in row["Inventory"])
+        parts.append(f"{label} {held}/{left}")
+        if held < left:
+            gaps.append(f"{left - held} {label}")
+    status = (
+        "Short " + ", ".join(gaps)
+        if gaps
+        else "Check freight and unlocks before release"
+    )
+    return " · ".join(["Dock stock / unpaid", *parts, status])
+
+
 def tick(db, api=None):
     if paused(db):
         return "paused"
@@ -1598,6 +1655,8 @@ def tick(db, api=None):
         else:
             try:
                 ok, note = check(job["kind"], p, api)
+                if key == "p5-handover" and job["kind"] == "field":
+                    ok, note = False, matter_observation(api) + " · " + note
                 if key == "p4-engines" and job["kind"] == "field":
                     try:
                         message = stage_engines(db, api)
