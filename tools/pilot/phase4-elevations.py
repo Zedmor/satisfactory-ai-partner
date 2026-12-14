@@ -1,5 +1,6 @@
 """Four-hall glazing schedule. Run in the planner environment after phase4-glazing.mjs."""
 
+import argparse
 import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -12,10 +13,26 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
 root = Path(__file__).resolve().parents[1] / "planner/runs/phase4/glazing"
-data = json.loads((root / "infill.json").read_text())
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--installed",
+    action="store_true",
+    help="Issue the verified as-built drawing without construction files",
+)
+installed = parser.parse_args().installed
+stem = "G-01-asbuilt" if installed else "G-01"
+data = json.loads((root / ("asbuilt.json" if installed else "infill.json")).read_text())
 halls = data["halls"]
 total = sum(h["panels"] for h in halls)
 assert total * 2 == sum(h["cost"]["Desc_Silica_C"] for h in halls)
+if installed:
+    assert [(h["site"], h["panels"]) for h in halls] == [
+        ("T1", 41),
+        ("T2", 40),
+        ("N3", 54),
+        ("C7", 10),
+    ]
+    assert all(h["placement"]["charged"] == h["cost"] for h in halls)
 doc = ezdxf.new("R2010", setup=True)
 doc.units = ezdxf.units.M
 model = doc.modelspace()
@@ -56,12 +73,19 @@ def panel(x, y, w, h, layer):
 text(
     12,
     233,
-    "PHASE 04     /     ARCHITECTURE                                         G-01     /     FOR FIELD REVIEW",
+    "PHASE 04     /     ARCHITECTURE                                         G-01     /     "
+    + ("AS BUILT" if installed else "FOR FIELD REVIEW"),
     15,
     "GATE",
     "bold",
 )
-text(12, 217, "Closing the factory walls", 32, weight="bold")
+text(
+    12,
+    217,
+    "Windows in four production halls" if installed else "Closing the factory walls",
+    32,
+    weight="bold",
+)
 text(
     12,
     207,
@@ -71,13 +95,19 @@ text(
 )
 text(343, 231, str(total) + " panels", 24, "WINDOW", "bold")
 text(343, 218, str(total * 2) + " silica", 20, weight="bold")
-text(343, 207, "Four separate blueprints", 14, "CAP")
+text(
+    343,
+    207,
+    "Paid and verified in save" if installed else "Four separate blueprints",
+    14,
+    "CAP",
+)
 for x, tag in [
     (12, "NORTH"),
     (143, "SOUTH"),
     (273, "EAST"),
     (331, "WEST"),
-    (390, "ORDER"),
+    (390, "FITTED" if installed else "ORDER"),
 ]:
     text(x, 192, tag, 13, "CAP", "bold")
 for index, hall in enumerate(halls):
@@ -132,7 +162,7 @@ for index, hall in enumerate(halls):
     text(390, y + 10, str(count) + " windows", 14, "WINDOW", "bold")
     text(390, y + 2, str(count * 2) + " silica", 14)
 for x, key, title in [
-    (12, "WINDOW", "Proposed window"),
+    (12, "WINDOW", "Installed window" if installed else "Proposed window"),
     (113, "SHELL", "Existing wall"),
     (199, "GATE", "Keep gate clear"),
     (300, "CAP", "Steel trim"),
@@ -142,23 +172,27 @@ for x, key, title in [
 text(
     12,
     15,
-    "Confirm the placement preview and check pipes, cables and access before fitting. Keep the aluminum silica supply intact.",
+    "All four sets are installed. Do not place the blueprints again. Access stairs and service connections are outside this drawing."
+    if installed
+    else "Confirm the placement preview and check pipes, cables and access before fitting. Keep the aluminum silica supply intact.",
     14,
 )
 text(
     12,
     6,
-    "Verified shell geometry    /    "
+    ("Verified save    /    " if installed else "Verified shell geometry    /    ")
     + data["hash"][:12]
     + "     •     World coordinates, east X and south Y     •     Yaw 0°",
     12,
     "CAP",
 )
 assert not doc.audit().errors
-doc.saveas(root / "G-01.dxf")
-assert not ezdxf.readfile(root / "G-01.dxf").audit().errors
-fig.savefig(root / "G-01.png", dpi=120)
-fig.savefig(root / "G-01.pdf")
+doc.saveas(root / f"{stem}.dxf")
+assert not ezdxf.readfile(root / f"{stem}.dxf").audit().errors
+fig.savefig(root / f"{stem}.png", dpi=120)
+fig.savefig(root / f"{stem}.pdf")
+if installed:
+    raise SystemExit(0)
 with ZipFile(root / "G-01-review.zip", "w", ZIP_DEFLATED) as archive:
     for key in ["G-01.pdf", "G-01.dxf", "G-01.png", "infill.json"]:
         archive.write(root / key, key)

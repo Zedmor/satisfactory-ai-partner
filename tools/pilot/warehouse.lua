@@ -3119,6 +3119,11 @@ return function(req,ctx,util)
                         local cls=id(actor:GetClass())
                         local xyz=root:K2_GetComponentLocation()
                         local list=bounds[cls] or {x1=1e8,y1=1e8,z1=1e8,x2=-1e8,y2=-1e8,z2=-1e8,n=0}
+                        if p.panels and result.name:match("^HUB%-P4%-%w+%-Windows$") then
+                            assert(cls=="Build_Wall_Concrete_8x4_Window_01_C" and list.n<64,"Unexpected glazing payload")
+                            result.panels=result.panels or {}
+                            table.insert(result.panels,{xyz.X,xyz.Y,xyz.Z})
+                        end
                         list.n=list.n+1
                         list.x1=math.min(list.x1,xyz.X);list.x2=math.max(list.x2,xyz.X)
                         list.y1=math.min(list.y1,xyz.Y);list.y2=math.max(list.y2,xyz.Y)

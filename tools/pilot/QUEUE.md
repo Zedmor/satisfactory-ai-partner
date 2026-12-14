@@ -105,3 +105,12 @@ tools/planner/.venv/bin/python tools/pilot/phase4-elevations.py
 ```
 
 The output in `tools/planner/runs/phase4/glazing` includes the drawing, native pairs and a material schedule. Check the floor centres in G-01 against the field preview. The hall stamps use separate foundation anchors. The shell comparison checks wall locations and orientations. Inspect the service penetrations, lines and access paths in game before placing windows.
+
+After placement, use a newer save and retain each hall's `<site>-sent.json` and `<site>-placed.json` receipts alongside the original blueprint files. Run both checks together so a failed comparison cannot issue an old drawing.
+
+```sh
+node tools/pilot/phase4-glazing.mjs "$NEW_SNAPSHOT" --installed &&
+  tools/planner/.venv/bin/python tools/pilot/phase4-elevations.py --installed
+```
+
+This checks panel positions, rotations, blueprint ownership, file digest and material charges. The G-01-asbuilt drawings document completed work. Leave the original review bundle out of the installation queue.
