@@ -4,10 +4,10 @@ import argparse
 import itertools
 import json
 import time
+import urllib.error
 from pathlib import Path
 
 import matplotlib
-
 from foreman import fetch, need
 
 matplotlib.use("Agg")
@@ -63,6 +63,17 @@ def sample():
         if g["PowerInfo"]["CircuitID"] == 3
     }
     return row
+
+
+def measure():
+    """Retry only transient read failures. Discard a partial set of readings."""
+    for attempt in range(3):
+        try:
+            return sample()
+        except (TimeoutError, ConnectionError, urllib.error.URLError):
+            if attempt == 2:
+                raise
+            time.sleep(2)
 
 
 def totals(rows):
@@ -224,5 +235,5 @@ if __name__ == "__main__":
             for i in range(args.collect):
                 if i:
                     time.sleep(10)
-                print(json.dumps(sample()), file=stream, flush=True)
+                print(json.dumps(measure()), file=stream, flush=True)
     draw([json.loads(s) for s in args.trace.read_text().splitlines()], args.output)
