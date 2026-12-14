@@ -114,3 +114,22 @@ node tools/pilot/phase4-glazing.mjs "$NEW_SNAPSHOT" --installed &&
 ```
 
 This checks panel positions, rotations, blueprint ownership, file digest and material charges. The G-01-asbuilt drawings document completed work. Leave the original review bundle out of the installation queue.
+
+### Cooling hall east stair
+
+The A-02 stair connects the N3 gate at (948, 868, 136) to the existing P1 viaduct at (966, 882, 148). These are game metres, with positive Y south. Walk one metre south past the end of the ramp before turning east along the viaduct. The parapet remains in place.
+
+The scripts use the private N3 commissioning files and original builder templates. In the project workspace, use a save taken before the installation for design review. The builder datum is (960, 874, 132). In this game version the hologram needed an anchor 2 m west of that datum. Compare all 27 preview positions before placing. The native cost is 8 iron plates, 16 iron rods and 36 steel beams.
+
+```sh
+node tools/pilot/n3-stair.mjs "$SNAPSHOT"
+# After recording the clearance survey in commission/stair-scan.json
+tools/planner/.venv/bin/python tools/pilot/n3-stair-sheet.py
+```
+
+For the installed stair, keep the original blueprint pair, placement request, receipt and collision survey. The verification checks the saved parts and their rotations, beam lengths, material deductions and 89 support and headroom samples. The samples describe the route geometry. Record any player traversal separately.
+
+```sh
+node tools/pilot/n3-stair.mjs "$NEW_SNAPSHOT" --installed &&
+  tools/planner/.venv/bin/python tools/pilot/n3-stair-sheet.py --installed
+```

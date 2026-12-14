@@ -3124,6 +3124,12 @@ return function(req,ctx,util)
                             result.panels=result.panels or {}
                             table.insert(result.panels,{xyz.X,xyz.Y,xyz.Z})
                         end
+                        if p.stair and result.name=="HUB-N3-East-Stair" then
+                            result.stair=result.stair or {}
+                            assert(#result.stair<32 and (cls=="Build_Beam_C" or cls:match("^Build_Catwalk%w+_C$")),
+                                "Unexpected access stair payload")
+                            table.insert(result.stair,{kind=cls,p={xyz.X,xyz.Y,xyz.Z}})
+                        end
                         list.n=list.n+1
                         list.x1=math.min(list.x1,xyz.X);list.x2=math.max(list.x2,xyz.X)
                         list.y1=math.min(list.y1,xyz.Y);list.y2=math.max(list.y2,xyz.Y)
@@ -3135,6 +3141,16 @@ return function(req,ctx,util)
             end
             if valid(h.mBlueprintDescriptor) then
                 result.unlocked=h.mBlueprintDescriptor:GetRecipeRequirementsAreMet()
+                if p.stair and result.name=="HUB-N3-East-Stair" then
+                    local cost={}
+                    h.mBlueprintDescriptor:GetBlueprintCost(cost)
+                    result.cost={}
+                    for _,v in ipairs(cost) do
+                        local t=v:get()
+                        assert(valid(t.ItemClass) and t.Amount>0)
+                        result.cost[id(t.ItemClass)]=t.Amount
+                    end
+                end
             end
         elseif h:IsA("/Script/FactoryGame.FGWireHologram") then
             local snap=h.mActiveSnapConnection
