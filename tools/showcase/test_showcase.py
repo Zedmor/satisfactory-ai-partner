@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+import publish
 import scene
 import snapshot
 
@@ -243,6 +244,65 @@ class Archive(unittest.TestCase):
             [("a", (92, "first")), ("b", (119, "later"))],
         )
         self.assertFalse(list(choose({"old": 5}, [(1000, "late")], 1100)))
+
+
+class Publication(unittest.TestCase):
+    def test_all_page_dependencies_are_pinned(self):
+        files = {}
+        html = snapshot.page_assets(files)
+        self.assertEqual(len(files), 6)
+        for key, body in files.items():
+            self.assertIn("ui-" + snapshot.digest(body)[:24] + "-", key)
+            self.assertIn(f'"{key}"'.encode(), html)
+
+    def test_publish_contention_does_not_report_success(self):
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(publish, "STATE", Path(tmp)),
+            patch.object(publish, "publish") as upload,
+        ):
+            with (Path(tmp) / "publish.lock").open("a") as lock:
+                publish.fcntl.flock(lock, publish.fcntl.LOCK_EX)
+                publish.run()
+                upload.assert_not_called()
+                self.assertFalse((Path(tmp) / "success").exists())
+            publish.run()
+            upload.assert_called_once()
+
+    def test_delivery_history_only_emits_numeric_counters(self):
+        def rows(qty):
+            return [
+                {"item": item, "goal": 500, "delivered": qty + i, "secret": "private"}
+                for i, item in enumerate(snapshot.ORDERS)
+            ]
+
+        current = rows(15)
+        samples = [
+            (9700, rows(13)[::-1]),
+            (9100, rows(11)),
+            (8800, rows(22)),
+            (8500, rows(2)),
+        ]
+        self.assertEqual(
+            snapshot.delivery_points(10000, current, samples),
+            [
+                [9100, [11, 12, 13, 14]],
+                [9700, [13, 14, 15, 16]],
+                [10000, [15, 16, 17, 18]],
+            ],
+        )
+        for invalid in (
+            rows(-1),
+            rows(10)[:-1],
+            [None] * 4,
+            None,
+            [dict(r, delivered="private") for r in rows(0)],
+            [dict(r, goal=20) for r in rows(0)],
+        ):
+            self.assertEqual(
+                len(snapshot.delivery_points(10000, current, [(9700, invalid)])), 1
+            )
+        self.assertFalse(snapshot.delivery_points(10000, [], samples))
 
 
 if __name__ == "__main__":

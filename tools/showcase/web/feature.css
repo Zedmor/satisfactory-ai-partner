@@ -6,6 +6,10 @@ header .wrap{gap:10px}
 .hero h1{margin-left:-.04em}
 .actions{flex-wrap:wrap}
 .hero .actions a{padding:10px 15px}
+.goal .pace{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;font-size:13px;line-height:1.25}
+.pace [aria-hidden]{font-size:19px;color:var(--gold)}
+.goal:hover strong,.goal:focus-visible strong{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.goal .pace{font-size:12px}.goal:nth-child(odd){padding-right:12px}.goal:nth-child(even){padding-left:12px}}
 .transition,.checkpoint,.chapter,.tour{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:5%;align-items:center;padding:38px 0;border-bottom:1px solid var(--line)}
 .transition p,.chapter p,.warehouse p,.checkpoint p,.run p{margin-top:13px;color:#c5cfd6;text-wrap:pretty}
 .transition h2,.checkpoint h2,.chapter h2,.warehouse h2,.run h2{margin-top:10px}

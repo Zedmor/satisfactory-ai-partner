@@ -9,7 +9,7 @@ function hero(){
  return `<section class="hero" style="--hero:url(${D.media.oil['Oil-field']})"><div class="wrap">
  <div class="eyebrow">Satisfactory &nbsp; / &nbsp; An experiment in autonomous play</div>
  <h1>The AI Foreman</h1>
- <p>A player handed over a working factory and one goal. Finish Phase 4 of the Space Elevator. An AI agent now plans the work, builds in the game and checks what actually arrives.</p>
+ <p>A player handed over a working factory and asked an AI agent to finish Phase 4 of the Space Elevator. Follow the agent from its first survey to the parts delivered in game.</p>
  <div class="actions"><a class="primary" href="#how">How it’s done →</a><a href="map.html?view=base">Explore in 3D ↗</a><a href="#how/run">Run it yourself</a></div>
  <a class="pin" href="map.html?plan=o2">+ &nbsp; O2 &nbsp; / &nbsp; North oil field ↗</a></div></section>`;
 }

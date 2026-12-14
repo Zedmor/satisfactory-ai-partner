@@ -24,8 +24,22 @@ const media=a=>{
 const preview=path=>D.cards?.[path]||path;
 const image=(path,title)=>'<button class="picture" data-image="'+esc(path)+'" aria-label="Enlarge '+esc(title)+'"><img loading="lazy" decoding="async" src="'+esc(preview(path))+'" alt="'+esc(title)+'"></button>';
 function bar(current,total){return '<div class="progress"><i style="width:'+Math.min(100,100*current/Math.max(total,1))+'%"></i></div>'}
+const orderNames=['Assembly Director System','Magnetic Field Generator','Thermal Propulsion Rocket','Nuclear Pasta'];
+const orderKeys=['directors','magnets','rockets','pasta'];
+const recent=(D.deliveries||[]).map(([at,paid])=>({at,paid}));
+const previousHour=recent.find(s=>Math.abs(D.at-s.at-3600)<=90);
 function goals(){
- return '<div class="wrap goals">'+D.elevator.map((r,i)=>'<div class="goal '+(r.delivered>=r.goal?'success':'')+'"><small>0'+(i+1)+' &nbsp; / &nbsp; '+(r.delivered>=r.goal?'✓ DELIVERED':Math.floor(100*r.delivered/r.goal)+'%')+'</small><strong>'+esc(r.item)+'</strong><div><b>'+fmt(r.delivered)+'</b> / '+fmt(r.goal)+'</div>'+bar(r.delivered,r.goal)+'</div>').join('')+'</div>';
+ return '<section class="wrap goals" aria-label="Space Elevator orders">'+D.elevator.map((r,i)=>{
+  const filled=r.delivered>=r.goal,k=orderNames.indexOf(r.item);
+  const baseline=previousHour?.paid[k];
+  const delta=Number.isFinite(baseline)?r.delivered-baseline:null;
+  const change=delta>0?'<span class="mint">+'+fmt(delta)+' in the last hour</span>':
+   filled?'Trace production':delta===0?'No deliveries in the last hour':fmt(r.goal-r.delivered)+' still needed';
+  return '<a class="goal '+(filled?'success':'')+'" href="#operations/'+(orderKeys[k]||'')+'">'+
+   '<small>0'+(i+1)+' &nbsp; / &nbsp; '+(filled?'✓ DELIVERED':Math.floor(100*r.delivered/r.goal)+'%')+'</small>'+
+   '<strong>'+esc(r.item)+'</strong><div><b>'+fmt(r.delivered)+'</b> / '+fmt(r.goal)+'</div>'+
+   bar(r.delivered,r.goal)+'<div class="pace">'+change+'<span aria-hidden="true">→</span></div></a>';
+ }).join('')+'</section>';
 }
 function spark(values,color='#83d6be'){
  if(!values.length)return '';
@@ -218,8 +232,16 @@ function route(){
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
  const [view,id,report]=location.hash.slice(1).split('/');
  const page=['queue','operations','stock','how','saves'].includes(view)?view:'news';
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('selected',a.hash==='#'+page));
- if(page==='queue')queue(id);else if(page==='operations')operations();else if(page==='stock')stock();else if(page==='how')how();else if(page==='saves')archive();else news(id);
+ document.querySelectorAll('nav a').forEach(a=>{
+  const current=a.hash==='#'+page;
+  a.classList.toggle('selected',current);
+  if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+ if(page==='queue')queue(id);else if(page==='operations')operations(id);else if(page==='stock')stock();else if(page==='how')how();else if(page==='saves')archive();else news(id);
+ const chapter=page==='saves'&&checkpoints.find(s=>s.id===id);
+ const title=chapter?.title||(page==='operations'&&id&&$('#op-feature h2')?.textContent?
+  $('#op-feature h2').textContent+' · Operations':$('#content h1')?.textContent)||'The AI Foreman';
+ document.title=title+' · Satisfactory Factory Dispatch';
  if((page==='saves'||page==='how')&&id&&document.getElementById('chapter-'+id))document.getElementById('chapter-'+id).scrollIntoView();
  else if(page==='news'&&id&&$('select').value)$('#updates').scrollIntoView();
  else if(page==='queue'&&report&&document.getElementById('report-'+report))document.getElementById('report-'+report).scrollIntoView();

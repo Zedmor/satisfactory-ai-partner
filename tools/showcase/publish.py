@@ -58,7 +58,7 @@ def publish():
         ctype = mimetypes.guess_type(name)[0] or "application/octet-stream"
         if name == "feed.xml":
             ctype = "application/rss+xml; charset=utf-8"
-        ttl = 86400 if name.startswith(("images/", "vendor/")) else 60
+        ttl = 86400 if name.startswith(("images/", "vendor/", "ui-")) else 60
         s3.put_object(
             Bucket=b,
             Key=name,
@@ -88,7 +88,7 @@ def publish():
     changed += upload("map.html")
     changed += upload("feed.xml")
     changed += upload("index.html")
-    # Remove only retired, generated assets in this dedicated origin.
+    # Retain versioned public JS and CSS so cached pages can finish loading.
     for name in old.keys() - files.keys():
         if re.fullmatch(
             r"saves/[a-z][a-z0-9-]{1,42}-[a-f0-9]{12}\.sav|images/[0-9a-f]{24}\.webp|data/plans/[a-z0-9-]+/plan\.json",
@@ -105,7 +105,18 @@ def publish():
     (STATE / "success").write_text(now.isoformat())
 
 
-if __name__ == "__main__":
+def run():
     with (STATE / "publish.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(
+                datetime.datetime.now(datetime.UTC).isoformat(),
+                "Skipped overlapping run. Another publisher holds the lock.",
+            )
+            return
         publish()
+
+
+if __name__ == "__main__":
+    run()

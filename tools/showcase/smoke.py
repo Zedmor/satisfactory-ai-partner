@@ -60,6 +60,32 @@ def check(url):
                 assert origin + "/images/" in item.findtext("description")
         print("Illustrated updates", len(stories))
         p.screenshot(path=STATE / "desktop.jpg")
+        p.locator('.goal[href="#operations/rockets"]').click()
+        p.wait_for_selector("#op-history-plot svg")
+        assert "Thermal Propulsion Rocket" in p.title()
+        assert p.locator("#op-feature h2").inner_text() == "Thermal Propulsion Rocket"
+        if p.locator("#op-window").is_visible():
+            chart = p.locator("#op-history-plot [role=slider]")
+            assert int(chart.get_attribute("aria-valuemax")) == p.evaluate(
+                "D.deliveries.length"
+            )
+            chart.press("Home")
+            assert chart.get_attribute("aria-valuenow") == "1"
+            p.locator("#op-window button").last.click()
+            assert (
+                p.locator("#op-window button").last.get_attribute("aria-pressed")
+                == "true"
+            )
+            p.locator("#op-window button").first.click()
+            assert chart.get_attribute("aria-valuenow") == chart.get_attribute(
+                "aria-valuemax"
+            )
+        p.locator(".op-orders button").filter(has_text="Nuclear Pasta").click()
+        assert p.url.endswith("#operations/pasta")
+        p.reload()
+        p.wait_for_selector("#op-feature h2")
+        assert p.locator("#op-feature h2").inner_text() == "Nuclear Pasta"
+        p.locator('nav a[href="#news"]').click()
         p.locator(".compare .expand").click()
         big = p.locator("dialog.comparison[open] input")
         big.press("Home")

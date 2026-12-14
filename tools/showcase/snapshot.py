@@ -86,6 +86,74 @@ def warehouse():
     return tables
 
 
+ORDERS = (
+    "Assembly Director System",
+    "Magnetic Field Generator",
+    "Thermal Propulsion Rocket",
+    "Nuclear Pasta",
+)
+
+
+def delivery_points(at, orders, rows):
+    """Keep only comparable readings, newest campaign segment, oldest first."""
+    goals = {r["item"]: r["goal"] for r in orders}
+    if set(goals) != set(ORDERS) or len(orders) != len(ORDERS):
+        return []
+    points = []
+    for t, records in [(at, orders), *rows]:
+        if not at - 21690 <= t <= at or (points and t >= points[-1][0]):
+            continue
+        if not isinstance(records, list) or len(records) != len(ORDERS):
+            break
+        if any(not isinstance(r, dict) for r in records):
+            break
+        if {r.get("item"): r.get("goal") for r in records} != goals:
+            break
+        totals = {r["item"]: r.get("delivered") for r in records}
+        paid = [totals[k] for k in ORDERS]
+        if any(
+            type(v) is not int or not 0 <= v <= goals[k]
+            for k, v in zip(ORDERS, paid, strict=True)
+        ):
+            break
+        # A drop in any counter indicates a load or reset. Never span that boundary.
+        if points and any(v > n for v, n in zip(paid, points[-1][1], strict=True)):
+            break
+        points.append([t, paid])
+    return points[::-1]
+
+
+def delivery_history(at, orders):
+    """One indexed lookup per five-minute mark relative to the current reading."""
+    query = read("../../infra/factory-dashboards/partner-chain.json")["panels"][0][
+        "targets"
+    ][0]
+    query["rawSql"] = f"""
+        SELECT extract(epoch FROM sampled_at)::float8 AS stamp,
+               (report->'elevator')::text AS ledger
+        FROM generate_series(1,72) n
+        CROSS JOIN LATERAL (
+            SELECT sampled_at, report FROM public.partner_operations
+            WHERE session_name='test'
+              AND sampled_at <= to_timestamp({float(at)} - 300*n)
+              AND sampled_at > to_timestamp({float(at)} - 300*n - 90)
+              AND report ? 'elevator'
+            ORDER BY sampled_at DESC LIMIT 1
+        ) reading
+        ORDER BY n
+    """
+    req = urllib.request.Request(
+        "http://127.0.0.1:3030/api/ds/query",
+        data=json.dumps({"queries": [query], "from": "now-6h", "to": "now"}).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=10) as response:
+        frames = json.load(response)["results"]["A"]["frames"]
+    times, ledgers = frames[0]["data"]["values"] if frames else ([], [])
+    rows = [(t, json.loads(r)) for t, r in zip(times, ledgers, strict=True) if r]
+    return delivery_points(at, orders, rows)
+
+
 def telemetry():
     raw = json.loads(
         subprocess.check_output([ROOT / "scripts/factory-flow", "--json"], timeout=20)
@@ -131,6 +199,7 @@ def telemetry():
         "lines": lines,
         "power": power,
         "elevator": raw["elevator"],
+        "deliveries": delivery_history(raw["at"], raw["elevator"]),
     }
 
 
@@ -317,6 +386,27 @@ def releases(files, catalog, images, folder):
     return sorted(items, key=lambda s: -s["at"])
 
 
+def page_assets(files):
+    """Give each browser dependency a stable URL for the exact reviewed bytes."""
+    html = (HERE / "web/index.html").read_bytes()
+    for name in (
+        "app.js",
+        "style.css",
+        "feature.js",
+        "feature.css",
+        "operations.js",
+        "operations.css",
+    ):
+        body = (HERE / "web" / name).read_bytes()
+        key = "ui-" + digest(body)[:24] + "-" + name
+        token = f'"{name}"'.encode()
+        if html.count(token) != 1:
+            raise ValueError("Missing or duplicate asset reference " + name)
+        files[key] = body
+        html = html.replace(token, f'"{key}"'.encode())
+    return html
+
+
 def build(domain="example.org", *, feed_identity=None):
     STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
     board = json.loads(local("8652/api/board"))
@@ -359,16 +449,7 @@ def build(domain="example.org", *, feed_identity=None):
         plans=plans,
         saved=saved,
     )
-    for name in (
-        "app.js",
-        "style.css",
-        "feature.js",
-        "feature.css",
-        "operations.js",
-        "operations.css",
-    ):
-        files[name] = (HERE / "web" / name).read_bytes()
-    html = (HERE / "web/index.html").read_bytes()
+    html = page_assets(files)
     if html.count(b"__FACTORY__") != 1:
         raise ValueError("Missing snapshot")
     files["feed.xml"] = rss(model, domain, identity=feed_identity)

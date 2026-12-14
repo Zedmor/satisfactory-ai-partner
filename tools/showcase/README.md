@@ -8,6 +8,8 @@ A report can have its own drawings. In `illustrations.json`, map the local repor
 
 ## Inputs and privacy
 
+The home page shows the change in accepted Space Elevator parts over the hour before the snapshot. Select an order to open its production chain. Operations samples the Grafana ledger every five minutes over six hours. It accepts the most recent reading up to 90 seconds before each mark, leaves missing readings blank and stops at a counter reset or a change in orders. The **All saves** view uses the reviewed checkpoints and the current snapshot. Machine output and elevator deliveries are separate measurements.
+
 * The WSL backend of the local job viewer supplies completion times, priority, dependencies and state. Only jobs in `jobs.json` appear. Their public titles and site keys come from that catalog. Keep operator notes, user names and free-form job submissions private.
 * The [supply chain reader](../../scripts/factory-flow), Grafana warehouse queries and Prometheus provide the production lines, Space Elevator ledger, stock and hourly power data. The game and Grafana use the same local session.
 * The viewer reads the local save extraction. The exporter drops custom signs, station names, the player, save filename and mod list. It draws relief textures from height samples and includes reviewed plan geometry. A plan is a design overlay. The saved buildings underneath it show actual construction.
@@ -41,11 +43,13 @@ tools/showcase/install-cron.sh
 
 The dedicated S3 bucket in us-east-1 blocks public access. Its read policy targets the one CloudFront distribution. The HTTPS site accepts GET and HEAD. Only generated objects are uploaded. The publisher checks the origin and uploads the landing page last. If a required source is unavailable or stale during export, the previous snapshot stays online. The time label changes after 90 minutes. Open tabs need a reload for a newer edition.
 
-Cron runs at minute 18 of every hour while WSL and cron are running. Check `cron.log`, `success` and `origin.json` in the state directory. Remove the marked `factory-dispatch-hourly` line via `crontab -e` to stop updates. Taking down the public site also requires disabling the distribution. Preserve the origin record for cleanup of the distribution, its origin access control and the dedicated bucket.
+Cron runs at minute 18 of every hour while WSL and cron are running. If a release is already in progress, an overlapping run logs a skip and leaves the success timestamp untouched. Check `cron.log`, `success` and `origin.json` in the state directory. Remove the marked `factory-dispatch-hourly` line via `crontab -e` to stop updates. Taking down the public site also requires disabling the distribution. Preserve the origin record for cleanup of the distribution, its origin access control and the dedicated bucket.
 
 Run `python -m unittest test_showcase` from this directory for offline privacy checks. For the end-to-end check, install Playwright and Chromium in the same environment and run `python smoke.py https://your-distribution.example`. It verifies both layouts, image previews, navigation, production inputs, stock, queue and map while checking for external requests.
 
 ## Sharing the source
+
+The publisher gives the public scripts and styles content-based filenames next to the landing page so relative image URLs still resolve. Only a change to the file creates a new URL. It retains old versions of these code files for cached pages. The retirement rules for save downloads, images and plans still apply.
 
 Review the staged tree for secrets, personal data, image metadata and private attachments before committing. Old commits may still contain author addresses. Run `scripts/share-bundle /path/outside/the/repository/factory.bundle` with Gitleaks installed to package the reviewed committed tree as a single independent Git root. Clone the bundle into a fresh directory to publish that history separately. The original development repository keeps its full private history.
 

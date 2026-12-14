@@ -1,8 +1,8 @@
 'use strict';
 
-function operations(){
+function operations(id){
  const lines=D.lines, goals=D.elevator;
- const orders=['Assembly Director System','Magnetic Field Generator','Thermal Propulsion Rocket','Nuclear Pasta'];
+ const orders=orderNames;
  const names=['Directors','Magnets','Rockets','Pasta'];
  const targets=orders.map(item=>goals.find(g=>g.item===item));
  const byItem=item=>lines.filter(l=>l.item===item);
@@ -17,9 +17,10 @@ function operations(){
  }
  const saves=[...events.values()].sort((a,b)=>a.at-b.at);
  const today={at:D.at,title:'Factory snapshot',paid:targets.map(g=>g?.delivered)};
- const history=[...saves.filter(s=>s.at!==D.at),today].sort((a,b)=>a.at-b.at);
+ const archiveReadings=[...saves.filter(s=>s.at!==D.at),today].sort((a,b)=>a.at-b.at);
  const overview=goals.slice().sort((a,b)=>a.delivered/a.goal-b.delivered/b.goal)[0];
- let goal=overview,mode=saves.length?'Delivered':'Output',position=null;
+ let zoom=recent.length>1;
+ let goal=targets[orderKeys.indexOf(id)]||overview,mode=saves.length||zoom?'Delivered':'Output',position=null;
  const status=l=>Object.entries(l.blocked).map(([k,n])=>esc(k)+' '+fmt(n)).join(' · ');
  const lineButton=(item,text)=>`<button class="op-link" data-product="${esc(item)}">${esc(text)} →</button>`;
  const clock=t=>new Date(t*1000).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
@@ -41,6 +42,7 @@ function operations(){
    ${goals.map((g,i)=>`<button data-order="${i}" class="${remaining(g)?'':'success'}"><span class="op-row"><b>${esc(g.item)}</b><span>${remaining(g)?'':'✓ '}${fmt(g.delivered)} / ${fmt(g.goal)}</span></span>${bar(g.delivered,g.goal)}</button>`).join('')}</section>
   </div>
   <section class="op-history op-paper"><div class="op-row"><h2 id="op-chart-title"></h2><div class="op-modes" role="group" aria-label="Trend metric"></div></div>
+   <div id="op-window" hidden><div role="group" aria-label="Delivery timespan"><button>Last 6 hours</button><button>All saves</button></div><span></span></div>
    <div class="op-timeline"><div><div id="op-history-plot"></div><div id="op-legend"></div></div>
     <div class="op-note"><div class="op-row"><small id="op-when"></small>${controls('reading')}</div><div id="op-reading"></div></div>
    </div>
@@ -118,10 +120,11 @@ function operations(){
  }
 
  function timeline(line){
+  const readings=zoom?recent:archiveReadings;
   const col=orders.indexOf(goal.item);
-  const compare=col>=0&&targets.every(g=>g?.goal>0)&&history.every(s=>orders.every((_,i)=>Number.isFinite(s.paid[i])));
+  const compare=col>=0&&targets.every(g=>g?.goal>0)&&readings.every(s=>orders.every((_,i)=>Number.isFinite(s.paid[i])));
   const metrics={
-   Delivered:history.map(s=>({x:s.at,values:compare?targets.map((g,i)=>100*s.paid[i]/g.goal):[s.paid[col]],s})),
+   Delivered:readings.map(s=>({x:s.at,values:compare?targets.map((g,i)=>100*s.paid[i]/g.goal):[s.paid[col]],s})),
    Output:(line?.trend||[]).map((v,i)=>({x:i+1,values:[v]})),
    Machines:saves.map(s=>({x:s.at,values:[s.machines],s})),
    Bins:saves.map(s=>({x:s.at,values:[s.bins],s}))
@@ -137,6 +140,17 @@ function operations(){
    buttons.querySelector('[aria-pressed=true]').focus({preventScroll:true});
   });
   const output=mode==='Output',paid=mode==='Delivered',points=metrics[mode]||[];
+  const panel=$('#op-window');
+  panel.hidden=!paid||recent.length<2;
+  const short=paid&&zoom;
+  const gap=short?390:Infinity;
+  const gaps=points.some((p,i)=>i&&p.x-points[i-1].x>gap);
+  panel.querySelector('span').textContent=short?'5-minute readings'+(gaps?' · Gaps mark missing readings':''):'Saved checkpoints and the latest snapshot';
+  panel.querySelectorAll('button').forEach((b,i)=>{
+   b.disabled=i===1&&!saves.length;
+   b.setAttribute('aria-pressed',zoom===(i===0));
+   b.onclick=()=>{zoom=i===0;position=null;timeline(line)};
+  });
   const multiple=paid&&compare;
   const snapshotIndex=points.findIndex(p=>p.s===today);
   if(position===null&&snapshotIndex>=0)position=snapshotIndex;
@@ -150,7 +164,7 @@ function operations(){
   const stamp=p=>output?'Sample '+p.x+' of '+line.trend.length:time(p.x);
   const days=points.length>1&&points.at(-1).x-points[0].x>86400;
   plot($('#op-history-plot'),points,{
-   title:topic,step:!output,start:position,focus:multiple?col:0,percent:multiple,
+   title:topic,step:!output,gap,start:position,focus:multiple?col:0,percent:multiple,
    ceiling:output?line.capacity:multiple?100:paid?goal.goal:0,
    axis:output?v=>'#'+Math.round(v):days?date:clock,
    describe:p=>stamp(p)+', '+(paid?goal.item+' ':'')+fmt(valueAt(p))+unit,
@@ -166,10 +180,17 @@ function operations(){
     if(output)note='30 min average '+metric(line.mean)+line.unit+' · Capacity '+metric(line.capacity)+line.unit;
     else{
      const delta=previous?value-valueAt(previous):0;
-     note=previous?signed(delta)+' since '+time(previous.x)+'.':'First available checkpoint.';
-     if(i>1&&valueAt(previous)!==valueAt(first))note+=' '+signed(value-valueAt(first))+' since '+date(first.x)+'.';
+     if(short){
+      const base=points.find(q=>Math.abs(p.x-q.x-3600)<=90);
+      const change=base?value-valueAt(base):value-valueAt(first);
+      note=i===0?'First reading in this window.':(change?signed(change):'No deliveries')+
+       (base?' in the preceding hour.':' since '+clock(first.x)+'.');
+     }else{
+      note=previous?signed(delta)+' since '+time(previous.x)+'.':'First available checkpoint.';
+      if(i>1&&valueAt(previous)!==valueAt(first))note+=' '+signed(value-valueAt(first))+' since '+date(first.x)+'.';
+     }
     }
-    const title=p.s?.title||(p.s?.id?'Open checkpoint':'');
+    const title=p.s?.title||(p.s?.id?'Open checkpoint':short?fmt(Math.max(0,goal.goal-value))+' still needed':'');
     $('#op-reading').innerHTML=(paid?`<h3>${esc(goal.item)}</h3>`:'')+`<strong>${fmt(value)}<em>${esc(unit)}</em></strong><p>${esc(note)}</p>`+
      (p.s?.id?`<a href="#saves/${encodeURIComponent(p.s.id)}">${esc(title)} →</a>`:title?`<small>${esc(title)}</small>`:'');
    }
@@ -299,6 +320,11 @@ function operations(){
   if(button.dataset.order){
    const inLegend=button.closest('#op-legend');
    selectOrder(goals[button.dataset.order]);
+   const key=orderKeys[orders.indexOf(goal.item)];
+   if(key){
+    history.replaceState(null,'','#operations/'+key);
+    document.title=goal.item+' · Operations · Satisfactory Factory Dispatch';
+   }
    if(inLegend)inLegend.querySelector('[aria-pressed=true]').focus({preventScroll:true});
   }
   if(button.dataset.product||button.dataset.input)lookup(button.dataset.product||button.dataset.input);

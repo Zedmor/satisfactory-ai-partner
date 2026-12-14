@@ -33,6 +33,10 @@
 .op-orders button .progress{height:5px}
 .op-paper{border:1px solid var(--op-edge);background:linear-gradient(125deg,#19252e,#131c23);border-radius:12px;padding:var(--op-pad)}
 .op-history{margin-top:22px}
+#op-window:not([hidden]){display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:14px;color:var(--soft);font-size:13px}
+#op-window button{background:none;border:0;border-radius:0;border-bottom:2px solid var(--line);padding:9px 12px;font-weight:600}
+#op-window button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+#op-window button:disabled{opacity:.45;cursor:default}
 .op-history>.op-row{flex-wrap:wrap;gap:16px}
 .op-modes,.op-step{display:flex;align-items:center;gap:4px}
 .op-modes{padding:4px;border-radius:8px;background:#0c151c;flex-wrap:wrap}
