@@ -74,5 +74,18 @@ assert(run().wait=="changed")
 inlet.mInventoryStacks[1].NumItems=62
 assert(run().after==96 and bay:GetNumItems({id=ingot})==248)
 assert(quote("feed").wait=="stock or headroom")
+-- Reproduce the occupied copper bay. Free a slot even with no space to split.
+bay=stock(48,ingot,100)
+for i=2,48 do bay.mInventoryStacks[i]={item={id=ingot},NumItems=5} end
+inlet.mInventoryStacks[1].NumItems=40
+assert(quote("feed").wait=="no whole lot")
+bay.mInventoryStacks[12].NumItems=12
+bay.mInventoryStacks[22].NumItems=11
+local first=quote("feed")
+assert(first.quantity==12 and first.slot==11)
+assert(run().after==52 and bay.mInventoryStacks[12].NumItems==0)
+assert(run().wait=="changed")
+assert(quote("feed").quantity==11 and run().after==63)
+assert(bay.mInventoryStacks[1].NumItems==100)
 quote("restore");assert(run().requested==.8)
 print("W1 reserves, native split, belt race, receipt and reversal passed")

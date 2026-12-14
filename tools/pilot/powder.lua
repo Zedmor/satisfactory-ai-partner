@@ -74,8 +74,19 @@ return function(p,ctx,util,only)
         r.to=id(hub)
     else
         assert(p.command=="feed" and eq(clock,1) and eq(pending,1),"Check C6 clock")
-        if stock<202 or not item or not free or r.inlet>80 then return {wait="stock or headroom",stock=stock,inlet=r.inlet} end
+        if stock<202 or not item or r.inlet>80 then return {wait="stock or headroom",stock=stock,inlet=r.inlet} end
         src,dst,slot,other,source,before=bay,input,bay:GetFullestStackIndex(),0,stock,r.inlet
+        -- Consume a whole remainder before creating another split. A full
+        -- bay can still dispatch a whole stack without using a spare slot.
+        local cap=math.min(60,stock-182,94-before,util.num(p.limit,1,60))
+        local best=0
+        for i=0,47 do
+            local qty=bay.mInventoryStacks[i+1].NumItems
+            if qty>=10 and qty<=cap and qty>best then
+                slot,best=i,qty
+            end
+        end
+        if best==0 and not free then return {wait="no whole lot",stock=stock,inlet=r.inlet} end
         assert(slot>=0 and slot<48 and id(bay:GetItemClassAtIndex(slot))==code)
         orig=bay.mInventoryStacks[slot+1].NumItems
         local room=math.min(60,stock-182,orig,100-before,util.num(p.limit,1,60))
@@ -86,7 +97,7 @@ return function(p,ctx,util,only)
             if not p.quantity or p.quantity>room or p.quantity<10 then return {wait="changed"} end
             n=p.quantity
         end
-        if n<10 or (n<orig and not bay:CanSplitStackAtIdx(slot)) then return {wait="lot"} end
+        if n<10 or (n<orig and (not free or not bay:CanSplitStackAtIdx(slot))) then return {wait="lot"} end
         r.from,r.to=id(hub),id(c6)
     end
     assert(dst:IsItemAllowed(item,other) and n==math.floor(n) and n>=10 and n<=orig and orig<=100)
