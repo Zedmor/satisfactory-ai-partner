@@ -437,9 +437,20 @@ def build(domain="example.org", *, feed_identity=None):
     panels = read("illustrations.json")
     for key, story in zip(catalog, stories, strict=True):
         illustrate(story, panels.get(key, []), images, sites)
+    saves = releases(files, read("saves.json"), images, STATE / "checkpoints")
+    for save in saves:
+        gallery = save.pop("gallery", None)
+        if gallery:
+            illustrate(save, panels[gallery], images, sites)
+            # RSS and both browser galleries open on the same historical view.
+            extra = [p for p in save["panels"] if p["src"] != save["cover"]]
+            save["panels"] = [
+                {"area": save["area"], "src": save["cover"], "caption": save["photo"]},
+                *extra,
+            ]
     model = dict(
         sites=sites,
-        saves=releases(files, read("saves.json"), images, STATE / "checkpoints"),
+        saves=saves,
         **report,
         **warehouse(),
         jobs=jobs,

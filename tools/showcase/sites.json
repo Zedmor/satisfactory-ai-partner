@@ -102,7 +102,8 @@
     "n3": {
       "Cooling-bay": "Cooling hall equipment",
       "N3-running": "Cooling hall exterior",
-      "N3-blender": "Cooling hall blender"
+      "N3-blender": "Cooling hall blender",
+      "North-windows": "N3 · Cooling hall and pipework"
     },
     "oil": {
       "Oil-field": "North oil field and crossing",
@@ -126,13 +127,15 @@
     "t1": {
       "T1-exterior": "Turbo motor hall",
       "T1-docks": "Motor dispatch",
-      "T1-belts": "Material handling"
+      "T1-belts": "Material handling",
+      "Motor-windows": "T1 · Looking into the turbo motor hall"
     },
     "t2": {
       "Rocket-exterior": "Rocket and turbo motor halls",
       "T2-exterior": "Rocket assembly hall",
       "T2-docks": "Receiving docks",
-      "T2-lines": "Production lines"
+      "T2-lines": "Production lines",
+      "Rocket-windows": "T2 · Rocket assembly above the forest"
     },
     "w1": {
       "w1-east": "Wiring hall exterior",
@@ -154,6 +157,12 @@
     },
     "c3": {
       "Eastern-iron": "Iron works equipment"
+    },
+    "factory": {
+      "Dec8-handoff": "Original production floor · Dec 8 world",
+      "Dec8-survey": "The future warehouse site · Dec 8 world",
+      "Dec8-early": "Original lines · Dec 8 world",
+      "Dec8-before": "Factory overview · Dec 8 world"
     }
   },
   "supplements": {
@@ -348,6 +357,7 @@
     "p4-mfg": "magnet-line",
     "p4-particle": "C6-dispatch",
     "p4-grid-reserve": "Main-reserve",
-    "n3-cooling": "N3-operating"
+    "n3-cooling": "N3-operating",
+    "p4-glazing": "Motor-windows"
   }
 }

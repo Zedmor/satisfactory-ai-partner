@@ -75,3 +75,10 @@ dialog.comparison{padding:0;width:min(94vw,156dvh);overflow:hidden}
 
 .archive .picture,.guide .picture{aspect-ratio:16/9}
 .archive .picture img,.guide .picture img{object-fit:contain}
+@media(max-width:840px){
+ .checkpoint{grid-template-columns:minmax(0,1fr);gap:16px}
+ .checkpoint-body{display:contents}
+ .checkpoint-intro{order:-2}
+ .checkpoint>div:first-child{order:-1}
+ .checkpoint .meta,.checkpoint .mods,.checkpoint .trail{margin-top:0}
+}

@@ -61,7 +61,7 @@ function aside(){
  return '<aside><div class="box"><div class="eyebrow">Factory snapshot</div><h3>'+active+' <em>/ '+units+' units active</em></h3>'+bar(active,units)+'<div class="pair"><span>Production lines</span><b>'+D.lines.length+'</b></div><div class="pair"><span>Completed orders</span><b>'+done.length+'</b></div><a class="more" href="#operations">Explore operations →</a></div>'+grid()+'<div class="box"><div class="eyebrow">Engineering library</div><h3>'+D.plans.length+' <em>3D plans</em></h3><p>Compare the proposed layout with the saved factory. Select a site to inspect its equipment and materials.</p><a class="more" href="map.html?plan=p1">Visit Aluminum Works ↗</a><p>Save · '+esc(D.saved)+'</p></div></aside>';
 }
 const checkpoints=D.saves||[];
-const feed=[...checkpoints.map(s=>({...s,j:s,source:'Saves',images:[{src:s.cover,caption:s.photo,alt:s.title+' · '+s.photo,shot:true}]})),...D.reports.map(r=>({...r,j:job(r.job),source:'Discord'})).filter(r=>r.j),...done.map(j=>({j,at:j.at,title:j.title,source:'Completed'}))].sort((a,b)=>b.at-a.at);
+const feed=[...checkpoints.map(s=>({...s,j:s,source:'Saves'})),...D.reports.map(r=>({...r,j:job(r.job),source:'Discord'})).filter(r=>r.j),...done.map(j=>({j,at:j.at,title:j.title,source:'Completed'}))].sort((a,b)=>b.at-a.at);
 const locations=r=>[...new Set([r.j.area||'factory',...(r.panels||[]).map(p=>p.area)])];
 const reportArt=r=>!r.panels?'':'<div class="gallery plates">'+r.panels.map(p=>'<figure>'+image(p.src,p.caption)+'<figcaption>'+esc(p.caption)+'<br>'+place(p.area)+'</figcaption></figure>').join('')+'</div>';
 // Resolve only reviewed snapshot paths. Photo order is editorial, not filename order.
@@ -75,11 +75,19 @@ const assets=new Map();
 for(const [area,bank] of Object.entries(D.media)){
  for(const [name,src] of Object.entries(bank)){
   const shot=D.sites.photos?.[area]?.[name];
+  if(!shot&&assets.get(src)?.shot)continue;
   assets.set(src,{area,shot:!!shot,caption:shot||drawings[name]||name.replaceAll('-',' ')});
  }
 }
 function slides(r){
  const {j}=r,area=j.area||'factory';
+ if(r.source==='Saves'){
+  const selected=new Map([[j.cover,{src:j.cover,caption:j.photo,alt:j.title+' · '+j.photo,shot:true}]]);
+  for(const {src,caption} of j.panels||[]){
+   if(!selected.has(src))selected.set(src,{src,caption,alt:caption,shot:!!assets.get(src)?.shot});
+  }
+  return [...selected.values()];
+ }
  const panels=r.source==='Completed'?D.reports.filter(report=>report.job===j.id).flatMap(report=>report.panels||[]):r.panels||[];
  const captions=new Map(panels.map(p=>[p.src,p]));
  const shots=Object.keys(D.sites.photos?.[area]||{}).map(k=>D.media[area]?.[k]);
@@ -89,7 +97,7 @@ function slides(r){
  })??media(j.area).map(([,src])=>src);
  const annotated=panels.map(p=>p.src);
  // Keep job-specific views ahead of the site overview. Drawings follow the photos.
- const order=[D.sites.jobs?.[j.id]&&j.cover,shots[0],...annotated,...shots,...extras,j.cover];
+ const order=[D.sites.jobs?.[j.id]&&j.cover,...annotated,...shots,...extras,j.cover];
  const photos=order.filter(src=>assets.get(src)?.shot);
  const paths=new Set([...photos,...annotated,j.cover,...extras].filter(Boolean));
  return [...paths].map(src=>{

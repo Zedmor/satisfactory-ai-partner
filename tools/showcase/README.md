@@ -6,6 +6,8 @@ Follow **Build feed → RSS** or subscribe to `/feed.xml` in a news reader. The 
 
 A report can have its own drawings. In `illustrations.json`, map the local report key to a list of triples containing the site key, the approved image filename without extension and a short public caption. Use `o2b` for the east polymer works within the oil collection. Each site gets its own map link and feed filter. The browser and RSS link to the individual report within its work order. Reports without an entry use the job cover. A missing image stops the export before publication.
 
+For a milestone with several views, set `gallery` in its `saves.json` entry to a reviewed key in `illustrations.json`. The saved world's own photograph leads the carousel. Additional approved views and drawings follow in the listed order. Use only imagery applicable to that checkpoint.
+
 ## Inputs and privacy
 
 The home page shows the change in accepted Space Elevator parts over the hour before the snapshot. Select an order to open its production chain. Operations samples the Grafana ledger every five minutes over six hours. It accepts the most recent reading up to 90 seconds before each mark, leaves missing readings blank and stops at a counter reset or a change in orders. The **All saves** view uses the reviewed checkpoints and the current snapshot. Machine output and elevator deliveries are separate measurements.

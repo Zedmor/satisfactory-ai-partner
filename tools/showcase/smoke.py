@@ -121,8 +121,31 @@ def check(url):
         assert all(rate > 0 for c in checkpoints for _, rate in c["output"])
         p.locator(".checkpoint .picture").first.click()
         p.keyboard.press("ArrowLeft")
-        assert modal.locator("small").inner_text().startswith(f"{len(checkpoints)} /")
+        first = checkpoints[-1]
+        count = len(first.get("panels", [])) or len(checkpoints)
+        assert modal.locator("small").inner_text().startswith(f"{count} /")
+        p.keyboard.press("ArrowRight")
+        assert modal.locator("img").get_attribute("src") == first["cover"]
         p.keyboard.press("Escape")
+        for entry in checkpoints:
+            if not entry.get("panels"):
+                continue
+            paths = list(
+                dict.fromkeys(
+                    [entry["cover"], *(panel["src"] for panel in entry["panels"])]
+                )
+            )
+            card = p.locator("#chapter-" + entry["id"] + " .carousel")
+            button = card.locator(".picture")
+            assert button.get_attribute("data-image") == paths[0]
+            button.click()
+            for path in paths[1:]:
+                modal.locator(".slide-next").click()
+                assert modal.locator("img").get_attribute("src") == path
+            p.keyboard.press("Escape")
+            assert button.get_attribute("data-image") == paths[-1]
+            card.locator(".slide-next").click()
+            assert button.get_attribute("data-image") == paths[0]
         links = p.locator("a[download]")
         assert links.count() == len(checkpoints) > 0
         for link in links.all():

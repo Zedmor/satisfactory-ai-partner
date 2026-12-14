@@ -29,6 +29,7 @@ const series={
  nitrogen:['Fused Modular Frame','Heat Sink','Cooling System','Modular Engine'],
  rockets:['Thermal Propulsion Rocket','Nuclear Pasta','Turbo Motor','Cooling System'],
  halfway:['Thermal Propulsion Rocket','Nuclear Pasta','Pressure Conversion Cube','Copper Powder'],
+ glazing:['Turbo Motor','Thermal Propulsion Rocket','Cooling System','Pressure Conversion Cube'],
  'split-feeds':['Fused Modular Frame','Cooling System','Heat Sink','Turbo Motor'],
  'cube-supply':['Pressure Conversion Cube','Copper Powder','Nuclear Pasta','Copper Ingot']
 };
