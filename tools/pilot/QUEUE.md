@@ -95,6 +95,18 @@ The audit counts parts at the machine, on each connected belt, and at either end
 
 Keep a fully paid pre-launch save. Confirm the terminal is ready in the current session and use the in-game controls. After launch, check the current and target phases in the running game, then verify a newer save against the retained copy. The comparison requires the original elevator and a transition from the Phase 4 order to the Phase 5 order. These commands do not operate the lever.
 
+### HUB generator duty
+
+In this campaign one refinery supplies 120 petroleum coke per minute. Two full generators take 25 each. The second splitter divides the remaining 70 three ways, and one branch divides again. The last four clocks therefore use 14/15, 14/15, 7/15 and 7/15. On the lake branch two full generators draw 90 m³/min. The third runs at 2/3 to keep the branch at 120 m³/min. Verify the topology again after any belt or pipe changes.
+
+The measurement script is read-only. Record the 100% baseline before adjusting any clocks. Use separate new trace paths for each trial and keep the raw files private. The estimate counts a unit only when water is flowing. The main-grid study checks actual capacity, draw, battery and the accelerator peak separately.
+
+```sh
+tools/planner/.venv/bin/python tools/pilot/generator_balance.py --baseline --collect 70 --before "$BASELINE"
+tools/planner/.venv/bin/python tools/pilot/generator_balance.py --before "$BASELINE" --collect 90 --trace "$TRIAL" --output "$CHART"
+tools/planner/.venv/bin/python tools/pilot/phase4-duty.py --collect 188 --trace "$GRID" --output "$RESERVE_CHART"
+```
+
 ### Window infill
 
 The four window sets require the builder assemblies and construction receipts under the local planner runs directory. Run the following against a snapshot taken before installing any of these windows.

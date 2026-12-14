@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 import matplotlib
+
 from foreman import fetch, need
 
 matplotlib.use("Agg")
@@ -38,11 +39,19 @@ def sample():
             m["Recipe"] == product and m["PowerInfo"]["CircuitID"] == 3, "Check " + zone
         )
         if zone == "c8":
+            speed = m["ManuSpeed"]
+            peak = (
+                480
+                if abs(speed - 42) < 0.01
+                else 600
+                if abs(speed - 50) < 0.01
+                else None
+            )
             need(
-                abs(m["ManuSpeed"] - 42) < 0.01
-                and m["PowerInfo"]["MaxPowerConsumed"] <= 480,
+                peak is not None and 0 < m["PowerInfo"]["MaxPowerConsumed"] <= peak,
                 "Check C8 clock",
             )
+            row["accelerator_limit"] = peak
         row[zone] = {"prod": m["IsProducing"], "mw": m["PowerInfo"]["PowerConsumed"]}
     row["generators"] = {
         g["ID"]: {
@@ -73,7 +82,14 @@ def totals(rows):
         other.append(load[-1] - r["c8"]["mw"])
     # Combine distinct worst observations. This is a sensitivity test,
     # not a guarantee against fuel outages or growth in other demand.
-    stressed = min(base) + sum(GEO.values()) - max(other) - 480
+    # Legacy 42% traces predate the 50% trial and used a 480 MW allowance.
+    peak = max(r.get("accelerator_limit", 480) for r in rows)
+    need(
+        peak in (480, 600)
+        and all(0 <= r["c8"]["mw"] <= r.get("accelerator_limit", 480) for r in rows),
+        "Check accelerator peak",
+    )
+    stressed = min(base) + sum(GEO.values()) - max(other) - peak
     return supply, load, actual, base, stressed
 
 
@@ -181,7 +197,7 @@ def draw(rows, output):
     fig.text(
         0.06,
         0.03,
-        "Lowest estimated non-geothermal capacity + 900 MW geothermal, against peak other demand + 480 MW accelerator.",
+        f"Low non-geothermal supply plus 900 MW geothermal, against peak other demand plus {max(r.get('accelerator_limit', 480) for r in rows)} MW at C8.",
         color=muted,
         fontsize=13,
     )

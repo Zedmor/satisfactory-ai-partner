@@ -1180,6 +1180,46 @@ return function(req,ctx,util)
         end
         return r
     end
+    if op=="generator_balance" then
+        -- The 120/min coke refinery supplies six burners. Two full upstream
+        -- burners use 50. The second splitter divides 70 in thirds. One
+        -- branch divides again. The separate lake pump serves three units.
+        local spec=assert(({
+            cokeA={"2147180107",59577,-77655,10355,0.8,14/15},
+            cokeB={"2147448523",55526,-76201,10600,0.8,14/15},
+            cokeC={"2146889091",62459,-78850,9451,0.4,7/15},
+            cokeD={"2147401457",61291,-78272,9586,0.4,7/15},
+            lake={"2147268675",63571,-91347,9733,0.45,2/3},
+        })[p.unit],"Unknown generator")
+        local key="Build_GeneratorCoal_C_"..spec[1]
+        local m=only("Build_GeneratorCoal_C",key)
+        assert(p.session=="test" and pawn:HasAuthority() and m:HasAuthority() and
+            dist(pos(m),{x=spec[2],y=spec[3],z=spec[4]})<2,"Check generator site")
+        local r={actor=key,clock=m:GetCurrentPotential(),pending=m:GetPendingPotential()}
+        if p.commit==true then
+            local mode=assert(({
+                prime={1,spec[5]},balance={spec[5],spec[6]},
+                restore={spec[6],1},cancel={spec[5],1}
+            })[p.mode],"Unknown generator transition")
+            assert(p.target==key and p.confirm=="generator-"..p.unit.."-"..p.mode
+                and not m:IsProductionPaused() and math.abs(r.pending-mode[1])<0.0001
+                and math.abs(r.clock-mode[1])<0.0001,"Check generator state")
+            if p.mode=="prime" or p.mode=="balance" then
+                local lake=p.unit=="lake"
+                local source=lake and only("Build_WaterPump_C","Build_WaterPump_C_2147051183")
+                    or only("Build_OilRefinery_C","Build_OilRefinery_C_2146941905")
+                assert(p.spare>=400 and p.battery>=99 and source:HasPower()
+                    and not source:IsProductionPaused() and source:GetCurrentPotential()==1
+                    and source:GetPendingPotential()==1 and
+                    (lake or id(source:GetCurrentRecipe())=="Recipe_PetroleumCoke_C"),
+                    "Check generator supply")
+            end
+            m:SetPendingPotential(mode[2])
+            r.requested=m:GetPendingPotential()
+            assert(math.abs(r.requested-mode[2])<0.0001,"Generator clock rejected")
+        end
+        return r
+    end
     if op=="nitrogen_shift" then
         local s=assert(({
             frames={"2146934711",91250,96850,12000,"Recipe_FusedModularFrame_C",.6667,.10},
