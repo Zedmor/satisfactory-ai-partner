@@ -497,8 +497,8 @@ def radio_observation(api):
     rates = [m["production"][0]["CurrentProd"] for m in stages]
     received = n >= 2 and all(math.isfinite(rate) and rate > 0 for rate in rates)
     current = f"ST-106 {n} RCU · {rates[2]:.2f}/2 per factory min"
-    if n >= 200:
-        return received, current + " · 200-unit batch ready"
+    if n >= 250:
+        return received, current + " · 250-unit lot in dispatch"
     for m in stages:
         if m["IsProducing"]:
             continue
@@ -606,7 +606,8 @@ def polymer_observation(api):
 def electronics_observation(api):
     """Gross rates for E1 and R1 with the installed electronics recipes."""
     machines = api("getFactory")
-    paid, _ = delivery_status(api, "p4-ads")
+    tier9 = phase5_active(api)
+    paid = tier9 or delivery_status(api, "p4-ads")[0]
     rates = {"Radio Control Unit": 2.0}
     if not paid:
         rates["Assembly Director System"] = 0.5
@@ -631,6 +632,8 @@ def electronics_observation(api):
         need(math.isfinite(actual) and actual >= 0, "Check electronics telemetry")
         return f"{item} {actual:.2f}/{rates[item]:g}"
     target = "E1 paid · R1 2" if paid else "E1 0.5 + R1 2"
+    if tier9:
+        target = "Tier 9 research · R1 2"
     return target + " · factory output/order demand per min · " + " · ".join(
         report(item) for item in ("Computer", "Circuit Board", "Plastic"))
 
@@ -1143,7 +1146,10 @@ def service_wiring(db, api):
     if paused(db):
         return status
     finished = count(machines[acu]["OutputInventory"], "Desc_SpaceElevatorPart_5_C")
-    if finished >= 20 and delivery_status(api, "p4-ads")[0]:
+    if phase5_active(api):
+        return f"Phase 4 closed · W1 freight held · {finished} ACU ready · " + status
+    paid, _ = delivery_status(api, "p4-ads")
+    if finished >= 20 and paid:
         return f"E1 paid · W1 freight held · {finished} ACU ready · " + status
     # Favor near-empty ACU inputs. The old wiring line keeps its own conveyor.
     if have and dest < 10 and have + dest >= 5:
@@ -1423,7 +1429,9 @@ def delivery_status(api, job):
     code = NORTH[job][0]
     elevator, = api("getSpaceElevator")
     need(elevator["ID"] == "Build_SpaceElevator_C_2147315430", "Check elevator")
-    part, = [v for v in elevator["CurrentPhase"] if v["ClassName"] == code]
+    matches = [v for v in elevator["CurrentPhase"] if v["ClassName"] == code]
+    need(len(matches) == 1, "Check Phase 4 elevator order")
+    part = matches[0]
     left = part["RemainingCost"]
     need(part["TotalCost"] == goal and 0 <= left <= goal, "Check phase")
     return left == 0, f"Elevator {goal-left}/{goal}"
@@ -1559,20 +1567,24 @@ MATTER_STOCK = {
 }
 
 
-def matter_observation(api):
-    """Report only the dedicated outbound docks. No stock movement or payment."""
+def phase5_active(api):
+    """Only the full order identifies the new phase. Pasta is shared by both."""
     (tower,) = api("getSpaceElevator")
     orders = tower["CurrentPhase"]
-    need(
-        tower["ID"] == "Build_SpaceElevator_C_2147315430"
-        and len(orders) == 4
+    need(tower["ID"] == "Build_SpaceElevator_C_2147315430", "Check elevator")
+    return (
+        len(orders) == 4
         and {r["ClassName"]: r["TotalCost"] for r in orders}
         == {
             f"Desc_SpaceElevatorPart_{n}_C": count
             for n, count in ((9, 1000), (10, 1000), (11, 200), (12, 256))
-        },
-        "Check Phase 5 order",
+        }
     )
+
+
+def matter_stock(api):
+    """Report only the dedicated outbound docks. No stock movement or payment."""
+    need(phase5_active(api), "Check Phase 5 order")
     (tech,) = [r for r in api("getSchematics") if r["ID"] == "Schematic_9-1_C"]
     need(
         not tech["Purchased"] and len(tech["Cost"]) == len(MATTER_STOCK),
@@ -1580,7 +1592,7 @@ def matter_observation(api):
     )
     costs = {r["ClassName"]: (r["TotalCost"], r["RemainingCost"]) for r in tech["Cost"]}
     stores = api("getStorageInv")
-    parts, gaps = [], []
+    result = {}
     for code, (label, dock, target) in MATTER_STOCK.items():
         total, left = costs[code]
         need(
@@ -1598,6 +1610,13 @@ def matter_observation(api):
             "Inspect " + label,
         )
         held = sum(v["Amount"] for v in row["Inventory"])
+        result[code] = (label, held, left)
+    return result
+
+
+def matter_observation(api):
+    parts, gaps = [], []
+    for label, held, left in matter_stock(api).values():
         parts.append(f"{label} {held}/{left}")
         if held < left:
             gaps.append(f"{left - held} {label}")
@@ -1871,6 +1890,8 @@ def service_lots(db, api):
     need(session['TotalPlayDuration'] >= ledger['play'], "Reconcile save before freight")
     elevator, = api("getSpaceElevator")
     need(elevator['ID']=='Build_SpaceElevator_C_2147315430', "Check elevator")
+    if phase5_active(api):
+        return
     balances={p['ClassName']:p for p in elevator['CurrentPhase']}
     grid, = [g for g in api("getPower") if g['AssociatedCircuits']==[3]]
     if grid['FuseTriggered'] or grid['BatteryPercent']<90 or grid['PowerCapacity']-grid['PowerConsumed']<150:

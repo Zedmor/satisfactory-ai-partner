@@ -1,4 +1,4 @@
-"""Reconcile Phase 4 freight against the installed recipes and actual source stock."""
+"""Reconcile active delivery orders and, after launch, the Tier 9 research docks."""
 
 import json
 import sqlite3
@@ -140,6 +140,32 @@ class TransferInProgress(ValueError):
     pass
 
 
+def tier9_snapshot(api, report, data):
+    f.need(f.phase5_active(api), "Check Phase 5 order")
+    (tower,) = api("getSpaceElevator")
+    progress = {}
+    for row in tower["CurrentPhase"]:
+        total, left = row["TotalCost"], row["RemainingCost"]
+        f.need(type(left) is int and 0 <= left <= total, "Invalid Phase 5 balance")
+        progress[row["Name"]] = f"{total - left}/{total}"
+    (tech,) = [x for x in api("getSchematics") if x["ID"] == "Schematic_9-1_C"]
+    data = {**data, "tier9": True, "matter": tech["Purchased"]}
+    materials = {}
+    if not data["matter"]:
+        rates = {(v["site"], v["item"]): v["mean"] for v in report["lines"]}
+        for code, (_, held, unpaid) in f.matter_stock(api).items():
+            source, item = SOURCES[code.removeprefix("Desc_").removesuffix("_C")]
+            materials[code] = {
+                "source": source,
+                "item": item,
+                "stock": held,
+                "ordered": unpaid,
+                "produce": max(unpaid - held, 0),
+                "rate": rates.get((source, item), 0),
+            }
+    return progress, {}, materials, data
+
+
 def read_snapshot(db):
     report = json.loads(
         subprocess.check_output(
@@ -156,16 +182,21 @@ def read_snapshot(db):
         )
 
     data = settings()
+    api = f.api_cache()
+    session = api("getSessionInfo")
+    f.need(
+        session["SessionName"] == f.SESSION and not session["IsPaused"],
+        "Check active session",
+    )
     ledger = json.loads(data["phase4_lots"])
     if ledger.get("pending"):
         raise TransferInProgress("Reconcile unfinished Phase 4 transfer")
-    session = f.fetch("getSessionInfo")
     f.need(
-        session["SessionName"] == f.SESSION
-        and not session["IsPaused"]
-        and session["TotalPlayDuration"] >= ledger["play"],
+        session["TotalPlayDuration"] >= ledger["play"],
         "Check session and save clock",
     )
+    if f.phase5_active(api):
+        return tier9_snapshot(api, report, data)
     machines = {m["ID"]: m for m in f.fetch("getFactory")}
     audit_recipes(machines)
     bins = {b["ID"]: b["Inventory"] for b in f.fetch("getStorageInv")}
@@ -180,7 +211,7 @@ def read_snapshot(db):
         ledger, bins, machines
     ):
         lanes["T1radio"]["state"] = "holding for C7 radio lot"
-    (elevator,) = f.fetch("getSpaceElevator")
+    (elevator,) = api("getSpaceElevator")
     f.need(elevator["ID"] == "Build_SpaceElevator_C_2147315430", "Check elevator")
     progress = {}
     for key, target in f.PHASE4_TARGETS.items():
@@ -213,6 +244,22 @@ def main():
         "s ago",
         "CHECK" if age > 90 or data["paused"] == "1" else "",
     )
+    if data.get("tier9"):
+        if data["matter"]:
+            print(
+                "Matter Conversion purchased. Check the next Tier 9 order in the queue."
+            )
+            return
+        print("Matter Conversion                  Unpaid    Dock  Short   Mean/min")
+        for row in materials.values():
+            name = row["source"] + " " + row["item"]
+            print(
+                f"{name:<34} {row['ordered']:>6} {row['stock']:>7} {row['produce']:>6} {row['rate']:>10.2f}"
+            )
+        print(
+            "Dispatch stock only. Mean is gross 30-minute output before competing uses."
+        )
+        return
     print(
         "Source and material            Still to ship    Dock   Reserve   To make  Mean/min"
     )

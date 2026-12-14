@@ -25,10 +25,11 @@ function instance(id){
   return single([...actors.values()].filter(o=>o.instanceName.endsWith('_'+id)),'Actor '+id);
 }
 const phase=single(all.filter(o=>cls(o)==='BP_GamePhaseManager_C'),'Phase manager');
-assert.equal(leaf(val(phase,'mCurrentGamePhase').pathName),'GP_Project_Assembly_Phase_3');
-assert.equal(leaf(val(phase,'mTargetGamePhase').pathName),'GP_Project_Assembly_Phase_4');
+const handover=process.argv[4]==='--handover';
+assert.equal(leaf(val(phase,'mCurrentGamePhase').pathName),handover?'GP_Project_Assembly_Phase_4':'GP_Project_Assembly_Phase_3');
+assert.equal(leaf(val(phase,'mTargetGamePhase').pathName),handover?'GP_Project_Assembly_Phase_5':'GP_Project_Assembly_Phase_4');
 const paid={};
-for(const p of val(phase,'mTargetGamePhasePaidOffCosts')){
+for(const p of val(phase,'mTargetGamePhasePaidOffCosts',[])){
   const item=leaf(val(p,'ItemClass').pathName);
   assert(!Object.hasOwn(paid,item));
   paid[item]=val(p,'amount');
@@ -136,6 +137,10 @@ const north=instance(2146461260),tower=instance(2147315430);
 assert.equal(cls(tower),'Build_SpaceElevator_C');
 const freight=[...storage(north),...chain(north,tower),...inventory(tower,'mInputInventory')];
 assert(freight.every(x=>/^Desc_SpaceElevatorPart_[89]_C$/.test(x)));
+if(handover){
+  assert.equal(freight.length,0,'Check the shared elevator inlet');
+  assert(Object.values(paid).every(n=>n===0),'New campaign already started');
+}
 const outputs={};
 for(const [site,id,sku] of [['T1',2147442579,'MotorLightweight'],['T2',2147123306,'SpaceElevatorPart_8'],
   ['C7',2146979558,'PressureConversionCube'],['C8',2146892724,'SpaceElevatorPart_9'],

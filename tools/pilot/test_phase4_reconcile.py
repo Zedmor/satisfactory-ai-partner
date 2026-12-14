@@ -5,6 +5,30 @@ import phase4_reconcile as r
 
 
 class Freight(unittest.TestCase):
+    def test_handover_keeps_feedstock_but_detects_any_remaining_cargo(self):
+        for lane in self.save["lanes"].values():
+            lane.update(bin=0, belt=0, inlet=0)
+        outputs = self.save["outputs"]
+        for site in ("T1", "T2", "C7", "C8"):
+            for k in outputs[site]:
+                outputs[site][k] = 0
+        outputs["C6"]["inlet"] = 500
+        outputs["N3"]["bin"] = 250
+        r.check_clear(self.save)
+        for row, k in (
+            (outputs["C7"], "feed"),
+            (outputs["C8"], "north"),
+            (outputs["T2"], "belt"),
+            (self.save["lanes"]["T1cool"], "inlet"),
+        ):
+            row[k] = 1
+            with self.assertRaises(ValueError):
+                r.check_clear(self.save)
+            row[k] = 0
+        del self.save["lanes"]["T1cool"]
+        with self.assertRaisesRegex(ValueError, "Missing freight"):
+            r.check_clear(self.save)
+
     def test_schedule_from_verified_stock(self):
         checkpoint = {
             "play": 435039,

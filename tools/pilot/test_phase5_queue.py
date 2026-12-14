@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 import foreman as f
+import phase4_balance as runway
 import phase5_queue as campaign
 
 
@@ -63,6 +64,18 @@ class Staging(unittest.TestCase):
         }
         item = data["getStorageInv"][2]["Inventory"][0]
         item["Amount"] = 240
+        for row in data["getSpaceElevator"][0]["CurrentPhase"]:
+            row.update(Name=row["ClassName"], RemainingCost=row["TotalCost"])
+        report = {"lines": [{"site": "N3", "item": "Cooling System", "mean": 3.0}]}
+        progress, lanes, stock, _ = runway.tier9_snapshot(data.__getitem__, report, {})
+        self.assertEqual(progress["Desc_SpaceElevatorPart_9_C"], "0/1000")
+        self.assertFalse(lanes)
+        self.assertEqual(stock["Desc_CoolingSystem_C"]["produce"], 260)
+        self.assertEqual(stock["Desc_CoolingSystem_C"]["rate"], 3.0)
+        self.assertEqual(stock["Desc_ModularFrameFused_C"]["source"], "N2")
+        data["getSchematics"][0]["Purchased"] = True
+        self.assertFalse(runway.tier9_snapshot(data.__getitem__, report, {})[2])
+        data["getSchematics"][0]["Purchased"] = False
         self.assertIn("Short 260 N3 coolers", f.matter_observation(data.__getitem__))
         data["getSchematics"][0]["Cost"][2]["RemainingCost"] = 200
         f.add(self.db, "p5-handover", "Tier 9", 1, "field", {"reason": "Inspect docks"})

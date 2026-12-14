@@ -7,6 +7,13 @@ import foreman as f
 
 
 class QueueTests(unittest.TestCase):
+    @staticmethod
+    def tier9():
+        return [
+            {"ClassName": f"Desc_SpaceElevatorPart_{i}_C", "TotalCost": cost, "RemainingCost": cost}
+            for i, cost in ((12, 256), (9, 1000), (11, 200), (10, 1000))
+        ]
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -551,10 +558,18 @@ class QueueTests(unittest.TestCase):
         backlog=dict(lot,quantity=49,original=50,available=213)
         with patch("actions.bridge",return_value=contextlib.nullcontext()), patch("actions.status",return_value=state), \
              patch("actions.call",side_effect=[lot,dict(lot,moved=4),backlog,dict(backlog,moved=49),lot,dict(wait="changed lot"),lot,TimeoutError()]) as call:
-            self.assertIn("ST-103 3",run())
-            stock["Amount"]=4
             part = dict(ClassName=f.NORTH["p4-ads"][0], TotalCost=500, RemainingCost=0)
             self.data["getSpaceElevator"]=[dict(ID="Build_SpaceElevator_C_2147315430",CurrentPhase=[part])]
+            self.assertIn("ST-103 3",run())
+            stock["Amount"]=4
+            tower = self.data["getSpaceElevator"][0]
+            tower["CurrentPhase"] = self.tier9()
+            self.assertIn("Phase 4 closed", run())
+            tower["CurrentPhase"].pop()
+            with self.assertRaisesRegex(ValueError, "Check Phase 4"):
+                run()
+            call.assert_not_called()
+            tower["CurrentPhase"] = [part]
             machine["OutputInventory"]=[dict(ClassName="Desc_SpaceElevatorPart_5_C", Amount=20)]
             self.assertIn("W1 freight held",run())
             call.assert_not_called()
@@ -595,6 +610,10 @@ class QueueTests(unittest.TestCase):
         self.data["getSpaceElevator"][0]["CurrentPhase"][0]["RemainingCost"]=0
         status = f.electronics_observation(self.data.__getitem__)
         for demand in ("E1 paid","Computer 2.50/2","Circuit Board 13.50/8","Plastic 100.00/64"):
+            self.assertIn(demand, status)
+        self.data["getSpaceElevator"][0]["CurrentPhase"] = self.tier9()
+        status = f.electronics_observation(self.data.__getitem__)
+        for demand in ("Tier 9 research", "Computer 2.50/2", "Plastic 100.00/64"):
             self.assertIn(demand, status)
         rows[6]["ingredients"][0]["Amount"]=2
         with self.assertRaisesRegex(ValueError,"mixed"):

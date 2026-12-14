@@ -4,6 +4,12 @@
 
 Continue with [Phase 5](factory-plans/phase-5/README.md). Check [Factory supply chain](http://localhost:3030/d/partner-chain/factory-supply-chain) and [research stock](http://localhost:8650/#queue/p5-handover) before each shift. The instructions below document the completed campaign. Keep the Phase 4 delivery workers closed.
 
+## Launch audit
+
+The saved worlds agree with the delivery ledger. The final ten freight lanes had no outstanding issues or stock in transit. The post-launch check inspected 112 segments, including the shared northern approach. It found the old product routes clear and the two nitrogen feeds on separate networks. A subsequent P1 inspection matched 2,200 installed parts and nine production machines, including the connections to the two foundries. The intake and two pumps had power.
+
+The offline checks covered the 17 master plans (G0) and 18 planner designs (G1 through G4). All hard checks passed. Nine designs still use estimated footprints, and all 18 retain blueprint calibration warnings. C8 used a separate field assembly and save inspection. The capacity test below remains relevant for the next expansion.
+
 ## Original critical path
 
 1. The elevator has accepted all 500 Magnetic Field Generators and 500 Assembly Director Systems. The 14:13 Pacific autosave confirms both. Keep the north inlet available for the remaining two products.
@@ -234,6 +240,7 @@ node c8-feeder.mjs "$SAVE" > "$WORK/feeder.json"
 ../planner/.venv/bin/python phase4-duty.py --trace "$WORK/duty.jsonl" --collect 188 --output "$WORK/reserve.png"
 ../planner/.venv/bin/python phase4-duty.py --trace "$WORK/duty.jsonl" --qualify --output "$WORK/qualified.png"
 .venv/bin/python phase4_reconcile.py "$SAVE"
+.venv/bin/python phase4_reconcile.py "$BEFORE" --after "$AFTER"
 node phase4-paid.mjs "$BEFORE" --full
 node phase4-paid.mjs "$BEFORE" --after "$AFTER" --json
 ```

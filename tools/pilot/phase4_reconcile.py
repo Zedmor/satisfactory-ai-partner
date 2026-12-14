@@ -1,6 +1,7 @@
 """Read-only cross-check of the Hamburg campaign, including cargo on conveyors.
 
 Usage: python phase4_reconcile.py SNAPSHOT.sav
+       python phase4_reconcile.py PAID.sav --after NEW_PHASE.sav
 The job database supplies signed movements up to the save, never later ones.
 """
 
@@ -126,15 +127,19 @@ def reconcile(save, events):
     }
 
 
-def audit(path):
+def census(path, *, handover=False):
     lanes = {
         k: {"receiver": v[2], "sku": "Desc_" + v[0] + "_C"}
         for k, v in f.P4_LANES.items()
     }
-    raw = subprocess.check_output(
-        ["node", f.HERE / "phase4-stock.mjs", path, json.dumps(lanes)], timeout=120
-    )
-    save = json.loads(raw)
+    args = ["node", f.HERE / "phase4-stock.mjs", path, json.dumps(lanes)]
+    if handover:
+        args.append("--handover")
+    return json.loads(subprocess.check_output(args, timeout=120))
+
+
+def audit(path):
+    save = census(path)
     uri = (f.HOME / "jobs.sqlite").as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as db:
         events = db.execute(
@@ -143,7 +148,56 @@ def audit(path):
         return reconcile(save, events)
 
 
+def check_clear(save):
+    """Reusable feedstock can stay. Every signed input and final product must clear."""
+    f.need(set(save["lanes"]) == set(f.P4_LANES), "Missing freight lanes")
+    for name, row in save["lanes"].items():
+        f.need(inventory(row, "bin belt inlet") == 0, "Inspect freight at " + name)
+    for site, extra in (
+        ("T1", ""),
+        ("T2", "north"),
+        ("C7", "feed inlet"),
+        ("C8", "north"),
+    ):
+        f.need(
+            inventory(save["outputs"][site], "output belt bin " + extra) == 0,
+            "Inspect unfinished delivery at " + site,
+        )
+
+
+def handover(before, after):
+    paid = audit(before)
+    proof = json.loads(
+        subprocess.check_output(
+            ["node", f.HERE / "phase4-paid.mjs", before, "--after", after, "--json"],
+            timeout=120,
+        )
+    )
+    new = census(after, handover=True)
+    f.need(
+        paid["hash"] == proof["before"] and new["hash"] == proof["after"],
+        "Save changed during handover",
+    )
+    f.need(
+        paid["paid"] == TARGET
+        and all(not r["due"] and not r["held"] for r in paid["lanes"].values()),
+        "Reconcile final Phase 4 issues",
+    )
+    check_clear(new)
+    return {
+        "proof": proof,
+        "made": paid["made"],
+        "cleared": sorted(new["lanes"]),
+        "segments": new["segments"],
+        "gas": new["gas"],
+        "dispatch": {k: new["outputs"][k]["bin"] for k in ("N2", "N3")},
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
-    print(json.dumps(audit(parser.parse_args().snapshot), indent=2))
+    parser.add_argument("--after", type=Path)
+    args = parser.parse_args()
+    result = handover(args.snapshot, args.after) if args.after else audit(args.snapshot)
+    print(json.dumps(result, indent=2))
