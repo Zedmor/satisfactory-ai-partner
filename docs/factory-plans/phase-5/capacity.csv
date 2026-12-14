@@ -1,81 +1,81 @@
 Item,Recipe or source,Unit,4000 min,2000 min,1000 min,2000 min with procurement,Installed gross,Mean gross 30 min,Minimum gap with procurement,Base machines,Base peak MW
 AI Expansion Server,AI Expansion Server,items/min,0.064,0.128,0.256,0.128,0,0,0.128,1,21.1
-AI Limiter,AI Limiter,items/min,0.317,0.634,1.268,1.124,15,0.0,0,1,1.0
+AI Limiter,AI Limiter,items/min,0.317,0.634,1.268,1.139,15,0.0,0,1,1.0
 Adaptive Control Unit,Adaptive Control Unit,items/min,0.125,0.25,0.5,0.25,1,0.0,0,1,8.8
-Alclad Aluminum Sheet,Alclad Aluminum Sheet,items/min,4.976,9.952,19.904,25.702,30,30.0,0,1,3.5
-Alumina Solution,Alumina Solution,m3/min,52.898,105.795,211.591,154.272,120,120.0,34.272,1,25.4
-Aluminum Casing,Aluminum Casing,items/min,26.65,53.3,106.6,74.94,60,60.0,14.94,1,3.4
-Aluminum Ingot,Aluminum Ingot,items/min,52.898,105.795,211.591,154.272,120,120.0,34.272,2,27.1
-Aluminum Scrap,Aluminum Scrap,items/min,79.346,158.693,317.386,231.408,180,180.0,51.408,1,10.2
+Alclad Aluminum Sheet,Alclad Aluminum Sheet,items/min,4.976,9.952,19.904,25.882,30,30.0,0,1,3.5
+Alumina Solution,Alumina Solution,m3/min,52.898,105.795,211.591,155.793,120,120.0,35.793,1,25.4
+Aluminum Casing,Aluminum Casing,items/min,26.65,53.3,106.6,75.834,60,60.0,15.834,1,3.4
+Aluminum Ingot,Aluminum Ingot,items/min,52.898,105.795,211.591,155.793,120,120.0,35.793,2,27.1
+Aluminum Scrap,Aluminum Scrap,items/min,79.346,158.693,317.386,233.69,180,180.0,53.69,1,10.2
 Assembly Director System,Assembly Director System,items/min,0.062,0.125,0.25,0.125,0.5,0.0,0,1,1.4
 Automated Wiring,Automated Wiring,items/min,0.625,1.25,2.5,1.25,7.5,1.244,0,1,6.0
 Ballistic Warp Drive,Ballistic Warp Drive,items/min,0.05,0.1,0.2,0.1,0,0,0.1,1,71.5
-Bauxite,Extraction,items/min,52.9,105.8,211.59,154.27,120.0,120.0,34.27,,
+Bauxite,Extraction,items/min,52.9,105.8,211.59,155.79,120.0,120.0,35.79,,
 Biochemical Sculptor,Biochemical Sculptor,items/min,0.25,0.5,1.0,0.5,0,0,0.5,1,240.0
-Cable,Cable,items/min,34.389,68.778,137.556,100.028,279.996,98.786,0,3,8.4
-Caterium Ingot,Caterium Ingot,items/min,5.518,11.037,22.074,21.379,45,0.0,0,1,2.7
-Caterium Ore,Extraction,items/min,16.56,33.11,66.22,64.14,120.0,0.0,0,,
-Circuit Board,Circuit Board,items/min,6.629,13.257,26.514,21.992,35.0,11.234,0,2,25.5
-Coal,Extraction,items/min,160.56,321.13,642.25,379.7,942.0,589.554,0,,
-Computer,Computer,items/min,1.406,2.812,5.624,4.812,6.0,2.179,0,2,51.4
-Concrete,Concrete,items/min,18.5,37.0,74.0,40.795,115.0,79.868,0,3,9.3
-Cooling System,Cooling System,items/min,0.35,0.7,1.4,2.23,3.3,3.3,0,1,4.4
-Copper Ingot,Copper Ingot,items/min,406.416,812.831,1625.663,918.433,750,477.47,168.433,28,107.2
-Copper Ore,Extraction,items/min,406.42,812.83,1625.66,918.43,840.0,477.567,78.43,,
+Cable,Cable,items/min,34.389,68.778,137.556,100.628,279.996,98.786,0,3,8.4
+Caterium Ingot,Caterium Ingot,items/min,5.518,11.037,22.074,21.691,45,0.0,0,1,2.7
+Caterium Ore,Extraction,items/min,16.56,33.11,66.22,65.07,120.0,0.0,0,,
+Circuit Board,Circuit Board,items/min,6.629,13.257,26.514,22.17,35.0,11.234,0,2,25.5
+Coal,Extraction,items/min,160.56,321.13,642.25,381.86,942.0,589.554,0,,
+Computer,Computer,items/min,1.406,2.812,5.624,4.851,6.0,2.179,0,2,51.4
+Concrete,Concrete,items/min,18.5,37.0,74.0,41.155,115.0,79.868,0,3,9.3
+Cooling System,Cooling System,items/min,0.35,0.7,1.4,2.248,3.3,3.3,0,1,4.4
+Copper Ingot,Copper Ingot,items/min,406.416,812.831,1625.663,920.317,750,477.47,170.317,28,107.2
+Copper Ore,Extraction,items/min,406.42,812.83,1625.66,920.32,840.0,477.567,80.32,,
 Copper Powder,Copper Powder,items/min,55.0,110.0,220.0,110.0,50,42.416,60.0,3,8.0
-Copper Sheet,Copper Sheet,items/min,16.942,33.884,67.768,62.984,120,44.06,0,4,12.8
-Crude Oil,Extraction,m3/min,84.49,168.98,337.96,294.25,516.0,427.494,0,,
-Crystal Oscillator,Crystal Oscillator,items/min,0.489,0.978,1.956,1.536,1,0.535,0.536,1,53.4
+Copper Sheet,Copper Sheet,items/min,16.942,33.884,67.768,63.524,120,44.06,0,4,12.8
+Crude Oil,Extraction,m3/min,84.49,168.98,337.96,296.79,516.0,427.494,0,,
+Crystal Oscillator,Crystal Oscillator,items/min,0.489,0.978,1.956,1.54,1,0.535,0.54,1,53.4
 Dark Matter Crystal,Dark Matter Crystal,items/min,3.484,6.968,13.936,7.268,0,0,7.268,1,217.8
 Dark Matter Residue,Dark Matter Residue,m3/min,10.12,20.24,40.48,20.49,0,0,20.49,1,48.4
 Diamonds,Diamonds,items/min,4.124,8.248,16.496,8.748,0,0,8.748,1,136.1
 Electromagnetic Control Rod,Electromagnetic Control Rod,items/min,0.064,0.128,0.256,0.128,0.5,0.0,0,1,0.2
-Encased Industrial Beam,Encased Industrial Beam,items/min,2.25,4.5,9.0,5.108,18,10.026,0,1,10.3
+Encased Industrial Beam,Encased Industrial Beam,items/min,2.25,4.5,9.0,5.167,18,10.026,0,1,10.3
 Excited Photonic Matter,Excited Photonic Matter,m3/min,7.3,14.6,29.2,15.85,0,0,15.85,1,12.6
 Ficsite Ingot,Ficsite Ingot (Aluminum),items/min,1.987,3.973,7.947,4.04,0,0,4.04,1,27.6
 Ficsite Trigon,Ficsite Trigon,items/min,5.96,11.92,23.84,12.12,0,0,12.12,1,1.2
-Fused Modular Frame,Fused Modular Frame,items/min,0.325,0.65,1.3,0.758,0.15,0.15,0.608,1,24.8
-Heat Sink,Heat Sink,items/min,0.7,1.4,2.8,4.46,6,6.0,0,1,1.6
-Heavy Modular Frame,Heavy Modular Frame,items/min,0.45,0.9,1.8,1.013,2,0.492,0,1,19.1
-High-Speed Connector,High-Speed Connector,items/min,0.379,0.759,1.518,1.494,3.75,0.0,0,1,6.7
-Iron Ingot,Iron Ingot,items/min,103.778,207.555,415.11,267.422,384.0,310.748,0,7,27.6
-Iron Ore,Extraction,items/min,155.41,310.82,621.65,395.03,840.0,557.352,0,,
-Iron Plate,Iron Plate,items/min,32.305,64.61,129.22,78.47,108,100.698,0,4,12.1
-Iron Rod,Iron Rod,items/min,55.32,110.64,221.28,149.718,236.999,158.948,0,8,28.7
-Limestone,Extraction,items/min,55.5,111.0,222.0,122.38,240.0,240.0,0,,
+Fused Modular Frame,Fused Modular Frame,items/min,0.325,0.65,1.3,0.772,0.15,0.15,0.622,1,24.8
+Heat Sink,Heat Sink,items/min,0.7,1.4,2.8,4.496,6,6.0,0,1,1.6
+Heavy Modular Frame,Heavy Modular Frame,items/min,0.45,0.9,1.8,1.027,2,0.492,0,1,19.1
+High-Speed Connector,High-Speed Connector,items/min,0.379,0.759,1.518,1.516,3.75,0.0,0,1,6.7
+Iron Ingot,Iron Ingot,items/min,103.778,207.555,415.11,269.852,384.0,310.748,0,7,27.6
+Iron Ore,Extraction,items/min,155.41,310.82,621.65,398.86,840.0,557.352,0,,
+Iron Plate,Iron Plate,items/min,32.305,64.61,129.22,79.077,108,100.698,0,4,12.1
+Iron Rod,Iron Rod,items/min,55.32,110.64,221.28,151.236,236.999,158.948,0,8,28.7
+Limestone,Extraction,items/min,55.5,111.0,222.0,123.46,240.0,240.0,0,,
 Magnetic Field Generator,Magnetic Field Generator,items/min,0.064,0.128,0.256,0.128,0.5,0.0,0,1,1.0
 Modular Engine,Modular Engine,items/min,0.125,0.25,0.5,0.25,1.0,0.0,0,1,8.8
-Modular Frame,Modular Frame,items/min,2.33,4.66,9.32,5.268,10,6.854,0,3,32.2
-Motor,Motor,items/min,0.45,0.9,1.8,2.015,5,1.857,0,1,1.6
+Modular Frame,Modular Frame,items/min,2.33,4.66,9.32,5.328,10,6.854,0,3,32.2
+Motor,Motor,items/min,0.45,0.9,1.8,2.033,5,1.857,0,1,1.6
 Neural-Quantum Processor,Neural-Quantum Processor,items/min,0.064,0.128,0.256,0.128,0,0,0.128,1,30.9
-Nitrogen Gas,Extraction,m3/min,16.88,33.75,67.5,74.69,150.0,78.146,0,,
+Nitrogen Gas,Extraction,m3/min,16.88,33.75,67.5,75.51,150.0,78.146,0,,
 Nuclear Pasta,Nuclear Pasta,items/min,0.275,0.55,1.1,0.55,0.25,0.25,0.3,2,1361.1
-Petroleum Coke,Petroleum Coke,items/min,90.153,180.306,360.612,319.888,120,120.0,199.888,2,41.1
-Plastic,Plastic,items/min,52.552,105.104,210.208,179.079,260,203.416,0,6,151.1
+Petroleum Coke,Petroleum Coke,items/min,90.153,180.306,360.612,322.643,120,120.0,202.643,2,41.1
+Plastic,Plastic,items/min,52.552,105.104,210.208,180.627,260,203.416,0,6,151.1
 Pressure Conversion Cube,Pressure Conversion Cube,items/min,0.275,0.55,1.1,0.55,0.25,0.227,0.3,1,6.8
-Quartz Crystal,Quartz Crystal,items/min,8.802,17.604,35.208,27.639,18,7.289,9.639,1,2.9
-Quickwire,Quickwire,items/min,27.592,55.184,110.368,106.894,180,0.0,0,1,3.6
-Radio Control Unit,Radio Control Unit,items/min,0.65,1.3,2.6,2.315,2,0.995,0.315,1,23.2
-Raw Quartz,Extraction,items/min,41.12,82.24,164.48,123.2,240.0,60.474,0,,
+Quartz Crystal,Quartz Crystal,items/min,8.802,17.604,35.208,27.72,18,7.289,9.72,1,2.9
+Quickwire,Quickwire,items/min,27.592,55.184,110.368,108.454,180,0.0,0,1,3.6
+Radio Control Unit,Radio Control Unit,items/min,0.65,1.3,2.6,2.324,2,0.995,0.324,1,23.2
+Raw Quartz,Extraction,items/min,41.12,82.24,164.48,124.1,240.0,60.474,0,,
 Reanimated SAM,Reanimated SAM,items/min,9.033,18.067,36.133,22.525,0,0,22.525,1,2.0
-Reinforced Iron Plate,Reinforced Iron Plate,items/min,4.968,9.935,19.87,12.245,29,14.45,0,2,29.7
-Rotor,Rotor,items/min,1.15,2.3,4.6,4.53,12,3.755,0,1,7.2
-Rubber,Rubber,items/min,3.775,7.55,15.1,17.09,20,20.0,0,1,8.3
+Reinforced Iron Plate,Reinforced Iron Plate,items/min,4.968,9.935,19.87,12.346,29,14.45,0,2,29.7
+Rotor,Rotor,items/min,1.15,2.3,4.6,4.566,12,3.755,0,1,7.2
+Rubber,Rubber,items/min,3.775,7.55,15.1,17.234,20,20.0,0,1,8.3
 SAM,Extraction,items/min,36.13,72.27,144.53,90.1,0,0,90.1,,
 SAM Fluctuator,SAM Fluctuator,items/min,0,0,0,0.7,0,0,0.7,,
-Screws,Screws,items/min,142.36,284.72,569.44,381.69,512,397.838,0,8,27.4
-Silica,Silica,items/min,44.081,88.163,176.326,128.56,100.001,99.939,28.559,3,8.7
+Screws,Screws,items/min,142.36,284.72,569.44,385.605,512,397.838,0,8,27.4
+Silica,Silica,items/min,44.081,88.163,176.326,129.827,100.001,99.939,29.826,3,8.7
 Singularity Cell,Singularity Cell,items/min,0.25,0.5,1.0,0.5,0,0,0.5,1,0.0
 Smart Plating,Smart Plating,items/min,0.25,0.5,1.0,0.5,4,0.0,0,1,2.4
-Stator,Stator,items/min,1.621,3.242,6.484,5.472,15,4.985,0,1,8.5
-Steel Beam,Steel Beam,items/min,7.71,15.42,30.84,17.323,90,41.312,0,2,3.3
-Steel Ingot,Steel Ingot,items/min,51.634,103.269,206.538,127.604,405,241.669,0,3,33.7
-Steel Pipe,Steel Pipe,items/min,13.863,27.726,55.452,38.876,100,49.432,0,2,4.9
-Supercomputer,Supercomputer,items/min,0.126,0.253,0.506,0.498,1.875,0.0,0,1,3.9
+Stator,Stator,items/min,1.621,3.242,6.484,5.508,15,4.985,0,1,8.5
+Steel Beam,Steel Beam,items/min,7.71,15.42,30.84,17.502,90,41.312,0,2,3.3
+Steel Ingot,Steel Ingot,items/min,51.634,103.269,206.538,129.003,405,241.669,0,3,33.7
+Steel Pipe,Steel Pipe,items/min,13.863,27.726,55.452,39.329,100,49.432,0,2,4.9
+Supercomputer,Supercomputer,items/min,0.126,0.253,0.506,0.506,1.875,0.0,0,1,3.9
 Superposition Oscillator,Superposition Oscillator,items/min,0.164,0.328,0.656,0.378,0,0,0.378,1,54.6
 Thermal Propulsion Rocket,Thermal Propulsion Rocket,items/min,0.05,0.1,0.2,0.1,0.6,0.51,0,1,2.6
 Time Crystal,Time Crystal,items/min,0.32,0.64,1.28,0.74,0,0,0.74,1,20.8
-Turbo Motor,Turbo Motor,items/min,0.05,0.1,0.2,0.37,0.6,0.441,0,1,1.1
+Turbo Motor,Turbo Motor,items/min,0.05,0.1,0.2,0.374,0.6,0.441,0,1,1.1
 Versatile Framework,Versatile Framework,items/min,0.16,0.32,0.64,0.32,10,0.0,0,1,0.4
-Water,Extraction,m3/min,55.9,111.8,223.59,167.92,1332.0,1186.005,0,,
-Wire,Wire,items/min,81.746,163.492,326.984,247.796,510,238.433,0,6,21.1
+Water,Extraction,m3/min,55.9,111.8,223.59,169.53,1332.0,1186.005,0,,
+Wire,Wire,items/min,81.746,163.492,326.984,249.284,510,238.433,0,6,21.1

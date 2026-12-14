@@ -23,8 +23,8 @@ DATA = (
 YARD = {"TrainStation": 1, "TrainDockingStation": 2, "StorageContainerMk2": 4}
 BLOCKS = {
     "Two rail yards": {k: n * 2 for k, n in YARD.items()},
-    "SAM and fluctuators": {"MinerMk2": 1, "ConstructorMk1": 2, "ManufacturerMk1": 1},
-    "Powder extension": {"MinerMk2": 2, "SmelterMk1": 16, "ConstructorMk1": 2},
+    "SAM and fluctuators": {"MinerMk3": 1, "ConstructorMk1": 2, "ManufacturerMk1": 1},
+    "Powder extension": {"MinerMk3": 2, "SmelterMk1": 16, "ConstructorMk1": 2},
     "Matter and final assembly": {
         "HadronCollider": 3,
         "Converter": 4,
