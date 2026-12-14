@@ -261,6 +261,21 @@ previous.onclick=()=>showSlide(viewing.index-1);
 next.onclick=()=>showSlide(viewing.index+1);
 closePhoto.onclick=()=>photo.close();
 photo.onclick=e=>{if(e.target===photo)photo.close()};
+// A fling can swallow the next synthesized mouse click on mobile browsers.
+// Commit a single stationary tap on release and cancel its synthetic click.
+for(const control of [closePhoto,previous,next]){
+ let down;
+ control.addEventListener('touchstart',e=>{down=e.touches.length===1?e.touches[0]:null},{passive:true});
+ control.addEventListener('touchcancel',()=>{down=null});
+ control.addEventListener('touchend',e=>{
+  const t=e.changedTouches[0],first=down;
+  down=null;
+  if(!first||first.identifier!==t.identifier||!e.cancelable)return;
+  e.preventDefault();
+  if(Math.hypot(t.clientX-first.clientX,t.clientY-first.clientY)<12&&
+     control.contains(document.elementFromPoint(t.clientX,t.clientY)))control.click();
+ },{passive:false});
+}
 photo.onclose=()=>{viewing=startTouch=null;large.removeAttribute('src')};
 photo.onkeydown=e=>{
  if(e.altKey||e.ctrlKey||e.metaKey)return;

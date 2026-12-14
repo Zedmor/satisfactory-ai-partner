@@ -198,6 +198,30 @@ def check(url):
             p.wait_for_timeout(200)
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), view
         p.screenshot(path=STATE / "mobile.jpg")
+        phone = browser.new_page(
+            viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True
+        )
+        phone.goto(origin + "/#saves/handoff", timeout=45000)
+        phone.locator("#chapter-handoff .picture").tap()
+        gallery = phone.locator("#photo")
+        touch = phone.context.new_cdp_session(phone)
+        for event, x in [
+            ("touchStart", 320),
+            ("touchMove", 250),
+            ("touchMove", 200),
+            ("touchMove", 114),
+            ("touchEnd", 0),
+        ]:
+            touch.send(
+                "Input.dispatchTouchEvent",
+                {"type": event, "touchPoints": [{"x": x, "y": 350}] if x else []},
+            )
+        assert gallery.locator("small").text_content().startswith("2 / ")
+        gallery.locator(".slide-next").tap()
+        assert gallery.locator("small").text_content().startswith("3 / ")
+        gallery.get_by_label("Close image").tap()
+        gallery.wait_for(state="hidden")
+        phone.close()
         p.set_viewport_size({"width": 1280, "height": 800})
         p.goto(origin + "/map.html?plan=c8-accelerator&ppkg=F-C8")
         try:
