@@ -308,6 +308,28 @@ Before each piece:
 - route it on the terrain (`rail.route: "all"`);
 - check its box with `find-site.py` at the real size of what goes in it.
 
+## Deciding when to build another line or warehouse
+
+Use the [Phase 5 planning schedule](factory-plans/phase-5/README.md) and refresh the supply-chain
+report before reserving a plot. The following thresholds are design choices for the current campaign.
+
+1. Measure three loaded round trips, including platform stops and queues. Divide accepted units by elapsed
+   minutes at the receiver. Use the slowest observed cycle for sizing. A service carrying 1,200 parts in
+   ten minutes supports 120/min before allowances. Schedule at most 96/min on that service until retested.
+2. If demand exceeds 80% of reliable service, check the feeders, platform belt pauses and unloading space.
+   Add matching wagons and platforms first when loading space is the limit. Add trains only when signalling
+   and junction occupancy allow. Build a passing section, second track or direct branch if conflicts still
+   consume the spare time. Protect through trains from queues at terminals.
+3. Give each new district a receiving yard before its plant. Reserve room for four platforms, two tracks
+   and a second bank of buffers. Separate loading and unloading. Verify a return cargo and avoid mixing
+   dissimilar bulk items in one wagon. Check the route against the latest save and walk the approaches.
+4. Add a satellite warehouse when a remote build would need repeated personal trips, a missed train would
+   empty a critical buffer, or HM-1 cannot stage the next two work packages together. Size it for those kits
+   plus 30–60 minutes of local draw. Record assigned bays, replenishment targets and receipts in the WCS.
+   Send usable surplus back to Hamburg. Only final overflow goes to the central Sink.
+5. Accept the change only with verified loading and unloading, stable receiving stock under demand, and no
+   regression on the previous service. Record surveyed track length, utility and signal costs separately.
+
 ## What is approximate
 
 - **The terrain** is interpolated, and the routes are on 24 m cells. Lengths are ±20 %. Box floors and ground ranges are

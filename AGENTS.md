@@ -20,6 +20,20 @@ The current plan for the "test" session (keep v0, projects P0, F1X, L1, L2, P1â€
 [docs/14-buildout-plan.md](docs/14-buildout-plan.md); what to do and build next (P0, the backbone, P1) is [docs/15-build-list.md](docs/15-build-list.md).
 
 ## Planning live factory work
+Continue through Phase 5 after the verified Phase 4 launch. Start the
+[Phase 5 demand and construction review](docs/factory-plans/phase-5/README.md) before Phase 4 closes.
+Protect all outstanding launch lots. Recheck recipes, clock limits and the new elevator order in the live world
+before committing Tier 9 work. Keep research, machine construction, building materials and recurring production
+in separate reservations. Scale construction supplies in advance when the next two packages exceed free stock.
+
+Expand the railway and add regional warehouses whenever measured throughput, delivery time or construction
+stock calls for them. Reserve expansion space and return freight, size each platform from measured round trips,
+and prove both ends of each delivery under load. Update the CAD, BOM, blueprints, map and job records together.
+Use [regional network planning](docs/23-regional-network.md) for the site and service decisions.
+
+Publish the public showcase on significant completed work, approved milestones and reviewed site changes only.
+Routine telemetry, private save captures and the passage of time do not justify a release.
+
 Start with [Factory supply chain](http://localhost:3030/d/partner-chain/factory-supply-chain) and the current
 Space Elevator counts. `scripts/factory-flow` reads the same Grafana query. Pass a site or product
 (e.g. `scripts/factory-flow E1`) to see its suppliers and consumers, or use `--json` for trends and recipe rates.

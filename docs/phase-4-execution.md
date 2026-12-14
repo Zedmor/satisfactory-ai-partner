@@ -8,6 +8,9 @@ Updated December 13, 2026 for the single-player test world. Use [Factory supply 
 2. Keep T1 and T2 supplied from N3. The first rocket deliveries are confirmed. Watch Cooling Systems and Rubber at both docks, then radio units and Fused Modular Frames. Preserve separate grids and avoid the P1 and N2 exposure areas.
 3. Maintain C6 at 50 powder/min with the W1 supplement and C7 at 0.25 cubes/min. Run C8 at 50% while the powder and power reserves hold. Return C8 to 40% and C6 to 80% for local supply alone. Protect grid reserve as other loads come online. Inspect access and clear foliage before opening pedestrian routes.
 4. Launch only after the game confirms all four targets and verify the next phase.
+5. Preserve the pre-launch and post-launch worlds. Continue with the
+   [Phase 5 capacity, freight and research schedule](factory-plans/phase-5/README.md).
+   Start the procurement review during the final deliveries. Keep the two campaigns' stock separate.
 
 ## Earlier shift plan and design assumptions
 
