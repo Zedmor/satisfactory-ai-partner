@@ -10,6 +10,49 @@ from playwright.sync_api import sync_playwright
 from cloud import STATE
 
 
+def check_timeline(p, checkpoints):
+    rows = checkpoints[::-1]
+    p.locator('.hero a[href="#timeline"]').click()
+    rail = p.get_by_label("Browse saved worlds")
+    jump = p.get_by_label("Jump to milestone")
+    assert rail.input_value() == "0"
+    assert p.get_by_label("Previous milestone", exact=True).is_disabled()
+    for i, save in enumerate(rows):
+        jump.select_option(str(i))
+        assert p.url.endswith("#timeline/" + save["id"])
+        assert rail.input_value() == str(i)
+        assert p.locator(".replay-story h2").inner_text() == save["title"]
+        assert (
+            p.locator(".replay-photo .picture").get_attribute("data-image")
+            == save["cover"]
+        )
+        assert p.locator(".replay-rates b").all_text_contents() == [
+            f"{rate:,}" for _, rate in save["output"]
+        ]
+        link = p.locator(".replay-story .primary")
+        assert link.get_attribute("href") == "#saves/" + save["id"]
+    assert p.get_by_label("Next milestone", exact=True).is_disabled()
+    rail.press("Home")
+    assert p.url.endswith("#timeline/" + rows[0]["id"])
+    if len(rows) > 1:
+        rail.press("ArrowRight")
+        assert jump.input_value() == "1"
+        p.get_by_label("Previous milestone", exact=True).click()
+        assert jump.input_value() == "0"
+        p.get_by_label("Next milestone", exact=True).click()
+        assert jump.input_value() == "1"
+    p.reload()
+    assert rail.input_value() == str(min(1, len(rows) - 1))
+    rail.press("End")
+    p.locator(".replay-photo .picture").click()
+    assert p.locator("#photo[open] img").get_attribute("src") == rows[-1]["cover"]
+    p.keyboard.press("Escape")
+    p.locator(".replay-story .primary").click()
+    p.wait_for_selector(".checkpoint")
+    assert p.url.endswith("#saves/" + rows[-1]["id"])
+    print("Verified timeline", len(rows), flush=True)
+
+
 def check(url):
     origin = url.rstrip("/")
     errors = []
@@ -160,6 +203,8 @@ def check(url):
                     "attachment;"
                 )
         print("Verified save downloads", len(checkpoints), flush=True)
+        p.locator('nav a[href="#news"]').click()
+        check_timeline(p, checkpoints)
         p.locator('nav a[href="#how"]').click()
         p.wait_for_selector(".chapter")
         assert p.locator(".chapter").count() == 5
@@ -270,6 +315,10 @@ def check(url):
         assert gallery.locator("small").text_content().startswith("3 / ")
         gallery.get_by_label("Close image").tap()
         gallery.wait_for(state="hidden")
+        phone.locator('#chapter-handoff a[href="#timeline/handoff"]').tap()
+        phone.get_by_label("Next milestone", exact=True).tap()
+        assert phone.get_by_label("Browse saved worlds").input_value() == "1"
+        assert phone.evaluate("document.documentElement.scrollWidth<=innerWidth")
         phone.close()
         p.set_viewport_size({"width": 1280, "height": 800})
         p.goto(origin + "/map.html?plan=c8-accelerator&ppkg=F-C8")

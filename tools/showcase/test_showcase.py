@@ -250,7 +250,7 @@ class Publication(unittest.TestCase):
     def test_all_page_dependencies_are_pinned(self):
         files = {}
         html = snapshot.page_assets(files)
-        self.assertEqual(len(files), 6)
+        self.assertEqual(len(files), 8)
         for key, body in files.items():
             self.assertIn("ui-" + snapshot.digest(body)[:24] + "-", key)
             self.assertIn(f'"{key}"'.encode(), html)

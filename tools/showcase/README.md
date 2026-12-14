@@ -2,6 +2,16 @@
 
 This optional publisher runs on the game PC. Visitors can read the build feed, search the Foreman work orders, inspect the supply chain, browse warehouse coverage and explore the saved world in Three.js without connecting to the PC. The public operations pages use selected Grafana queries, with charts rendered in the browser.
 
+## Explore the build
+
+Select **Explore the timeline** on the home page or open `#timeline/handoff`. Each bar represents one reviewed save in chronological order. Its height shows the number of production machines. Drag across the bars, focus the chart and use the arrow keys, or select a milestone by name. The address follows the selected save, so you can share a specific step such as `#timeline/aluminum`.
+
+The numbers beside the machine and container counts show changes since the preceding save. The four hourly rates are estimates for selected products at that checkpoint. The product selection can change from one milestone to the next. Photo captions identify which world was photographed. **Save & mod list** opens that exact entry in the download archive.
+
+The timeline uses the same reviewed records and galleries as the archive. A new approved save appears in both on the next successful publish.
+
+## Build feed
+
 Follow **Build feed → RSS** or subscribe to `/feed.xml` in a news reader. The hourly edition combines reviewed Discord reports and finished work orders. It shows the location, an illustration and a link to the job, and a 3D link. Work without a dedicated plan opens a saved factory view, such as the Circuit 8 coal generators or the south generator deck. A report within one hour of the same job's completion replaces that completion in the combined view. Both source tabs keep their own entries. The site names, plan aliases and covers in `sites.json` apply to both formats. The offline preview uses example.org for absolute feed links. Publishing uses the verified CloudFront domain by default. To use an existing HTTPS alias, set `public_host` to the exact hostname in the private `origin.json` after configuring the certificate, CloudFront alias and DNS. Keep `domain` as the original distribution hostname to preserve RSS identifiers. The publisher checks that the alias belongs to the distribution before uploading.
 
 A report can have its own drawings. In `illustrations.json`, map the local report key to a list of triples containing the site key, the approved image filename without extension and a short public caption. Use `o2b` for the east polymer works within the oil collection. Each site gets its own map link and feed filter. The browser and RSS link to the individual report within its work order. Reports without an entry use the job cover. A missing image stops the export before publication.

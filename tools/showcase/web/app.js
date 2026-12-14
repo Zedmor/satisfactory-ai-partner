@@ -239,13 +239,18 @@ function stock(){
 function route(){
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
  const [view,id,report]=location.hash.slice(1).split('/');
- const page=['queue','operations','stock','how','saves'].includes(view)?view:'news';
+ const page=['queue','operations','stock','how','saves','timeline'].includes(view)?view:'news';
  document.querySelectorAll('nav a').forEach(a=>{
-  const current=a.hash==='#'+page;
+  const current=a.hash==='#'+(page==='timeline'?'saves':page);
   a.classList.toggle('selected',current);
   if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
- if(page==='queue')queue(id);else if(page==='operations')operations(id);else if(page==='stock')stock();else if(page==='how')how();else if(page==='saves')archive();else news(id);
+ if(page==='timeline'&&checkpoints.length){
+  timeline(id);
+  window.scrollTo(0,0);
+  return;
+ }
+ if(page==='queue')queue(id);else if(page==='operations')operations(id);else if(page==='stock')stock();else if(page==='how')how();else if(page==='saves'||page==='timeline')archive();else news(id);
  const chapter=page==='saves'&&checkpoints.find(s=>s.id===id);
  const title=chapter?.title||(page==='operations'&&id&&$('#op-feature h2')?.textContent?
   $('#op-feature h2').textContent+' · Operations':$('#content h1')?.textContent)||'The AI Foreman';

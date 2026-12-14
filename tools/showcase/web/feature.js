@@ -9,8 +9,8 @@ function hero(){
  return `<section class="hero" style="--hero:url(${D.media.oil['Oil-field']})"><div class="wrap">
  <div class="eyebrow">Satisfactory &nbsp; / &nbsp; An experiment in autonomous play</div>
  <h1>The AI Foreman</h1>
- <p>A player handed over a working factory and asked an AI agent to finish Phase 4 of the Space Elevator. Follow the agent from its first survey to the parts delivered in game.</p>
- <div class="actions"><a class="primary" href="#how">How it’s done →</a><a href="map.html?view=base">Explore in 3D ↗</a><a href="#how/run">Run it yourself</a></div>
+ <p>A player handed over a working Satisfactory factory. To finish Phase 4, the AI agent has to design buildings, route materials and keep the power on. Follow the work from the first survey to the Space Elevator.</p>
+ <div class="actions">${checkpoints.length?'<a class="primary" href="#timeline">Explore the timeline →</a>':''}<a href="#how">How it’s done</a><a href="#how/run">Run it yourself</a></div>
  <a class="pin" href="map.html?plan=o2">+ &nbsp; O2 &nbsp; / &nbsp; North oil field ↗</a></div></section>`;
 }
 function intro(){
@@ -18,7 +18,7 @@ function intro(){
  return `<section class="wrap transition"><div><div class="eyebrow">The handover</div>
  <h2>${a&&b?`From ${a.machines} to ${b.machines} production machines`:'Inside the experiment'}</h2>
  <p>${a&&b?`The first save had ${a.bins} containers. The latest archived world has ${b.bins}. `:''}The original factory kept running while the player and agent added a warehouse, a rail link and new production halls. The elevator has accepted ${summary()} of ${D.elevator.length} full orders.</p>
- <div class="trail">${a?`<a href="#saves/${a.id}">Open the first save →</a>`:''}<a href="#operations">Trace the deliveries →</a><a href="#stock">Tour the warehouse →</a></div></div>
+ <div class="trail">${a?`<a href="#saves/${a.id}">Open the first save →</a>`:''}<a href="map.html?view=base">Explore in 3D ↗</a><a href="#stock">Tour the warehouse →</a></div></div>
  <figure class="compare"><div><img src="${preview(D.media.history.before)}" alt="Original plant before expansion"><img src="${preview(D.media.history.after)}" alt="The same district with Hamburg and new production halls"><i></i>
  <span>Dec 13</span><span>Dec 8</span><input type="range" min="0" max="100" value="72" aria-label="Reveal the December 13 factory over the December 8 factory"></div><figcaption>In game · same camera, two worlds <button class="expand" type="button">Enlarge comparison ↗</button></figcaption></figure></section>`;
 }
@@ -71,7 +71,7 @@ function archive(){
  <p>We photographed a separate copy of the December 8 world without the old Smart! mod. Save times below use your time zone. A single save can include several jobs.</p>
  <details class="box" open><summary>How to load a save</summary><p>Close Satisfactory and back up your saves. Copy the downloaded .sav into your account folder under <code>%LOCALAPPDATA%&#92;FactoryGame&#92;Saved&#92;SaveGames</code>. Match the listed mods with Satisfactory Mod Manager. In the game choose Load and look for the Factory session with the checkpoint name.</p>
  <p>These are identity-scrubbed copies. The game may warn about a modified save or spawn a new Pioneer. We checked the files with the save parser. We haven’t play-tested each copy. Mods and agent software are separate downloads.</p></details>
- <div class="trail"><a href="#saves/${rows[0]?.id}">First world ↓</a><a href="#saves/${rows.at(-1)?.id}">Latest checkpoint ↓</a><a href="#how/run">Run the tools →</a></div>
+ <div class="trail">${rows.length?'<a href="#timeline">Explore the timeline →</a>':''}<a href="#saves/${rows[0]?.id}">First world ↓</a><a href="#saves/${rows.at(-1)?.id}">Latest checkpoint ↓</a><a href="#how/run">Run the tools →</a></div>
  ${rows.map((s,i)=>`<section class="checkpoint" id="chapter-${s.id}"><div>${s.panels?.length?'<div class="carousel"></div>':field(s.cover,`${s.title} · ${s.photo}`)}
  <div class="actions"><a class="primary" download href="saves/${s.id}-${s.sha.slice(0,12)}.sav">Download .sav ↓ &nbsp; ${(s.size/1048576).toFixed(1)} MiB</a></div></div>
  <div class="checkpoint-body"><div class="checkpoint-intro"><div class="eyebrow">${String(i+1).padStart(2,'0')} &nbsp; / &nbsp; ${stamp(s)}</div>
@@ -82,7 +82,7 @@ function archive(){
  <details><summary>How we estimate output</summary><p>For each item we add up the machines’ recipe rates at their saved clock speeds, adjusted for how much time each machine spent producing in its most recent measurement. The hourly projection includes items used inside the factory. It can differ from actual deliveries.</p></details></section>
  <p class="mods">Mods recorded in this save &nbsp; ${s.mods.map(esc).join(' · ')}</p>
  <details><summary>Verify SHA-256</summary><code>${s.sha}</code></details>
- <div class="trail">${s.job?`<a href="#queue/${s.job}">Related work order →</a>`:''}${i?`<a href="#saves/${rows[i-1].id}">Previous milestone ↑</a>`:''}${i+1<rows.length?`<a href="#saves/${rows[i+1].id}">Next milestone ↓</a>`:'<a href="#operations">Current production →</a>'}</div></div></section>`).join('')}</div>`;
+ <div class="trail"><a href="#timeline/${s.id}">See on timeline →</a>${s.job?`<a href="#queue/${s.job}">Related work order →</a>`:''}${i?`<a href="#saves/${rows[i-1].id}">Previous milestone ↑</a>`:''}${i+1<rows.length?`<a href="#saves/${rows[i+1].id}">Next milestone ↓</a>`:'<a href="#operations">Current production →</a>'}</div></div></section>`).join('')}</div>`;
  for(const s of rows){
   const el=$('#chapter-'+s.id+' .carousel');
   if(el)carousel(el,{id:s.id,title:s.title,j:s,source:'Saves'});

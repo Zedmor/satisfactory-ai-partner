@@ -396,6 +396,8 @@ def page_assets(files):
         "feature.css",
         "operations.js",
         "operations.css",
+        "timeline.js",
+        "timeline.css",
     ):
         body = (HERE / "web" / name).read_bytes()
         key = "ui-" + digest(body)[:24] + "-" + name
