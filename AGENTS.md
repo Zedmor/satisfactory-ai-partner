@@ -32,6 +32,10 @@ and prove both ends of each delivery under load. Update the CAD, BOM, blueprints
 Use [regional network planning](docs/23-regional-network.md) for the site and service decisions.
 
 Publish the public showcase on significant completed work, approved milestones and reviewed site changes only.
+Every Phase 5 project must have a reviewed public title and site in `tools/showcase/jobs.json` when planned.
+The [showcase publisher](tools/showcase/README.md) posts completed orders, Tier 9 unlocks and delivery milestones.
+For each milestone, check the captured save, scrub it and review the in-game illustration and CAD before adding
+the download. Verify the public feed and timeline. Keep raw saves and free-form notes private.
 Routine telemetry, private save captures and the passage of time do not justify a release.
 
 Start with [Factory supply chain](http://localhost:3030/d/partner-chain/factory-supply-chain) and the current

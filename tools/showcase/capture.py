@@ -7,6 +7,7 @@ import re
 import time
 from pathlib import Path
 
+from milestones import TARGETS, observe
 from snapshot import STATE, approved_reports, digest, local
 
 
@@ -25,24 +26,42 @@ def write(path, data):
 
 
 def order_marks(orders, baseline):
-    # Nuclear Pasta recurs with a larger target. Its previous baseline and
-    # quarter receipts belong only to Phase 4.
+    # First deliveries and quarters restart with each new order set.
+    if {r["item"] for r in orders} == set(TARGETS):
+        yield from observe(orders, [])
+        return
     for i, order in enumerate(orders):
-        goal = order["goal"]
-        item = order["item"]
-        phase5 = (item, goal) in {
-            ("Nuclear Pasta", 1000),
-            ("Biochemical Sculptor", 1000),
-            ("AI Expansion Server", 256),
-            ("Ballistic Warp Drive", 200),
-        }
-        if goal <= 0 or (not phase5 and item not in baseline):
+        item, goal = order["item"], order["goal"]
+        if (
+            item not in baseline
+            or goal <= 0
+            or (item == "Nuclear Pasta" and goal != 100)
+        ):
             continue
-        start = 0 if phase5 else baseline[item]
-        key = f"phase5-{item.lower().replace(' ', '-')}" if phase5 else f"order-{i}"
         for mark in (25, 50, 75, 100):
-            if 100 * order["delivered"] >= mark * goal and start < mark:
-                yield f"{key}-{mark}"
+            if 100 * order["delivered"] >= mark * goal and baseline[item] < mark:
+                yield f"order-{i}-{mark}"
+
+
+def capture_progress(status, cfg, now, events):
+    if (
+        status["paused"]
+        or abs(status["at"] - now) >= 180
+        or status["at"] < cfg["since"]
+    ):
+        return
+    orders = status["elevator"]
+    for key in order_marks(orders, cfg["baseline"]):
+        events.setdefault(key, status["at"])
+    if {r["item"] for r in orders} != set(TARGETS):
+        return
+    try:
+        session = json.loads(local("8080/getSessionInfo"))
+        if session["SessionName"] == cfg["session"] and not session["IsPaused"]:
+            for key in observe(orders, json.loads(local("8080/getSchematics"))):
+                events.setdefault(key, now)
+    except (OSError, ValueError, KeyError):
+        print("Research endpoint unavailable. Retrying next capture.")
 
 
 def run():
@@ -82,9 +101,7 @@ def run():
                 [root / "scripts/factory-flow", "--json"], timeout=15
             )
         )
-        if status["at"] >= cfg["since"]:
-            for key in order_marks(status["elevator"], cfg["baseline"]):
-                events.setdefault(key, status["at"])
+        capture_progress(status, cfg, now, events)
     write(ledger, json.dumps(events).encode())
     times = []
     for path in Path(cfg["folder"]).iterdir():

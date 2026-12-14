@@ -23,6 +23,7 @@ from matplotlib.collections import LineCollection, PolyCollection
 HERE = Path(__file__).resolve().parent
 # East, south, width in metres. Extent covers the subject in the dated save.
 VIEWS = {
+    "research-lot": (901, 926, 242, "Tier 9 frame and cooling supply"),
     "handoff": (666, -815, 428, "Original production floor"),
     "survey": (954, -802, 540, "Eastward expansion survey"),
     "early": (759, -899, 256, "Original freight approaches"),

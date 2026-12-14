@@ -92,11 +92,19 @@ function review(file, key, dest, before) {
     meta.phase4PaidAt=pair.paidAt;
     parts.forEach((n,i)=>{paid[i]=pair.paid[n]});
   }else{
-    check(leaf(phase.mTargetGamePhase.value.pathName)==='GP_Project_Assembly_Phase_4','Supply the fully paid pre-launch save for a Phase 5 target');
+    const stage=leaf(phase.mTargetGamePhase.value.pathName);
+    const next=stage==='GP_Project_Assembly_Phase_5';
+    check(next||stage==='GP_Project_Assembly_Phase_4','Check current elevator order');
+    const limits=next?[1000,1000,256,200]:[500,500,250,100];
+    if(next){
+      check(leaf(phase.mCurrentGamePhase.value.pathName)==='GP_Project_Assembly_Phase_4','Check prior phase');
+      meta.phase=5;
+      parts.splice(0,parts.length,9,10,12,11);
+    }
     for(const row of phase.mTargetGamePhasePaidOffCosts?.values||[]){
       const i=parts.findIndex(n=>leaf(row.properties.ItemClass.value.pathName)==='Desc_SpaceElevatorPart_'+n+'_C');
       const value=row.properties.amount.value;
-      check(i>=0&&!seen.has(i)&&Number.isInteger(value)&&value>=0&&value<=[500,500,250,100][i],'Check elevator order');
+      check(i>=0&&!seen.has(i)&&Number.isInteger(value)&&value>=0&&value<=limits[i],'Check elevator order');
       seen.add(i);
       paid[i]=value;
     }

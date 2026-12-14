@@ -24,10 +24,11 @@ const media=a=>{
 const preview=path=>D.cards?.[path]||path;
 const image=(path,title)=>'<button class="picture" data-image="'+esc(path)+'" aria-label="Enlarge '+esc(title)+'"><img loading="lazy" decoding="async" src="'+esc(preview(path))+'" alt="'+esc(title)+'"></button>';
 function bar(current,total){return '<div class="progress"><i style="width:'+Math.min(100,100*current/Math.max(total,1))+'%"></i></div>'}
-const orderNames=['Assembly Director System','Magnetic Field Generator','Thermal Propulsion Rocket','Nuclear Pasta'];
-const orderKeys=['directors','magnets','rockets','pasta'];
+const phase5=D.phase===5;
+const orderNames=phase5?['Nuclear Pasta','Biochemical Sculptor','AI Expansion Server','Ballistic Warp Drive']:['Assembly Director System','Magnetic Field Generator','Thermal Propulsion Rocket','Nuclear Pasta'];
+const orderKeys=phase5?['pasta','sculptors','servers','drives']:['directors','magnets','rockets','pasta'];
 const recent=(D.deliveries||[]).map(([at,paid])=>({at,paid}));
-const previousHour=D.launch?null:recent.find(s=>Math.abs(D.at-s.at-3600)<=90);
+const previousHour=(D.launch&&!phase5)?null:recent.find(s=>Math.abs(D.at-s.at-3600)<=90);
 function goals(){
  return '<section class="wrap goals" aria-label="Space Elevator orders">'+D.elevator.map((r,i)=>{
   const filled=r.delivered>=r.goal,k=orderNames.indexOf(r.item);
@@ -61,7 +62,8 @@ function aside(){
  return '<aside><div class="box"><div class="eyebrow">Factory snapshot</div><h3>'+active+' <em>/ '+units+' units active</em></h3>'+bar(active,units)+'<div class="pair"><span>Production lines</span><b>'+D.lines.length+'</b></div><div class="pair"><span>Completed orders</span><b>'+done.length+'</b></div><a class="more" href="#operations">Explore operations →</a></div>'+grid()+'<div class="box"><div class="eyebrow">Engineering library</div><h3>'+D.plans.length+' <em>3D plans</em></h3><p>Compare the proposed layout with the saved factory. Select a site to inspect its equipment and materials.</p><a class="more" href="map.html?plan=p1">Visit Aluminum Works ↗</a><p>Save · '+esc(D.saved)+'</p></div></aside>';
 }
 const checkpoints=D.saves||[];
-const feed=[...checkpoints.map(s=>({...s,j:s,source:'Saves'})),...D.reports.map(r=>({...r,j:job(r.job),source:'Discord'})).filter(r=>r.j),...done.map(j=>({j,at:j.at,title:j.title,source:'Completed'}))].sort((a,b)=>b.at-a.at);
+const milestones=D.milestones||[];
+const feed=[...milestones.map(m=>({...m,j:job(m.job),source:'Milestone'})),...checkpoints.map(s=>({...s,j:s,source:'Saves'})),...D.reports.map(r=>({...r,j:job(r.job),source:'Discord'})).filter(r=>r.j),...done.map(j=>({j,at:j.at,title:j.title,source:'Completed'}))].sort((a,b)=>b.at-a.at);
 const locations=r=>[...new Set([r.j.area||'factory',...(r.panels||[]).map(p=>p.area)])];
 const reportArt=r=>!r.panels?'':'<div class="gallery plates">'+r.panels.map(p=>'<figure>'+image(p.src,p.caption)+'<figcaption>'+esc(p.caption)+'<br>'+place(p.area)+'</figcaption></figure>').join('')+'</div>';
 // Resolve only reviewed snapshot paths. Photo order is editorial, not filename order.
@@ -180,14 +182,21 @@ function carousel(el,r){
 function news(initial){
  const sites=[...new Set(feed.flatMap(locations))].sort((a,b)=>label(a).localeCompare(label(b)));
  $('#content').innerHTML=hero()+launchStatus()+goals()+intro()+
- '<div class="wrap split"><div><div class="row" id="updates"><div class="feed-title"><h2>Build feed</h2><a href="feed.xml" aria-label="Subscribe to the RSS feed">RSS ↗</a></div><div class="tabs"><button class="on">All</button><button>Discord</button><button>Completed</button><button>Saves</button></div></div><div class="tools feed-tools"><input type="search" placeholder="Search build updates" aria-label="Search build updates"><select aria-label="Build site"><option value="">All sites</option>'+sites.map(a=>'<option value="'+esc(a)+'">'+esc(label(a))+'</option>').join('')+'</select><span id="count" role="status"></span></div><div id="feed"></div><button id="more">Show more ↓</button></div>'+aside()+'</div>';
- let filter='All',limit=7;
+ '<div class="wrap split"><div><div class="row" id="updates"><div class="feed-title"><h2>Build feed</h2><a href="feed.xml" aria-label="Subscribe to the RSS feed">RSS ↗</a></div><div class="tabs"><button class="on">All</button><button>Discord</button><button>Completed</button><button>Milestones</button><button>Saves</button></div></div><div class="tools feed-tools"><input type="search" placeholder="Search build updates" aria-label="Search build updates"><select aria-label="Build site"><option value="">All sites</option>'+sites.map(a=>'<option value="'+esc(a)+'">'+esc(label(a))+'</option>').join('')+'</select><span id="count" role="status"></span></div><div id="feed"></div><button id="more">Show more ↓</button></div>'+aside()+'</div>';
+ let filter=initial==='milestones'?'Milestones':'All',limit=7;
+ function markTab(){
+  document.querySelectorAll('.tabs button').forEach(b=>{
+   b.classList.toggle('on',b.textContent===filter);
+   b.setAttribute('aria-pressed',b.textContent===filter);
+  });
+ }
+ markTab();
  function show(){
   const site=$('select').value, term=$('input[type=search]').value.trim().toLowerCase();
   const list=feed.filter(x=>(!site||locations(x).includes(site))&&
    [x.title,x.text,x.j.title,x.j.id,...locations(x).map(label),...(x.panels||[]).map(p=>p.caption)].join(' ').toLowerCase().includes(term)).filter(x=>filter==='All'
-   ? x.source!=='Completed'||!D.reports.some(r=>r.job===x.j.id&&Math.abs(r.at-x.at)<3600)
-   : filter===x.source);
+   ? x.source!=='Completed'||x.j.id.startsWith('p5-')||!D.reports.some(r=>r.job===x.j.id&&Math.abs(r.at-x.at)<3600)
+   : filter==='Milestones'?x.source==='Milestone'||x.source==='Saves'||x.j.id.startsWith('p5-'):filter===x.source);
   $('#count').textContent=list.length+' update'+(list.length===1?'':'s');
   $('#feed').innerHTML=list.slice(0,limit).map(story).join('')||'<p>No matching updates. Try another site, source or keyword.</p>';
   document.querySelectorAll('#feed .carousel').forEach((el,i)=>carousel(el,list[i]));
@@ -199,13 +208,18 @@ function news(initial){
   limit=7;show();
  };
  $('input[type=search]').oninput=()=>{limit=7;show()};
- document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{$('.tabs .on').classList.remove('on');b.classList.add('on');filter=b.textContent;limit=7;show()});
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  filter=b.textContent;limit=7;markTab();
+  if(filter==='Milestones')$('select').value='';
+  history.replaceState(null,'',filter==='Milestones'?'#news/milestones':'#news'+($('select').value?'/'+$('select').value:''));
+  show();
+ });
  $('#more').onclick=()=>{limit+=10;show()};show();
 }
 function queue(id){
  const j=job(id);
  if(j){
-  const stories=D.reports.filter(r=>r.job===id).sort((a,b)=>b.at-a.at);
+  const stories=[...D.reports,...milestones].filter(r=>r.job===id).sort((a,b)=>b.at-a.at);
   const location=plan(j.area);
   const shown=new Set(stories.flatMap(r=>(r.panels||[]).map(p=>p.src)));
   const other=media(j.area).filter(([,path])=>!shown.has(path));
@@ -214,7 +228,7 @@ function queue(id){
    checkpointLink(j)+
    (related?'<p><a class="more" href="#news/'+(j.area||'factory')+'">All updates from this site →</a></p>':'')+
    (j.deps.length?'<p>Depends on '+j.deps.filter(job).map(k=>'<a href="#queue/'+k+'">'+esc(job(k).title)+'</a>').join(' · ')+'</p>':'')+
-   stories.map(r=>'<div class="report box" id="report-'+Math.round(r.at*1000)+'"><small class="violet">Discord · Satisfactory Foreman &nbsp; / &nbsp; '+time(r.at)+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.text)+'</p>'+reportArt(r)+'</div>').join('')+
+   stories.map(r=>'<div class="report box" id="report-'+(r.id||Math.round(r.at*1000))+'"><small class="violet">'+(r.id?'Phase 5 · Milestone':'Discord · Satisfactory Foreman')+' &nbsp; / &nbsp; '+time(r.at)+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.text)+'</p>'+reportArt(r)+'</div>').join('')+
    (other.length?'<h2>Site photos & drawings</h2><div class="gallery">'+other.map(([name,p])=>'<figure>'+image(p,name)+'<figcaption>'+esc(name.replaceAll('-',' '))+'</figcaption></figure>').join('')+'</div>':'')+'</div>';return;
  }
  $('#content').innerHTML='<div class="wrap heading"><div class="eyebrow">Foreman · Construction queue</div><h1>Work orders</h1><p>'+open.length+' open by priority &nbsp; / &nbsp; '+done.length+' completed, newest first</p></div><div class="wrap"><div class="tools"><input type="search" placeholder="Find a project" aria-label="Find a project"><select aria-label="Order status"><option>All</option><option>Open</option><option>Completed</option><option>Cancelled</option></select></div><div id="orders"></div></div>';
@@ -226,6 +240,7 @@ function queue(id){
    return items.length?'<h2>'+k+'</h2>'+items.map(j=>'<a class="order" href="#queue/'+j.id+'"><small class="'+(k==='Completed'?'mint':'gold')+'">'+(k==='Open'?'P'+j.rank+' · ':'')+esc(j.state)+'</small><b>'+esc(j.title)+'</b><span>'+time(j.at)+' &nbsp; →</span></a>').join(''):'';
   }).join('')||'<p>No matching orders.</p>';
  }
+ if(id==='phase5')$('input[type=search]').value='p5-';
  $('select').onchange=$('input[type=search]').oninput=render; render();
 }
 function stock(){
@@ -266,7 +281,7 @@ function route(){
   $('#op-feature h2').textContent+' · Operations':$('#content h1')?.textContent)||'The AI Foreman';
  document.title=title+' · Satisfactory Factory Dispatch';
  if((page==='saves'||page==='how')&&id&&document.getElementById('chapter-'+id))document.getElementById('chapter-'+id).scrollIntoView();
- else if(page==='news'&&id&&$('select').value)$('#updates').scrollIntoView();
+ else if(page==='news'&&id&&($('select').value||id==='milestones'))$('#updates').scrollIntoView();
  else if(page==='queue'&&report&&document.getElementById('report-'+report))document.getElementById('report-'+report).scrollIntoView();
  else window.scrollTo(0,0);
 }

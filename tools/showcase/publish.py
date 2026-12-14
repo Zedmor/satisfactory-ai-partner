@@ -11,19 +11,16 @@ import re
 import time
 
 from cloud import CONFIG, STATE, clients
+from milestones import recorded
 from snapshot import approved_reports, build, local, read
 
 
 def event_keys(board, jobs, saves, reports):
     # No clock, process rates, chat, working notes or changing stock in this set.
-    kinds = {"stamp", "warehouse", "field", "milestone", "generation"}
     result = {
         f"done/{j['id']}/{int(j['completed'])}"
         for j in board["jobs"]
-        if j["id"] in jobs
-        and j.get("kind") in kinds
-        and j["state"] == "done"
-        and j.get("completed")
+        if j["id"] in jobs and j["state"] == "done" and j.get("completed")
     }
     result.update("save/" + s["id"] + "/" + s["sha"] for s in saves)
     # The operator explicitly opts illustrated milestone reports into the
@@ -37,6 +34,7 @@ def release(force=False, check=False):
     if abs(board["time"] - time.time()) > 180 or not board["jobs"]:
         raise ValueError("Missing or stale local job board")
     keys = event_keys(board, read("jobs.json"), read("saves.json"), approved_reports())
+    keys.update("milestone/" + row["id"] for row in recorded(STATE))
     marker = STATE / "published-events.json"
     if not marker.exists() and not force:
         raise ValueError("Review the initial edition and run publish.sh --release")

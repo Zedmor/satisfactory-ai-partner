@@ -1,9 +1,12 @@
+import ast
 import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+import capture
+import milestones
 import publish
 import scene
 import snapshot
@@ -35,10 +38,10 @@ class EventPublishing(unittest.TestCase):
                 {**job, "id": "unreviewed", "state": "done", "completed": 9}
             )
             publish.run()
-            job.update(state="done", completed=99, kind="stock")
+            job.update(state="waiting", completed=None, kind="stock")
             publish.run()
             upload.assert_not_called()
-            job["kind"] = "field"
+            job.update(state="done", completed=99)
             upload.side_effect = ValueError("No data")
             with self.assertRaises(ValueError):
                 publish.run()
@@ -56,22 +59,108 @@ class EventPublishing(unittest.TestCase):
             saves.clear()
             publish.run()
             self.assertEqual(upload.call_count, 4)
+            pending = Path(tmp) / "pending"
+            pending.mkdir()
+            ledger = pending / "events.json"
+            ledger.write_text(json.dumps({"private": 99}))
+            publish.run()
+            self.assertEqual(upload.call_count, 4)
+            ledger.write_text(
+                json.dumps(
+                    {"phase5-nuclear-pasta-first": 95, "phase5-nuclear-pasta-25": 99}
+                )
+            )
+            publish.run()
+            publish.run()
+            self.assertEqual(upload.call_count, 5)
 
     def test_quarter_markers_restart_in_phase_five(self):
         from capture import order_marks
 
-        rows = [
-            {"item": "Nuclear Pasta", "goal": 1000, "delivered": 250},
-            {"item": "AI Expansion Server", "goal": 256, "delivered": 128},
-        ]
+        rows = phase5(0.5)
         self.assertEqual(
-            list(order_marks(rows, {"Nuclear Pasta": 100})),
+            list(order_marks(rows, {"Nuclear Pasta": 100}))[:3],
             [
+                "phase5-nuclear-pasta-first",
                 "phase5-nuclear-pasta-25",
-                "phase5-ai-expansion-server-25",
-                "phase5-ai-expansion-server-50",
+                "phase5-nuclear-pasta-50",
             ],
         )
+
+    def test_all_planned_jobs_have_public_entries(self):
+        source = Path(__file__).resolve().parents[1] / "pilot/phase5_queue.py"
+        work = next(
+            ast.literal_eval(node.value)
+            for node in ast.parse(source.read_text()).body
+            if isinstance(node, ast.Assign) and node.targets[0].id == "WORK"
+        )
+        catalog = snapshot.read("jobs.json")
+        for suffix, *_ in work:
+            self.assertIn(
+                catalog["p5-" + suffix][1], snapshot.read("sites.json")["cad"]
+            )
+
+    @patch.object(capture, "local")
+    def test_capture_is_idempotent_and_exports_only_approved_events(self, local):
+        cfg = {"session": "test", "baseline": {}, "since": 50}
+        events = {"job-private": 75, "phase5-private": 80}
+        tech = [
+            {"ID": k, "Name": "private", "Purchased": True} for k in milestones.RESEARCH
+        ]
+        local.side_effect = lambda path: json.dumps(
+            tech if "Schematics" in path else {"SessionName": "test", "IsPaused": False}
+        )
+
+        def record(at, fraction, paused=False):
+            capture.capture_progress(
+                {"at": at, "elevator": phase5(fraction), "paused": paused},
+                cfg,
+                1000,
+                events,
+            )
+
+        record(100, 1)
+        record(950, 1, True)
+        self.assertFalse(milestones.entries(events))
+        record(970, 0.5)
+        first = milestones.entries(events)
+        self.assertEqual(len(first), 17)
+        record(980, 0.5)
+        self.assertEqual(first, milestones.entries(events))
+        record(990, 1)
+        all_rows = milestones.entries(events)
+        self.assertEqual(len(all_rows), 25)
+        self.assertNotIn("private", json.dumps(all_rows))
+        jobs = [
+            {"id": key, "area": "factory", "state": "waiting"}
+            for key in {r["job"] for r in all_rows}
+        ]
+        model = {
+            "milestones": all_rows,
+            "jobs": jobs,
+            "sites": {"labels": {}, "plans": {}},
+            "plans": [],
+            "reports": [],
+        }
+        from xml.etree import ElementTree as ET
+
+        from news import rss
+
+        items = ET.fromstring(rss(model, "example.org")).findall("channel/item")
+        for key in ("guid", "link"):
+            self.assertEqual(len({row.findtext(key) for row in items}), 25)
+
+
+def phase5(fraction):
+    return [
+        {
+            "item": k,
+            "goal": n,
+            "delivered": int(fraction * n),
+            "remaining": n - int(fraction * n),
+        }
+        for k, (n, _) in milestones.TARGETS.items()
+    ]
 
 
 class Campaign(unittest.TestCase):
@@ -115,16 +204,42 @@ class Campaign(unittest.TestCase):
             snapshot.campaign(125, [], [self.before])
 
     @patch.object(snapshot, "delivery_history", return_value=[])
-    def test_launch_replays_final_ledger(self, query):
-        result = snapshot.campaign(
-            150, [{"item": "New phase"}], [self.after, self.before]
-        )
-        self.assertEqual(result["elevator"], self.orders)
+    def test_launch_reads_only_new_phase(self, query):
+        query.return_value = [[105, [500, 500, 250, 100]], [150, [500, 500, 128, 100]]]
+        current = phase5(0.5)
+        result = snapshot.campaign(150, current[::-1], [self.after, self.before])
+        self.assertEqual(result["phase"], 5)
+        self.assertEqual(result["elevator"], current)
+        self.assertEqual(result["deliveries"], [[150, [500, 500, 128, 100]]])
+        self.assertEqual(result["launch"]["before"], "paid")
+        query.assert_called_once_with(150, current)
+        for invalid in (
+            self.orders,
+            [],
+            [{**current[0], "remaining": 1}, *current[1:]],
+        ):
+            with self.assertRaises(ValueError):
+                snapshot.campaign(150, invalid, [self.after, self.before])
         self.assertEqual(
-            result["launch"],
-            {"before": "paid", "after": "launch", "at": 120, "paidAt": 100},
+            snapshot.delivery_points(
+                150, current, [(140, current[::-1]), (130, self.orders)]
+            ),
+            [[140, [500, 500, 128, 100]], [150, [500, 500, 128, 100]]],
         )
-        query.assert_called_once_with(100, self.orders)
+
+    @patch.object(snapshot, "delivery_history", return_value=[])
+    def test_final_order_removal_needs_a_receipt_and_new_paid_save(self, query):
+        raw = {"at": 170, "elevator": []}
+        saves = [self.before, self.after]
+        jobs = [{"id": "p5-elevator", "state": "done"}]
+        with self.assertRaises(ValueError):
+            snapshot.active_campaign(raw, saves, jobs)
+        saves.append({"phase": 5, "at": 160, "paid": [1000, 1000, 256, 200]})
+        with self.assertRaises(ValueError):
+            snapshot.active_campaign(raw, saves, [])
+        self.assertEqual(
+            snapshot.active_campaign(raw, saves, jobs)["elevator"], phase5(1)
+        )
 
     def test_launch_requires_a_unique_ordered_pair(self):
         for rows in (

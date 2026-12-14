@@ -199,13 +199,26 @@ def check(url):
         p.screenshot(path=STATE / "desktop.jpg")
         close_from_depth(p, "#feed article:nth-child(5) .picture")
         close_from_depth(p, ".compare .expand")
-        if origin.startswith("http://127.0.0.1:"):
+        phase5 = p.evaluate("D.phase===5")
+        if phase5:
+            assert "Phase 5" in p.locator(".launch-status h2").inner_text()
+            assert p.evaluate("D.jobs.filter(j=>j.id.startsWith('p5-')).length") >= 17
+            assert p.evaluate("D.elevator.map(g=>g.goal)") == [1000, 1000, 256, 200]
+            p.locator(".tabs button", has_text="Milestones").click()
+            assert p.locator("#feed article").count()
+            p.locator(".tabs button", has_text="All").click()
+        elif origin.startswith("http://127.0.0.1:"):
             preview_launch(p)
             p.locator('nav a[href="#news"]').click()
-        p.locator('.goal[href="#operations/rockets"]').click()
+        route, title = (
+            ("servers", "AI Expansion Server")
+            if phase5
+            else ("rockets", "Thermal Propulsion Rocket")
+        )
+        p.locator(f'.goal[href="#operations/{route}"]').click()
         p.wait_for_selector("#op-history-plot svg")
-        assert "Thermal Propulsion Rocket" in p.title()
-        assert p.locator("#op-feature h2").inner_text() == "Thermal Propulsion Rocket"
+        assert title in p.title()
+        assert p.locator("#op-feature h2").inner_text() == title
         if p.locator("#op-window").is_visible():
             p.locator("#op-window button").first.click()
             chart = p.locator("#op-history-plot [role=slider]")

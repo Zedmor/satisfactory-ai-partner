@@ -3,7 +3,7 @@
 function operations(id){
  const lines=D.lines, goals=D.elevator;
  const orders=orderNames;
- const names=['Directors','Magnets','Rockets','Pasta'];
+ const names=phase5?['Pasta','Sculptors','Servers','Drives']:['Directors','Magnets','Rockets','Pasta'];
  const targets=orders.map(item=>goals.find(g=>g.item===item));
  const byItem=item=>lines.filter(l=>l.item===item);
  const remaining=g=>Math.max(0,g.goal-g.delivered);
@@ -16,10 +16,12 @@ function operations(id){
   if(Number.isFinite(s.at)&&Array.isArray(s.paid))events.set(s.at,s);
  }
  const saves=[...events.values()].sort((a,b)=>a.at-b.at);
- const today=D.launch?saves.find(s=>s.id===D.launch.before):{at:D.at,title:'Factory snapshot',paid:targets.map(g=>g?.delivered)};
- const archiveReadings=D.launch?saves.filter(s=>s.at<=today.at):[...saves.filter(s=>s.at!==D.at),today].sort((a,b)=>a.at-b.at);
+ const historical=D.launch&&!phase5;
+ const ledger=phase5?[{at:D.launch.at,title:'Phase 5 opened',paid:[0,0,0,0]},...saves.filter(s=>s.phase===5&&s.at>D.launch.at)]:saves;
+ const today=historical?saves.find(s=>s.id===D.launch.before):{at:D.at,title:'Factory snapshot',paid:targets.map(g=>g?.delivered)};
+ const archiveReadings=historical?saves.filter(s=>s.at<=today.at):[...ledger.filter(s=>s.at!==D.at),today].sort((a,b)=>a.at-b.at);
  const overview=goals.slice().sort((a,b)=>a.delivered/a.goal-b.delivered/b.goal)[0];
- let zoom=!D.launch&&recent.length>1;
+ let zoom=!historical&&recent.length>1;
  let goal=targets[orderKeys.indexOf(id)]||overview,mode=saves.length||zoom?'Delivered':'Output',position=null;
  const status=l=>Object.entries(l.blocked).map(([k,n])=>esc(k)+' '+fmt(n)).join(' · ');
  const lineButton=(item,text)=>`<button class="op-link" data-product="${esc(item)}">${esc(text)} →</button>`;
@@ -34,7 +36,7 @@ function operations(id){
  const controls=label=>`<div class="op-step"><button aria-label="Previous ${label}">←</button><button aria-label="Next ${label}">→</button></div>`;
  const stages=[...new Set(lines.map(l=>l.stage))].sort();
  $('#content').innerHTML=`<div class="wrap ops">
-  <div class="op-head"><div><div class="eyebrow">Factory Dispatch &nbsp; / &nbsp; Phase 04</div><h1>Operations</h1></div>
+  <div class="op-head"><div><div class="eyebrow">Factory Dispatch &nbsp; / &nbsp; Phase 0${phase5?5:4}</div><h1>Operations</h1></div>
    <div><small>${D.paused?'Paused':'Snapshot'} · ${time(D.at)}</small><button class="op-link" id="op-browse">Browse ${lines.length} production lines ↓</button></div></div>
   ${launchStatus(true)}
   <div class="op-cover">
@@ -43,7 +45,7 @@ function operations(id){
    ${goals.map((g,i)=>`<button data-order="${i}" class="${remaining(g)?'':'success'}"><span class="op-row"><b>${esc(g.item)}</b><span>${remaining(g)?'':'✓ '}${fmt(g.delivered)} / ${fmt(g.goal)}</span></span>${bar(g.delivered,g.goal)}</button>`).join('')}</section>
   </div>
   <section class="op-history op-paper"><div class="op-row"><h2 id="op-chart-title"></h2><div class="op-modes" role="group" aria-label="Trend metric"></div></div>
-   <div id="op-window" hidden><div role="group" aria-label="Delivery timespan"><button>${D.launch?'Final 6 hours':'Last 6 hours'}</button><button>All saves</button></div><span></span></div>
+   <div id="op-window" hidden><div role="group" aria-label="Delivery timespan"><button>${historical?'Final 6 hours':'Last 6 hours'}</button><button>All saves</button></div><span></span></div>
    <div class="op-timeline"><div><div id="op-history-plot"></div><div id="op-legend"></div></div>
     <div class="op-note"><div class="op-row"><small id="op-when"></small>${controls('reading')}</div><div id="op-reading"></div></div>
    </div>
@@ -146,7 +148,7 @@ function operations(id){
   const short=paid&&zoom;
   const gap=short?390:Infinity;
   const gaps=points.some((p,i)=>i&&p.x-points[i-1].x>gap);
-  panel.querySelector('span').textContent=short?'5-minute readings'+(gaps?' · Gaps mark missing readings':''):D.launch?'Saved checkpoints through the final delivery':'Saved checkpoints and the latest snapshot';
+  panel.querySelector('span').textContent=short?'5-minute readings'+(gaps?' · Gaps mark missing readings':''):historical?'Saved checkpoints through the final delivery':phase5?'Phase 5 launch, saved worlds and the latest snapshot':'Saved checkpoints and the latest snapshot';
   panel.querySelectorAll('button').forEach((b,i)=>{
    b.disabled=i===1&&!saves.length;
    b.setAttribute('aria-pressed',zoom===(i===0));
@@ -202,10 +204,11 @@ function operations(id){
   goal=g;if(mode==='Output')position=null;
   document.querySelectorAll('[data-order]').forEach((b,i)=>b.setAttribute('aria-pressed',goals[i]===g));
   const line=byItem(g.item)[0];
-  const area=line?site(line):'factory';
+  const orderJob=phase5?job('p5-'+orderKeys[orders.indexOf(g.item)]):null;
+  const area=line?site(line):orderJob?.area||'factory';
   const key=({'Assembly Director System':'exterior','Magnetic Field Generator':'magnet-line',
    'Thermal Propulsion Rocket':'T2-exterior','Nuclear Pasta':'C8-ring'})[g.item];
-  const left=remaining(g),start=saves.find(s=>s.at<D.at&&Number.isFinite(s.paid[orders.indexOf(g.item)]));
+  const left=remaining(g),start=ledger.find(s=>s.at<D.at&&Number.isFinite(s.paid[orders.indexOf(g.item)]));
   const gain=start?g.delivered-start.paid[orders.indexOf(g.item)]:0;
   const progress=left?fmt(left)+' still needed.':'Order filled.';
   const movement=start&&gain>=0?`${fmt(gain)} delivered since ${date(start.at)}. `:'';
@@ -215,6 +218,13 @@ function operations(id){
   timeline(line);
   const inputs=Object.entries(line?.inputs||{});
   const chain=$('#op-chain');
+  if(!line&&orderJob){
+   chain.hidden=false;
+   chain.innerHTML=`<div class="eyebrow">Production planning</div><h2>${esc(g.item)}</h2>
+    <p>No production line for this item appeared in the snapshot. The photograph shows the existing supply district.</p>
+    <div class="trail"><a href="#queue/${orderJob.id}">Delivery plan →</a>${orderJob.deps.map(k=>`<a href="#queue/${k}">${esc(job(k).title)} →</a>`).join('')}</div>`;
+   return;
+  }
   if(!inputs.length){chain.hidden=true;return}
   chain.hidden=false;
   const waitingHere=line.blocked.Input;

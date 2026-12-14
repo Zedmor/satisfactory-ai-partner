@@ -706,5 +706,11 @@
   },
   "/archive/cad/launch.png": {
     "sha256": "84967f167f37d4767b9e6a9ae92621999288b3887c601969f112349e2dce32fd"
+  },
+  "/archive/history/research-lot.png": {
+    "sha256": "7dbef62980b31458722eb4eaaf5516f74a974588f97eb3c6158eab0c6513bea2"
+  },
+  "/archive/cad/research-lot.png": {
+    "sha256": "a083ad4d89071eeaef16c4000df52f5a4bb50a236455e63197ab3ccd03d36a35"
   }
 }

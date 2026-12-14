@@ -378,5 +378,73 @@
   "p4-glazing": [
     "G-01 · Windows for four production halls",
     "t1"
+  ],
+  "p5-handover": [
+    "Phase 5 · Stage the first Tier 9 research shipment",
+    "n3"
+  ],
+  "p5-matter": [
+    "Phase 5 · Unlock Matter Conversion",
+    "leading"
+  ],
+  "p5-stock": [
+    "Phase 5 · Refill Hamburg for two construction packages",
+    "l1"
+  ],
+  "p5-grid": [
+    "Phase 5 · Prove power reserve for Tier 9",
+    "power"
+  ],
+  "p5-rail": [
+    "Phase 5 · Survey eastern rail and district storage",
+    "l2"
+  ],
+  "p5-sam": [
+    "Phase 5 · Commission SAM processing and fluctuators",
+    "factory"
+  ],
+  "p5-aluminum": [
+    "Phase 5 · Expand aluminum and silica production",
+    "p1"
+  ],
+  "p5-components": [
+    "Phase 5 · Scale radio controls, fused frames and cooling",
+    "n2"
+  ],
+  "p5-copper": [
+    "Phase 5 · Expand copper supply for two accelerators",
+    "c6"
+  ],
+  "p5-crystals": [
+    "Phase 5 · Produce diamonds, Time Crystals and Ficsite",
+    "factory"
+  ],
+  "p5-quantum": [
+    "Phase 5 · Unlock Quantum Encoding and close the residue loop",
+    "leading"
+  ],
+  "p5-spatial": [
+    "Phase 5 · Unlock Spatial Energy Regulation",
+    "leading"
+  ],
+  "p5-pasta": [
+    "Phase 5 · Deliver 1,000 Nuclear Pasta",
+    "c8"
+  ],
+  "p5-sculptors": [
+    "Phase 5 · Deliver 1,000 Biochemical Sculptors",
+    "e1"
+  ],
+  "p5-servers": [
+    "Phase 5 · Deliver 256 AI Expansion Servers",
+    "e1"
+  ],
+  "p5-drives": [
+    "Phase 5 · Deliver 200 Ballistic Warp Drives",
+    "t2"
+  ],
+  "p5-elevator": [
+    "Phase 5 · Verify the final Space Elevator launch",
+    "e1"
   ]
 }

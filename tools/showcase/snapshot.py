@@ -15,6 +15,7 @@ from pathlib import Path
 from PIL import Image
 
 from cloud import STATE
+from milestones import TARGETS, recorded
 from news import attach_covers, illustrate, rss
 from scene import scene
 
@@ -97,23 +98,24 @@ ORDERS = (
 def delivery_points(at, orders, rows):
     """Keep only comparable readings, newest campaign segment, oldest first."""
     goals = {r["item"]: r["goal"] for r in orders}
-    if set(goals) != set(ORDERS) or len(orders) != len(ORDERS):
+    names = tuple(TARGETS) if set(goals) == set(TARGETS) else ORDERS
+    if set(goals) != set(names) or len(orders) != len(names):
         return []
     points = []
     for t, records in [(at, orders), *rows]:
         if not at - 21690 <= t <= at or (points and t >= points[-1][0]):
             continue
-        if not isinstance(records, list) or len(records) != len(ORDERS):
+        if not isinstance(records, list) or len(records) != len(names):
             break
         if any(not isinstance(r, dict) for r in records):
             break
         if {r.get("item"): r.get("goal") for r in records} != goals:
             break
         totals = {r["item"]: r.get("delivered") for r in records}
-        paid = [totals[k] for k in ORDERS]
+        paid = [totals[k] for k in names]
         if any(
             type(v) is not int or not 0 <= v <= goals[k]
-            for k, v in zip(ORDERS, paid, strict=True)
+            for k, v in zip(names, paid, strict=True)
         ):
             break
         # A drop in any counter indicates a load or reset. Never span that boundary.
@@ -172,13 +174,27 @@ def campaign(at, orders, saves):
         ):
             raise ValueError("Check both reviewed Phase 4 saves")
         paid = before[0]
-        final = [
-            {"item": item, "delivered": n, "goal": n, "remaining": 0}
-            for item, n in zip(ORDERS, paid["paid"], strict=True)
+        if (
+            at < after["at"]
+            or len(orders) != 4
+            or {r.get("item"): r.get("goal") for r in orders}
+            != {k: v[0] for k, v in TARGETS.items()}
+            or not delivery_points(at, orders, [])
+            or any(r["remaining"] != r["goal"] - r["delivered"] for r in orders)
+        ):
+            raise ValueError("Check the Phase 5 ledger")
+        # Keep the old paid vector exclusively on the two Phase 4 checkpoints.
+        # Nuclear Pasta changes both position and target after launch.
+        by_item = {r["item"]: r for r in orders}
+        current = [
+            {k: by_item[name][k] for k in ("item", "delivered", "goal", "remaining")}
+            for name in TARGETS
         ]
+        readings = delivery_history(at, current)
         return {
-            "elevator": final,
-            "deliveries": delivery_history(paid["at"], final),
+            "phase": 5,
+            "elevator": current,
+            "deliveries": [r for r in readings if r[0] >= after["at"]],
             "launch": {
                 "before": paid["id"],
                 "after": after["id"],
@@ -197,7 +213,29 @@ def campaign(at, orders, saves):
     return {"elevator": orders, "deliveries": delivery_history(at, orders)}
 
 
-def telemetry(saves):
+def active_campaign(raw, saves, jobs):
+    # After the final launch the live order may disappear. Only a verified
+    # closeout and a reviewed fully paid Phase 5 save can stand in for it.
+    if not raw.get("elevator") and any(
+        j["id"] == "p5-elevator" and j["state"] == "done" for j in jobs
+    ):
+        goals = [v[0] for v in TARGETS.values()]
+        paid = max(
+            (s for s in saves if s.get("phase") == 5 and s["paid"] == goals),
+            key=lambda s: s["at"],
+            default=None,
+        )
+        if not paid:
+            raise ValueError("Review the fully paid Phase 5 save")
+        final = [
+            {"item": item, "delivered": total, "goal": total, "remaining": 0}
+            for item, (total, _) in TARGETS.items()
+        ]
+        return campaign(paid["at"], final, saves)
+    return campaign(raw["at"], raw["elevator"], saves)
+
+
+def telemetry(saves, jobs):
     raw = json.loads(
         subprocess.check_output([ROOT / "scripts/factory-flow", "--json"], timeout=20)
     )
@@ -241,7 +279,7 @@ def telemetry(saves):
         "paused": raw["paused"],
         "lines": lines,
         "power": power,
-        **campaign(raw["at"], raw["elevator"], saves),
+        **active_campaign(raw, saves, jobs),
     }
 
 
@@ -474,7 +512,7 @@ def build(domain="example.org", *, feed_identity=None):
                 cards[path] = card
     plans, saved = scene(files, images, read("plans.json"), encode)
     saves = releases(files, read("saves.json"), images, STATE / "checkpoints")
-    report = telemetry(saves)
+    report = telemetry(saves, jobs)
     if abs(board["time"] - time.time()) > 180:
         raise ValueError("Stale job board")
     sites = read("sites.json")
@@ -522,6 +560,23 @@ def build(domain="example.org", *, feed_identity=None):
         plans=plans,
         saved=saved,
     )
+    milestones = recorded(STATE) if report.get("phase") == 5 else []
+    by_id = {j["id"]: j for j in jobs}
+    for entry in milestones:
+        if not report["launch"]["at"] <= entry["at"] <= time.time() + 30:
+            raise ValueError("Check milestone time")
+        job = by_id[entry["job"]]
+        area = job["area"]
+        bank, key = sites["cad"][area].split("/")
+        entry["panels"] = [
+            {"src": job["cover"], "caption": sites["labels"][area], "area": area},
+            {
+                "src": images[bank][key],
+                "caption": "CAD · Reference layout",
+                "area": area,
+            },
+        ]
+    model["milestones"] = milestones
     html = page_assets(files)
     if html.count(b"__FACTORY__") != 1:
         raise ValueError("Missing snapshot")

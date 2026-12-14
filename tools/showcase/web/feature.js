@@ -7,6 +7,20 @@ const stamp=s=>new Date(s.at*1000).toLocaleString('en-US',{dateStyle:'medium',ti
 const field=(src,caption)=>`<figure>${image(src,caption)}<figcaption>${esc(caption)}</figcaption></figure>`;
 function launchStatus(inset=false){
  const proof=D.launch;
+ if(phase5){
+  const work=D.jobs.filter(j=>j.id.startsWith('p5-'));
+  const completed=work.filter(j=>j.state==='done').length;
+  const next=open.find(j=>j.id.startsWith('p5-')&&j.deps.every(k=>job(k)?.state==='done'));
+  const ready=summary()===4, sent=ready&&job('p5-elevator')?.state==='done';
+  return `<section class="${inset?'':'wrap '}launch-status campaign">
+   <div><div class="eyebrow">Space Elevator &nbsp; / &nbsp; ${time(D.at)}</div>
+    <h2>Phase 5 ${sent?'complete':ready?'ready for launch':'in progress'}</h2>
+    <p>${next?`Next work order · <a href="#queue/${next.id}">${esc(next.title.replace('Phase 5 · ',''))} →</a>`:sent?'Final shipment verified.':'Tracking the final four orders.'}</p></div>
+   <div class="phase-jobs"><a href="#queue/phase5">${completed} of ${work.length} work orders complete →</a>
+    ${bar(completed,work.length)}
+    <div class="trail"><a href="#saves/${proof.after}">Phase 4 launch ↗</a><a href="#news/milestones">Milestones →</a></div></div>
+   </section>`;
+ }
  if(!proof&&summary()!==4)return '';
  return `<section class="${inset?'':'wrap '}launch-status"><div>
   <div class="eyebrow">Space Elevator &nbsp; / &nbsp; ${proof?'Verified in two saves':'All four orders filled'}</div>
@@ -19,7 +33,7 @@ function hero(){
  return `<section class="hero" style="--hero:url(${D.media.oil['Oil-field']})"><div class="wrap">
  <div class="eyebrow">Satisfactory &nbsp; / &nbsp; An experiment in autonomous play</div>
  <h1>The AI Foreman</h1>
- <p>A player handed over a working Satisfactory factory. ${D.launch?'The AI agent helped take it through Phase 4, from the first survey to the Space Elevator launch. Explore the buildings, freight routes and saves behind the result.':'To finish Phase 4, the AI agent has to design buildings, route materials and keep the power on. Follow the work from the first survey to the Space Elevator.'}</p>
+ <p>A player handed over a working Satisfactory factory. ${phase5?'After launching Phase 4, the AI foreman is planning the final shipment. Follow the research, new rail links and factories behind each order.':D.launch?'The AI agent helped take it through Phase 4, from the first survey to the Space Elevator launch. Explore the buildings, freight routes and saves behind the result.':'To finish Phase 4, the AI agent has to design buildings, route materials and keep the power on. Follow the work from the first survey to the Space Elevator.'}</p>
  <div class="actions">${checkpoints.length?'<a class="primary" href="#timeline">Explore the timeline →</a>':''}<button class="watch-tour" aria-haspopup="dialog">▶ &nbsp; Watch the tour</button><a href="#how">How it’s done</a><a href="#how/run">Run it yourself</a></div>
  <a class="pin" href="map.html?plan=o2">+ &nbsp; O2 &nbsp; / &nbsp; North oil field ↗</a></div></section>`;
 }
@@ -75,7 +89,7 @@ document.addEventListener('click',e=>{
  control.focus({preventScroll:true});
 });
 function checkpointLink(j,at=j.at,matching){
- const linked=checkpoints.find(s=>s.job===j.id&&(matching?s.id===matching:at===j.at));
+ const linked=checkpoints.find(s=>s.job===j.id&&(matching?s.id===matching:at===j.at&&Math.abs(at-s.at)<=900));
  if(linked)return `<a class="save-link" href="#saves/${linked.id}">Saved world · ${esc(linked.title)} ↓</a>`;
  const save=checkpoints.filter(s=>s.at>=at && s.at-at<=86400).at(-1);
  if(!save)return '';
@@ -84,8 +98,8 @@ function checkpointLink(j,at=j.at,matching){
 }
 function story(r){
  const j=r.j,a=j.area,save=r.source==='Saves',post=r.source==='Discord';
- const url=save?'#saves/'+j.id:'#queue/'+j.id+(post?'/'+Math.round(r.at*1000):'');
- return `<article><div class="carousel"></div><section><small><span class="${post?'violet':save?'gold':'mint'}">${post?'Discord · Foreman':save?'Saved world':'✓ Completed'}</span> &nbsp; ${time(r.at)}</small>
+ const url=save?'#saves/'+j.id:'#queue/'+j.id+(post?'/'+Math.round(r.at*1000):r.source==='Milestone'?'/'+r.id:'');
+ return `<article><div class="carousel"></div><section><small><span class="${post?'violet':save?'gold':'mint'}">${post?'Discord · Foreman':save?'Saved world':r.source==='Milestone'?'Phase 5 · Milestone':'✓ Completed'}</span> &nbsp; ${time(r.at)}</small>
  <h3><a href="${url}">${esc(r.title)}</a></h3>${r.text?'<p>'+esc(r.text.split('\n\n')[0])+'</p>':''}
  <div class="meta"><button class="cad-open" aria-haspopup="dialog">CAD drawing ↗</button>${locations(r).map(place).join('')}${save?`<a class="save-link" href="${url}">Download save · ${(j.size/1048576).toFixed(1)} MiB ↓</a>`:checkpointLink(j,r.at,r.checkpoint)}</div></section></article>`;
 }

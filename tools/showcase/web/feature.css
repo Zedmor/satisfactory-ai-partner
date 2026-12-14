@@ -93,3 +93,10 @@ dialog.comparison{padding:0;width:min(94vw,156dvh);overflow:hidden}
  .checkpoint>div:first-child{order:-1}
  .checkpoint .meta,.checkpoint .mods,.checkpoint .trail{margin-top:0}
 }
+
+.campaign .phase-jobs{width:min(100%,315px);font-size:15px}
+.campaign .phase-jobs .progress{margin:10px 0 12px}
+.campaign .phase-jobs .trail{font-size:13px}
+.campaign .phase-jobs>a,.campaign p a{color:var(--text)}
+.campaign a:hover{color:var(--gold)}
+#updates,#updates .tabs{flex-wrap:wrap}

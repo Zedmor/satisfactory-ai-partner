@@ -23,10 +23,16 @@ def articles(model):
     reports = [r for r in model["reports"] if r["job"] in jobs]
     stories = [(r, jobs[r["job"]], "Discord") for r in reports]
     for j in jobs.values():
-        if j["state"] == "done" and not any(
-            r["job"] == j["id"] and abs(r["at"] - j["at"]) < 3600 for r in reports
+        if j["state"] == "done" and (
+            j["id"].startswith("p5-")
+            or not any(
+                r["job"] == j["id"] and abs(r["at"] - j["at"]) < 3600 for r in reports
+            )
         ):
             stories.append((j, j, "Completed"))
+    stories.extend(
+        (m, jobs[m["job"]], "Milestone") for m in model.get("milestones", [])
+    )
     stories.extend((s, s, "Saves") for s in model.get("saves", []))
     return sorted(stories, key=lambda row: -row[0]["at"])
 
@@ -52,7 +58,7 @@ def rss(model, domain, *, identity=None):
         channel, "description"
     ).text = "Illustrated construction updates and Foreman reports from our Satisfactory factory."
     ET.SubElement(channel, "language").text = "en"
-    ET.SubElement(channel, "ttl").text = "60"
+    ET.SubElement(channel, "ttl").text = "5"
     ET.register_namespace("atom", "http://www.w3.org/2005/Atom")
     ET.SubElement(
         channel,
@@ -69,12 +75,16 @@ def rss(model, domain, *, identity=None):
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = story["title"]
         suffix = f"/{round(story['at'] * 1000)}" if source == "Discord" else ""
+        if source == "Milestone":
+            suffix = "/" + story["id"]
         ET.SubElement(item, "link").text = (
             root + ("#saves/" if source == "Saves" else "#queue/") + key + suffix
         )
-        ET.SubElement(
-            item, "guid", isPermaLink="false"
-        ).text = f"{identity}/{source}/{key}/{story['at']}"
+        ET.SubElement(item, "guid", isPermaLink="false").text = (
+            f"{identity}/Milestone/{story['id']}"
+            if source == "Milestone"
+            else f"{identity}/{source}/{key}/{story['at']}"
+        )
         ET.SubElement(item, "pubDate").text = formatdate(story["at"], usegmt=True)
         ET.SubElement(item, "category").text = label
         ET.SubElement(item, "category").text = source

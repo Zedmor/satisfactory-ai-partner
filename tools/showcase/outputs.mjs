@@ -8,6 +8,7 @@ const data=loadGameData();
 const catalog=JSON.parse(fs.readFileSync(new URL('./saves.json',import.meta.url)));
 const fallback=['Concrete','Iron Plate','Steel Beam','Plastic','Motor','Cable','Screws'];
 const series={
+ 'research-lot':['Cooling System','Fused Modular Frame','Aluminum Casing','Heat Sink','Alclad Aluminum Sheet'],
  handoff:['Concrete','Steel Beam','Plastic','Computer'],
  survey:['Concrete','Iron Plate','Steel Beam','Motor'],
  early:['Concrete','Iron Plate','Steel Beam','Plastic'],
@@ -38,6 +39,7 @@ const series={
  'cube-supply':['Pressure Conversion Cube','Copper Powder','Nuclear Pasta','Copper Ingot']
 };
 for(const {id,sha} of catalog){
+ if(process.argv[3] && id!==process.argv[3])continue;
  if(!/^[a-z][a-z0-9-]+$/.test(id))throw Error('Invalid ID');
  const path=join(process.argv[2],id+'.sav');
  if(createHash('sha256').update(fs.readFileSync(path)).digest('hex')!==sha)throw Error(id);
